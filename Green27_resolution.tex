@@ -1,0 +1,1134 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=26mm,headsep=7mm]{geometry}
+\usepackage{booktabs,xurl,xcolor}
+\definecolor{ink}{HTML}{17445D}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={The order of the least size of a set with no unique sums}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Sets with no unique sums]{The order of the least size of a set\\ with no unique sums}
+\date{Research manuscript}
+\begin{document}
+\begin{abstract}
+Let \(p\) be an odd prime and let \(A\subseteq\mathbb F_p\) have
+at least two elements. Suppose that each sum of two elements of
+\(A\) has another representation as an unordered pair, allowing
+repetition. We prove \(\log p=O(\sqrt{|A|})\).
+The proof separates two cases in a table of equalities.
+Concentration at a vertex leads to representations by two summands
+from a small set. We analyse these by splitting signed relations
+of length eight. In the other case we remove dense rectangles,
+orient the remaining equations and estimate character values by
+products along random paths. Three consecutive transitions give
+the spreading estimate used in the second moment.
+\end{abstract}
+\maketitle
+
+\section{Statement and outline}
+An unordered pair means a multiset of cardinality two.
+A set \(A\subseteq\Fp\) has \emph{no unique sums} if \(|A|\ge2\)
+and for every \(x,y\in A\) there are \(u,v\in A\) such that
+\[
+                  x+y=u+v,\qquad \{x,y\}\ne\{u,v\}.
+\]
+Call the second pair a repair. For odd primes let \(m(p)\) be the
+least size of such a set. The whole field is an example.
+This is the problem of Granville and Kopparty recorded as
+Problem 27 in Green~\cite{green}.
+
+\begin{theorem}\label{main}
+There are absolute constants \(c_0,C_0>0\) such that for every
+odd prime \(p\),
+\[
+          c_0(\log p)^2\le m(p)\le C_0(\log p)^2 .
+\]
+\end{theorem}
+
+Throughout, logarithms are natural. We prove the lower bound for
+arbitrary \(A\) as above, without assuming minimality. Write
+\(n=|A|\). It suffices to work with sufficiently large \(n\).
+Indeed \(p\le 4^n\) follows by placing the \(p\) vectors
+\((hx/p\bmod1)_{x\in A}\) in half-open boxes of side \(1/4\).
+Two different multipliers in a box would give a nonzero difference
+multiplier under which the elements of \(A\) lift to
+\((-1/4,1/4)\) in turns. These lifts are distinct and preserve
+pair sums as real equalities, contradicting the repair of the
+doubled maximum.
+
+\subsection*{Relation to earlier work}
+Bedert~\cite{bedert} proved a superlogarithmic lower bound and
+the quadratic upper bound. Cao and Yuan~\cite{cy} gave a further
+lower bound and studied ternary certificates. The compression
+methods of He~\cite{he} and Hou and Yang~\cite{hy} give bounds
+of order \((\log p/\log\log p)^2\) from below. We use the
+reassignment of repeated outputs, the treatment of popular
+endpoints and the freezing of earlier representations in
+Davis~\cite{davis}. The preceding working papers~\cite{draft}
+give a multiscale covering argument and estimates for paths when
+outputs are sufficiently dispersed. We include the arguments
+needed here.
+
+\subsection*{Plan}
+We reduce the number of blocks whenever too many equalities
+have prescribed inputs and outputs in two small sets. The other
+possibility for concentration is that two frequent incidences
+share a vertex in a single equality. A large family of such
+equalities gives the small set of summands treated in
+Sections~\ref{sec:alphabet}--\ref{sec:extend}. The remaining
+table has a choice of continuation with light incidences to the
+two leaves. It has few missing rows and its third power spreads
+mass. These properties suffice for polynomially small variance
+in the path argument. A fixed number of independent estimates
+then suffices for simultaneous accuracy.
+
+\section{Precision, ordering and the last blocks}\label{sec:tail}
+We use the following constants.
+\begin{equation}\label{par}
+\begin{array}{c|rrrrrr}
+ &\beta&\alpha&c&b&a&t\\ \hline
+ \text{value}&10^{-12}&10^{-11}&10^{-9}&10^{-8}&10^{-7}&10^{-6}
+\end{array}
+\end{equation}
+Put \(\xi=\beta/1000\). A mark is a recorded field element.
+Copies in separate lists are allowed. Write \(\B_R(S)\) for all
+integer combinations of entries of \(S\) with sum of absolute
+coefficients at most \(R\). In particular this set contains zero.
+We use two lists of marks for small errors, with bounds
+\begin{equation}\label{fine}
+\begin{array}{c|cc}
+ &\text{number of marks}&\text{height bound}\\ \hline
+ S_0&O(n^{1/2-\alpha+\beta})&\exp(O(n^\beta))\\
+ S_1&O(n^{1/2-\xi})&n^{O(1)}.
+\end{array}
+\end{equation}
+A \emph{fine error} is the sum of a word in each list within
+these height bounds. We use uniform bounds over all expressions
+at a given step. A polynomial multiplier on the heights is
+permitted. In particular, \(O(\log n)\) successive steps that
+multiply each height by a fixed constant are permitted.
+The longer initial sequence will use \(S_0\) alone.
+
+For \(h\in\Fp\) write \(\theta_h(x)\in[-1/2,1/2)\) for the
+centred lift of \(hx/p\) modulo one. We say a list \(D\) admits
+\emph{simultaneous approximation} if for every fixed sufficiently
+small \(\epsilon>0\), every fixed \(B>0\) and every choice of
+additional lists within the allowances \eqref{fine}, either
+\(\log p\ll\sqrt n\) or some nonzero \(h\) satisfies
+\begin{equation}\label{approx}
+ |\theta_h(x)|\le\epsilon\quad(x\in D),\qquad
+ |\theta_h(f)|\le n^{-B}\quad\text{for all required fine errors }f .
+\end{equation}
+The implicit constant may depend on \(\epsilon,B\) and the uniform
+constants in \eqref{fine}, all absolute in our applications.
+Existing and additional lists of each kind are concatenated.
+
+Every list of \(O(\sqrt n)\) entries admits simultaneous
+approximation. For a height bound \(R\ge1\) use
+\(\ceil{4 R n^B}\) intervals per fine mark and
+\(\ceil{2/\epsilon}\) per entry of \(D\). Differences in one box
+give \eqref{approx} by the triangle inequality. The logarithm
+of the box count is
+\[
+ O\big(n^{1/2-\alpha+2\beta}
+       +n^{1/2-\xi}\log n+\sqrt n\big)=O(\sqrt n).
+\]
+At each test the lists are fixed before choosing the multiplier.
+No simultaneous choice for all stages is required.
+
+A block is a nonempty subset of \(A\) with a representative
+\(x_i\) in it. Its offsets are all differences from \(x_i\).
+If a nonzero multiplier makes all offsets in two disjoint blocks
+smaller than \(1/4\) in absolute lift, take the two points of
+maximal lifted offset. A repair cannot use one point of each block.
+Otherwise the sum of the two offsets would be preserved as a
+real sum and both maxima would be unchanged. In particular if
+the blocks form a partition with fine offsets we obtain, for each
+distinct \(i,j\), a relation
+\begin{equation}\label{depart}
+ x_i+x_j=x_u+x_v+f,\qquad \{i,j\}\ne\{u,v\},
+\end{equation}
+with \(f\) a signed sum of four offsets. When some points are
+already expressed we may keep such outputs as actual points,
+without subtracting offsets.
+
+\subsection*{Two elementary operations}
+An edge between different blocks records the difference of their
+representatives by an expression. Some blocks may be designated
+roots. If edges touch \(s\) nonroots, at least \(s/2\) nonroots
+can be absorbed using paths of length at most two. Take a maximal
+matching on the nonroots, retain one endpoint of each matched pair,
+and attach each touched unmatched vertex to a matched endpoint or
+a root. Matched vertices are joined by their edge. All roots are
+retained. Offsets are obtained by adding the original offset and
+at most two edge expressions.
+
+We also use the following sampling fact. Suppose each of
+\(\gg s\) rows has \(\gg s\) distinct partners among \(s\) indices
+with one specified symbol per partner. If in one such row a positive
+fraction of the partners have symbols occurring more than \(\sqrt s\)
+times there, one may mark the row and its at most \(\sqrt s\)
+frequent symbols to serve those partners. Otherwise, retaining
+\(\gg s\) partners per row with infrequent symbols, sample partners
+and symbols separately at rate \(s^{-1/2}\). The number \(Y\)
+of joint hits in a row has expectation bounded below by a positive
+constant and second moment at most \((\E Y)^2+2\E Y\).
+Indeed, given a hit, at most \(\sqrt s\) other partners share
+its symbol. Thus Cauchy--Schwarz gives a positive probability
+of a hit. A positive fraction of rows may be served at cost
+\(O((s+M)/\sqrt s)\) if there are at most \(M\) symbols in the
+common pool. To obtain both bounds simultaneously, discard samples
+costing more than a sufficiently large constant times the expectation,
+using Markov's inequality. The frequent case may be used as soon
+as half the partners of one rich row have frequent symbols.
+
+Here is the application with ordinary output blocks. Suppose
+\(s\) active blocks have \(\gg s^2\) input pairs with two ordinary
+outputs, which may include parked roots, with at most \(M\ge s\)
+ordinary blocks in all. A common input and output cancel to give a
+nontrivial difference edge. If these edges touch a positive fraction
+of active blocks we contract them. Otherwise omit the touched
+active blocks as inputs. This loses at most \(s\) pairs per omitted
+block, so by choosing the preceding fraction small enough we still
+have \(\gg s^2\) pairs. At least a positive fraction of the rows
+have \(\gg s\) partners by summing degrees. For each remaining
+equation \(x_i+x_j=x_u+x_v+f\) choose \(u\) as the symbol. In the
+frequent case the marked \(i,u\) give edges \(j,v\), and in the
+sampling case marked \(j,u\) give edges \(i,v\). The edges are
+nontrivial because no common input and output remains. Thus we
+can decrease \(s\) by a fixed proportion for \(O(M/\sqrt s)\)
+marks. All edge expressions use a bounded number of ordinary
+offsets and new marks.
+
+\begin{lemma}[Completion]\label{finish}
+Fix \(8\xi\le\delta\le1/4\). Suppose some points, called old,
+have expressions using a bounded number of signed entries of a list
+\(D\) admitting simultaneous approximation, plus fine errors.
+Suppose the remaining points are partitioned into at most
+\(n^{1-\delta}\) ordinary blocks with fine offsets.
+Then \(\log p\ll_\delta\sqrt n\).
+The same holds if the original ordinary offsets merely have
+polynomially small lifts under every test \eqref{approx}, in the
+following sense. For any desired power \(n^{-B'}\), they are
+bounded by this power when \(B\) is taken sufficiently large and
+\(\epsilon\) sufficiently small.
+\end{lemma}
+\begin{proof}
+The last kind of offsets may be used as one further list of
+pure errors with polynomial height at no cost. It suffices that
+a polynomial combination of them has suitably small lift under
+the tests. In this proof \emph{pure} permits fine errors, these
+initial offsets and new fine marks, without any terms of \(D\).
+
+Use successive thresholds \(n^u\) starting at \(u=1-\delta\)
+and decreasing by \(\delta/2\) down to \(u=1/2-\delta/4\),
+truncating the last decrease. Within a phase \(u\) keep the
+old formulas frozen. Blocks not yet old start active and their
+number is at most \(n^u\). A block given an expression can be
+parked. It remains ordinary for purposes of being an output
+until the end of the phase, and its representative can be
+marked directly without substitution of the parked formula.
+
+With \(s\) active blocks above the next threshold take departures
+for their pairs using pure offsets. At least half the pairs have
+two ordinary outputs or at least half have an old output. In the
+former case apply the ordinary contraction above. In the latter
+case write \(x_i+x_j=z+v+f\) with \(z\) an actual old point,
+\(v\) either an ordinary representative or another actual old point,
+and \(f\) pure. Use the symbol \(v\) in the sampling fact, with a
+single zero symbol when \(v\) is old, retaining both actual old
+outputs in that case. A frequent pivot marks \(i\) and the frequent
+ordinary representatives to express the partners, and joint hits
+mark \(j\) and ordinary \(v\) to express \(i\). A hit with the
+zero symbol costs no mark for it. Park the served blocks.
+The active count decreases by a fixed proportion at cost
+\(O(n^u/\sqrt s)\).
+
+At most two frozen old expressions enter a parked formula.
+During the phase the ordinary offsets remain pure, even when a
+parked root receives other blocks. At phase end add the final
+pure offsets to parked formulas and declare those points old.
+The number of phases is bounded in terms of \(\delta\).
+Thus the height in \(D\) stays bounded. There are \(O(\log n)\)
+ordinary rounds, so the increase in all pure heights is polynomial.
+In one phase the costs sum geometrically to
+\(O(n^{u/2+\delta/4})=O(n^{1/2-\delta/4})\).
+Mark the remaining representatives directly at termination.
+All new marks fit in \(S_1\). Choose the tolerances to accommodate
+the final bounds and every prefix. Unless \(\log p\ll_\delta\sqrt n\),
+the tests apply throughout and at termination place all points of
+\(A\) in the open quarter interval in turns. The doubled maximum
+is a contradiction.
+\end{proof}
+
+\section{Two summands from a small set}\label{sec:alphabet}
+The following statement does not require the small set to have
+any prescribed pattern of additive relations.
+
+\begin{proposition}\label{alphabet}
+Suppose each \(z\in A\) has a chosen expression
+\[
+                  z=u+v+f_z,\qquad u,v\in C,\quad
+                  |C|\le n^{0.5001},
+\]
+where \(f_z\) is a fine error. Then \(\log p\ll\sqrt n\).
+\end{proposition}
+
+\subsection*{Splitting short relations}
+Use the four chosen expressions in every equality of pair sums
+of \(A\). There are eight signed occurrences from \(C\), counted
+with multiplicity, whose signed sum is a fine error.
+We first partition each such relation into pieces. Each piece
+will have signed sum a fine error. Join two distinct elements
+of \(C\) when they occur in a common piece, making a simple graph.
+We claim that by adding \(O(n^{0.4998})\) marks to \(S_1\)
+we can achieve maximum degree at most \(n^{0.023}\).
+
+First take out cancellations of opposite equal terms as separate
+two-occurrence pieces. In the remaining pieces all occurrences
+of a given label have the same sign. Process the latter pieces
+by decreasing support size \(l=8,7,\ldots,2\), using signed
+multiplicities. Freeze the family at the start of each level.
+For a fixed nonempty proper restriction (a subset of the support
+with the full signed multiplicities there), ask if the pieces
+of size \(l\) extending it have \(\ceil{n^{0.003}}\) pairwise
+disjoint complementary supports. If so, the sum on this restriction
+can be made a fine error. Indeed, take a fresh independent sample
+of \(C\) at rate \(n^{-0.0003}\). The probability of missing a
+full complement among the indicated disjoint supports is at most
+\[
+                  \exp(-n^{0.003-7\cdot0.0003}).
+\]
+There are polynomially many restrictions, so a sample of size
+\(O(n^{0.4998})\) works simultaneously, by the union bound and
+Markov's inequality. Add the sample to \(S_1\). Subtract the
+sampled complement from its piece. This expresses the restriction
+as a fine error. Split every eligible piece along one such
+restriction. Both resulting pieces have smaller support and fine
+sums, since there are only seven levels.
+
+For an unsplit piece of size \(l\), start with a specified vertex
+and its signed multiplicity. For each proper restriction so far
+chosen, a maximal family of disjoint complements has size less
+than \(\ceil{n^{0.003}}\), since the piece was not split.
+Its union meets every possible complement. Thus there are
+\(O(n^{0.003})\) options for a next vertex with signed multiplicity,
+one of which works for each possible extension. At most seven
+steps give \(O(n^{0.021})\) possible supports through a given
+vertex. Summing over the bounded choices proves the degree claim.
+
+\subsection*{Identification and classes}
+In a separate graph on \(C\) use only the pieces with two
+occurrences of opposite signs to identify labels, by taking
+connected components. Put \(q=\ceil{n^{0.001}}\).
+Set aside a component if it contains a label occurring as a
+one-occurrence piece, or if its size exceeds \(q\). A piece
+consisting of several occurrences of the same sign does not by
+itself trigger the first rule. In the large components take
+a maximal disjoint packing of radius \(q\) balls in the identification
+graph and mark their centres in \(S_1\). Each ball contains at
+least \(q\) labels and the doubled balls cover. The cost is at
+most \(|C|/q\). Every label set aside is therefore a fine error,
+by following paths of length at most \(2q\), or a path in a
+small component to a one-occurrence piece.
+
+The remaining components will be called live classes. Fix a
+representative in each, denoting its value and its class by the
+same letter. Each label in it differs from this value by a fine
+error. On the live classes use the graph \(\Gamma\) induced by
+the piece adjacencies after identification, omitting loops and
+discarding labels set aside. Its maximum degree is at most
+\(n^{0.025}\), since each class has at most \(q\) labels.
+Each piece meets a clique of live classes. An input occurrence
+in a live class, if the only input in its piece, needs an output
+occurrence. If it gets just one, the output belongs to that
+very class by identification.
+
+Let \(\mathcal F\) be a common fine ball containing the initial
+errors \(f_z\), the piece sums, the labels set aside, and the
+differences from live representatives. This is possible since
+the path lengths are polynomial. We can and do include zero.
+
+\subsection*{The graph of separated pairs}
+All distances in this section are in \(\Gamma\), with infinite
+distance allowed. Make a simple graph \(G\) on the live classes
+by taking as edges the chosen pairs of classes of points of \(A\)
+at distance greater than two. Write \(e=|E(G)|\).
+All other points can be grouped by their multiset of live classes
+into \(O(1+|C|(1+n^{0.05}))\) blocks with fine offsets.
+Indeed radius two balls have size \(O(n^{0.05})\). Each edge
+also gives just one block, with actual points differing from
+the sum of its two representatives by at most three terms of
+\(\mathcal F\). All blocks can use an actual point as representative.
+If \(e\le n^{0.85}\), Lemma~\ref{finish} applies with no old points
+and \(\delta=0.14\).
+
+Suppose \(e>n^{0.85}\). Use a nonzero multiplier under which all
+elements of \(\mathcal F\) have absolute lift at most
+\(\tau=n^{-B}\), with \(B\) sufficiently large, or conclude by
+the ordering test. Two edges with their four classes pairwise
+at distances greater than one must allow a crossing. Indeed, in
+each edge block take the point of largest lifted error from the
+sum of its two representatives. In a repair of the sum of these
+points the four inputs lie in different pieces, so each takes
+exactly one output occurrence of its own class. Preserving the
+two pairs of classes would preserve the sum of the two small
+errors as a real sum, contradicting maximality and injectivity.
+Thus the four classes are paired across the original edges.
+When the new pairs have distance greater than two, both are
+edges of \(G\).
+
+Call the vertices of degree at least \(\sqrt e/2\) in \(G\)
+high and the remaining vertices low. Let \(H\) be the list of
+high representatives, of size at most \(4\sqrt n\). Every edge
+has a high endpoint. For a fixed edge \(xy\), all but
+\(O(|C|n^{0.05})=o(e)\) of the other edges have both ends
+at distance greater than two from \(x,y\). For each such edge
+the crossing produces an ordered choice of neighbours of \(x,y\)
+in \(G\), which determines that edge. Hence
+\(\deg_G(x)\deg_G(y)\ge e-o(e)\), as required.
+
+\subsection*{Controlling the high endpoints}
+Say a low class is paid if its representative is the sum of
+at most two signed entries of \(H\) and at most ten signed terms
+of \(\mathcal F\). Let \(X\) be the unpaid low vertices of
+\(G\)-degree at least \(n^{0.25}\). If \(|X|\le n^{0.25}\),
+there are at most \(2n^{0.25}|C|\) edges incident to unpaid low
+vertices. Keep those as ordinary blocks together with the nonedge
+blocks. All other points use at most three terms of \(H\) and
+fine errors, so Lemma~\ref{finish} applies with \(\delta=0.14\).
+
+Now \(|X|>n^{0.25}\). Let \(H_*\) consist of high vertices
+incident in \(G\) to a low vertex. We claim that for \emph{every}
+nonzero multiplier satisfying \(|\theta|\le\tau\) on \(\mathcal F\)
+and \(|\theta|\le 1/100\) on \(H\), one has
+\begin{equation}\label{smallH}
+                 \max_{h\in H_*}|\theta(h)|\le 100\tau .
+\end{equation}
+Here \(\theta\) denotes the corresponding centred lift.
+Otherwise negate the multiplier if necessary so that the maximum
+\(M=\max_{h\in H_*}|\theta(h)|>100\tau\) is attained with positive sign
+at \(h_0\). Fix an edge \(x_0h_0\) with \(x_0\) low.
+Outside \(O(n^{0.15})\) exceptions, \(x\in X\) has distance
+greater than six from both ends. It has a neighbour in \(G\)
+at distance greater than six from both ends, by the degree
+threshold for \(X\). Crossing these two edges forces \(xh_0\)
+to be an edge, since the other crossing would pair two low
+vertices at distance greater than two.
+
+For each such \(x\) take the actual point \(a_x\) maximizing the
+lift of \(a_x-x\) over all edge blocks incident to \(x\). Denote
+the other class of this edge by \(h_x\). We have
+\[
+ M-3\tau\le \theta(a_x-x)\le M+3\tau,\qquad
+                  M-6\tau\le\theta(h_x)\le M.
+\]
+Choose two of these vertices \(x,y\) such that
+\(\operatorname{dist}(x,y),\operatorname{dist}(x,h_y)\) and
+\(\operatorname{dist}(y,h_x)\) all exceed six. For each of the
+three restrictions fixing the appropriate one of the two vertices
+excludes \(O(n^{0.15})\) other vertices, so counting ordered pairs
+gives the choice. The two own distances exceed two.
+
+Consider a repair of \(a_x+a_y\). The occurrences at \(x,y\)
+are in separate pieces with no other inputs. If the two high
+inputs are also in separate pieces, all four inputs are matched
+individually. Pairing \(x,y\) together is impossible. Thus the
+outputs lie on edges incident to \(x,y\), respectively.
+Their offsets from \(x,y\) have the same real sum as the two
+maximal offsets, forcing the original pair. This is impossible.
+
+It remains that the high inputs are together in a piece. Their
+actual lifted sum is in \([2M-14\tau,2M+2\tau]\).
+Since the piece error and all set-aside labels have absolute lift
+at most \(\tau\), there must be a live output there. Each such
+output is within distance one of both high classes, hence at
+distance greater than five from both \(x,y\).
+
+If \(x,y\) each take just one output, that output matches its
+input class. Any remaining live output belongs to the high piece,
+since a single unused output on its own would be set aside.
+The two matched outputs cannot pair together. Their partners,
+if live, form high neighbours in \(G\) and hence lie in \(H_*\).
+A set-aside partner gives offset at most \(3\tau\) in absolute
+value, and the other offset is at most \(M+3\tau\), too small
+in sum. With both partners live the two maxima again preclude
+the repair. All these sums of offsets have absolute lifts small
+enough that the congruences are real equalities.
+
+Finally suppose the piece of \(x\) takes two outputs. The case
+of \(y\) is symmetric. The piece of \(y\) matches it individually,
+and the high piece has one output, in a live class \(w\).
+We have \(\theta(w)\ge2M-16\tau>M\), with no wrap since
+\(M\le1/100\). At least one of the two outputs in the piece
+of \(x\) has a live low class \(u\). Otherwise its piece equality
+would pay for \(x\), using the two output labels, the discrepancy
+from \(x\), and the piece error. Now \(u\) is within one step of
+\(x\), and cannot pair with \(y\) by the prohibition on separated
+low-low edges. If \(u\) pairs with the other output of its piece,
+then \(w\) pairs with \(y\). Otherwise \(w\) pairs with \(u\).
+In either case \(w\) is at distance greater than two from its
+low partner, so \(w\in H_*\), a contradiction.
+This proves \eqref{smallH}.
+
+Group the points of low-high edges by their low class. Each
+point differs from its low representative by an offset of
+absolute lift at most \(103\tau\), for every multiplier in
+the claim. Using an actual point of each block as centre
+gives \(206\tau\). These are admissible ordinary offsets in
+Lemma~\ref{finish}, by the universal assertion \eqref{smallH}.
+There are at most \(|C|\) such blocks, in addition to the
+nonedge blocks. High-high points use two entries of \(H\)
+and fine errors. Apply Lemma~\ref{finish} with \(D=H\) and
+\(\delta=0.14\) to prove Proposition~\ref{alphabet}.
+
+\section{Extending partial representations}\label{sec:extend}
+\begin{lemma}\label{extension}
+Suppose all points except at most \(n^{1-\beta}\) disjoint
+ordinary blocks have expressions by two summands from a set
+of at most \(n^{0.50002}\) labels, plus fine errors. Suppose
+the ordinary offsets are fine. Then \(\log p\ll\sqrt n\).
+\end{lemma}
+\begin{proof}
+Adjoin zero to the set of labels. We extend the expressions
+while the number \(s\) of ordinary blocks exceeds \(n^{0.50009}\).
+Freeze the old expressions for one round. Use departures for all
+ordinary pairs, keeping old outputs as actual points. At least one
+of the following three cases accounts for \(\gg s^2\) pairs.
+Use the ordinary contraction of Section~\ref{sec:tail} when
+both outputs are ordinary. If exactly one output is expressed,
+use the sampling fact with the ordinary output as symbol.
+A frequent pivot \(i\) marks \(x_i\) and frequent ordinary
+output representatives to express the partners. Joint hits
+mark the partner and ordinary output representatives to express
+the row index. In each expression the two summands of the
+expressed output are retained. Both cases cost \(O(\sqrt s)\)
+new fine marks for a fixed proportional decrease.
+
+With two expressed outputs, each of \(\gg s\) rows has
+\(\gg s\) distinct partners and a word of four summands per
+partner. For a fixed such row greedily assign two occurrences
+per partner, whenever possible, with load limit
+\(L=\ceil{s/n^{0.1}}\) per label. If fewer than half the partners
+can be served in some row, each failed word has at least three
+occurrences among the labels with final load at least \(L-1\).
+Indeed two occurrences outside this list would fit even if equal.
+There are \(O(n^{0.1})\) such labels. Mark these and the pivot
+representative to express all the failed partners, leaving at most
+one summand and padding by zero.
+
+Otherwise use the assigned pairs on two independent copies of
+the label set, sampling each at rate \(r=n^{-0.00003}\).
+The hit count \(Y\) in each rich row has mean \(\gg sr^2\)
+and variance at most \(2L\E Y\). Conditional on a hit, at most
+\(2L\) pairs use either tested coordinate in the same role.
+Thus with probability \(1-o(1)\) there are \(\gg sr^2\) hits
+in the row. An independent partner sample at rate \(1/(sr^2)\)
+serves a positive fraction of rows in expectation. Marking
+the chosen labels and partners costs
+\[
+            O(n^{0.50002}r+r^{-2})=O(n^{0.49999})
+\]
+in expectation. As in Section~\ref{sec:tail} we can attain both
+the decrease and the cost bound up to constants. Subtract the
+partner and use marks for the two hit summands. This leaves just
+two summands, irrespective of any coincidences between them.
+
+All new marks go in \(S_1\). Each expression is extended over
+its block using ordinary offsets. Each step multiplies the
+height bounds, with one included, by an absolute constant.
+The \(O(\log n)\) rounds use \(O(n^{(1-\beta)/2}
++n^{0.49999}\log n)\) marks, which fit \eqref{fine}.
+Adjoin the remaining ordinary representatives to the set of
+summands and use zero for their second summand. The resulting
+size is at most \(n^{0.5001}\) for large \(n\), so
+Proposition~\ref{alphabet} applies.
+\end{proof}
+
+\section{Reducing the table of equalities}\label{sec:pre}
+We now start the general proof. Begin with singleton blocks and
+use only \(S_0\) during reductions. Let \(m\) be the current number
+of blocks and set
+\[
+                 U=n^{1-\beta},\qquad k=\sqrt m .
+\]
+If \(m\le n^{1-\beta/2}\) use Lemma~\ref{finish} with
+\(\delta=\beta/2\) and no old points. Otherwise carry out the
+following procedure. The table at a given stage is kept fixed
+until a restart on a smaller partition.
+
+\subsection*{Repeated output pairs and a first cutoff}
+Take one equation \eqref{depart} per unordered distinct input
+pair. For each output pair used more than once, order its input
+pairs cyclically and subtract from each equation the next one.
+The new output is the next input pair, and the error uses at
+most eight offsets at the start of the stage. The input and
+output pairs still differ. Each unordered output pair now
+occurs at most twice, once as an unchanged pair and once as
+a reassigned pair.
+
+Cancel a common input and output whenever they occur. This gives
+an edge with distinct ends. Call a vertex covered if it is an
+endpoint of one of the edges obtained so far. While fewer than
+\(U\) vertices are covered, look for an uncovered input \(i\)
+and any output \(u\) occurring for at least \(km^\alpha\)
+distinct uncovered partners \(j\). If found, mark \(x_i,x_u\)
+in \(S_0\) and use all these equations for edges \(j,v\), where
+\(v\) is the other output. There is no common input and output
+in these equations, since cancellation would already have covered
+an input. Each operation covers at least \(km^\alpha\) new
+vertices. Thus at most \(2km^{-\alpha}\) marks are used.
+
+Whenever at least \(U\) vertices have been covered, contract by
+the short paths of Section~\ref{sec:tail} and restart. Otherwise
+let \(I\) consist of the uncovered vertices. Retain for later
+use the following fact about the full table:
+\begin{equation}\label{cap}
+ \text{for }i\in I\text{ and any }u,\quad
+ \#\{j\in I:\ u\text{ is an output for }i,j\}<km^\alpha .
+\end{equation}
+Now form the pool of rows with all four entries in \(I\), omitting
+diagonal outputs. All four entries in each row are distinct.
+There are \(O(mU)\) missing ordered rows, including all diagonals.
+Indeed a vertex is an output in at most \(2m\) unordered rows,
+and only \(2m\) rows in all can have diagonal outputs.
+
+\subsection*{Two frequent incidences at one vertex}
+For the pool count the number of unordered rows in which a
+specified index is an input and a specified index is an output.
+Call this incidence heavy if the count exceeds \(km^{-a}\).
+Fix these designations for the whole stage. Each index has
+\(O(km^a)\) heavy neighbours in either role, by the input
+and output incidence bounds. In a row draw the heavy incidences
+as edges between its two inputs and two outputs.
+
+Suppose some index, in a fixed role, is incident to two heavy
+edges of the row in at least \(m^{1-t}\) rows. Call the index
+\(z\). The other indices on the same side form a set \(J\)
+of size \(\gg m^{1-t}\) by the multiplicity bounds. They all
+belong to \(I\). Whether \(z\) is an input or an output we have
+\[
+          x_j=x_{u_j}+x_{v_j}-x_z+f_j,\qquad j\in J,
+\]
+where both \(u_j,v_j\) belong to one set of \(O(km^a)\) indices
+and the errors are fine. Mark \(x_z\) and sample
+\(\ceil{km^{-t}}\) indices of that set uniformly without
+replacement, or take the whole set if smaller. Mark their
+representatives in \(S_0\). Each pair has probability
+\(\gg m^{-2(t+a)}\) of being sampled, so there is a choice
+making at least \(\gg m^{1-3t-2a}\) representatives \(x_j\)
+fine errors. Keep a set \(J'\) of \(\ceil{m^{1-4t}}\) such
+indices, possible since \(t>2a\).
+
+For each \(i\in I\) use the full table on partners
+\(J'\setminus\{i\}\), allowing arbitrary outputs.
+Sample the \(m\) representatives independently at rate
+\(r=m^{-1/2+10t}\). With probability at least \(1/2\) a whole
+output pair is sampled for this \(i\), for large \(m\).
+Indeed, if at least half are diagonal, there are
+\(\gg m^{1-4t}\) distinct such labels. Otherwise count hits
+on the nondiagonal pairs. With \(e\gg m^{1-4t}\) pairs, the mean
+is \(er^2\). Given a hit, at most two occurrences of that same
+pair and at most \(2km^\alpha\) pairs sharing a vertex need be
+counted in addition to independent contributions, by \eqref{cap}.
+Thus the relative variance is
+\[
+           O\big((er^2)^{-1}+ km^\alpha/(er)\big)=o(1).
+\]
+Repeating independently \(O(\log m)\) times and using a union
+bound and Markov's inequality gives one set of
+\(O(km^{10t}\log m)\le n^{0.50002}\) representatives serving all
+\(i\in I\). From the equations with \(j\in J'\), all points
+of those blocks are sums of two of these representatives and a
+fine error. The omitted blocks number less than \(U\).
+Lemma~\ref{extension} gives the desired bound in this case.
+
+We may consequently delete all rows in which a vertex has two
+heavy incidences. At most \(2m^{2-t}\) unordered rows are
+deleted. In every surviving row the heavy incidences form a
+matching.
+
+\subsection*{Dense rectangles}
+Count records \((i,j,u,v)\) of the remaining equations with
+both orders used on each side. If sets \(Y,W\), each of size
+at most \(m^{1/2+c}\), have at least \(m^{3/2-b}\) records
+with \(i\in Y,\ u\in W\), do the following. The records in
+this rectangle with \(i,u\) light number at most
+\[
+           m^{1+2c}km^{-a}=o(m^{3/2-b}).
+\]
+In the others \(j,u\) is light. Each fixed \(j\) has at most
+\(2|Y|\) such records by uniqueness of the input row.
+Consequently \(\gg m^{1-b-c}\) partners \(j\) each have at least
+\(m^{1/2-b}/4\) records with \(i,u\) heavy.
+For each such \(j\) the bipartite graph of pairs \(i,u\)
+has degrees at most two on the first side and \(km^{-a}\)
+on the second. It has a matching of size \(\gg m^{a-b}\)
+by greedy selection.
+
+Sample the two sides independently at rate \(m^{-3b}\), using
+separate copies even for overlapping sets. The probability of
+missing an entire matching for a given \(j\) is at most
+\(\exp(-\Omega(m^{a-7b}))\). Thus some sample of size
+\(O(km^{c-3b})\) serves all these partners. Mark the chosen
+representatives in \(S_0\) and take the edges \(j,v\)
+given by hits, using \(x_j-x_v=x_u-x_i+f\).
+They cover \(\gg m^{1-b-c}\) new vertices. Delete the rows
+touching the newly covered vertices and repeat the rectangle
+test, restarting as soon as the covered count reaches \(U\).
+There are \(O(m^{b+c})\) successful searches before a restart
+or termination. The total cost in this part of the stage is
+\[
+             O(km^{2c-2b})=O(km^{-\alpha}).
+\]
+
+\subsection*{Accounting and the surviving pool}
+All edges of one stage use the offsets at its start and new
+marks only. The short paths multiply the height bound, including
+one, by an absolute constant per restart. Each restart removes
+at least \(U/2\) blocks. Including a possible final stage, the
+number of stages is \(O(n^\beta)\), with \(O(n^{1/2-\alpha})\)
+marks per stage, even including a possible sample at a vertex
+with two heavy incidences. This proves both allowances for
+\(S_0\) in \eqref{fine} at every prefix. In particular the
+preceding ordering arguments are justified independently of
+which branch terminates the construction.
+
+If none of the preceding conclusions applies, the surviving
+ordered input pairs on \(m>n^{1-\beta/2}\) indices have
+\begin{equation}\label{missing}
+        O(mU+m^{2-t})=O(m^{2-\beta/2})
+\end{equation}
+missing rows. Indices covered but not contracted remain among
+the \(m\) indices, with their rows removed. Each input pair has
+at most one unordered output, with the global bound of two
+preimages for any unordered output among unordered rows.
+The cross counts have upper bound \(km^\alpha\).
+The heavy incidences form a matching in every row, and
+\begin{equation}\label{rect}
+ \#\{(i,j,u,v):i\in Y,\ u\in W\}<m^{3/2-b}
+ \quad \big(|Y|,|W|\le m^{1/2+c}\big)
+\end{equation}
+in the record convention above.
+
+\section{Orienting the surviving equations}\label{sec:walk}
+Use ordered inputs \(i,j\), giving each surviving choice of
+partner \(j\) weight \(1/m\). This is a substochastic experiment:
+a missing row kills the experiment. Write its substitution as
+\[
+                     x_i=x_u+x_v-x_j+f .
+\]
+If the row has no heavy incidences, continue to \(j\), retaining
+\(u,v\) as leaves. Otherwise extend the heavy matching to the
+perfect matching between the two inputs and two outputs. Continue
+from \(i\) to its matched output, say \(u\), keeping \(j,v\)
+as leaves. When substituting for a term with negative sign,
+negate the entire expression. The signs of all terms and errors
+are thereby fixed.
+
+Let \(P\) be the transition matrix to the continuation. Let \(B\)
+be the matrix of expected counts of all three noninitial indices
+in the row, using zero counts on a kill. Then \(0\le P\le B\)
+entrywise. The row sums of \(B\) are at most three and its column
+sums at most 20. Indeed a specified partner occurs at most \(m\)
+times and a specified output in at most \(4m\) ordered rows.
+All entries of \(B\) are \(O(m^{-1/2+\alpha})\). For every \(i\)
+form the graph on the \(m\) indices whose edges are the two leaves
+of the transitions starting at \(i\), with multiplicities.
+Form also the graph for each fixed continuation index, over
+transitions ending there.
+
+\begin{lemma}\label{graphs}
+Each of these \(2m\) graphs has \(O(m)\) edges, maximum degree
+\(O(km^{-a})\), and bounded edge multiplicities. A given unordered
+pair occurs as leaves in \(O(km^\alpha)\) transitions in all.
+Furthermore
+\begin{equation}\label{spread}
+           \max_{i,z}(P^3)_{iz}\le \max_{i,z}(B^3)_{iz}
+                                  \le m^{-1/2-c/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every incidence between a state (initial or continuing) and a leaf
+is either on the same side of the equation or light. A same-side
+pair has bounded multiplicity. Fixing a state and both leaves
+specifies three labels, hence a pair on the same side in each
+of a bounded number of assignments of the roles. This proves
+the graph bounds. The total multiplicity of any leaf pair follows
+from the cross bound and the same-side bounds.
+
+In \(\sum_{x,y}B_{ix}B_{xy}B_{yz}\), terms with
+\(B_{ix}\) or \(B_{yz}\) at most \(100m^{-1/2-c}\) contribute
+\(O(m^{-1/2-c})\), by bounded column or row sums.
+The other \(x\)'s and \(y\)'s range over sets of size at most
+\(m^{1/2+c}\) each. By \eqref{rect} the sum of the middle
+entries on their product is at most
+\(m^{1/2-b}+m^{2c}\), counting also the partner entries.
+Multiplying by the two maximum entry bounds gives
+\(O(m^{-1+2\alpha}(m^{1/2-b}+m^{2c}))\).
+The exponents in \eqref{par} give \eqref{spread}.
+\end{proof}
+
+\subsection*{Trees and their leaf sets}
+Fix
+\[
+                 h=\ceil{(\beta/1000)\log m}.
+\]
+At a root \(i\), first use three full levels of substitutions,
+expanding all three terms at each node independently.
+From the resulting 27 states run independent paths of length
+\(h\) as above, with two leaves at each step and the final state
+also a leaf. A kill anywhere discards the whole tree. Every
+surviving tree gives an exact signed expression for \(x_i\)
+using \(27(2h+1)\) leaf occurrences and the signed sum of
+\(13+27h\) row errors. Say the tree is good if it survives,
+has distinct leaf labels, and the leaf set spans at most
+\(L_0\) edges in each graph of Lemma~\ref{graphs}, counting
+multiplicity.
+
+\begin{lemma}\label{good}
+For a sufficiently large absolute constant \(L_0\),
+all but \(O(m^{1-\beta/4})\) roots have good probability at least
+\(1/2\).
+\end{lemma}
+\begin{proof}
+First average over a uniform root. The total mass of missing
+partners summed over all states is \(O(m^{1-\beta/2})\)
+by \eqref{missing}. At any specified node or path position,
+the probability at a given state before testing that row, with
+survival along its ancestry, is at most \(20^{h+3}/m\)
+by the column bound. Summing over tests gives failure probability
+\(O((h+1)20^{h+3}m^{-\beta/2})\).
+This is \(o(m^{-\beta/4})\). Thus outside the stated number
+of roots the survival probability is at least \(3/4\).
+
+For the other failures use unconditional bounds on the probability
+of survival with a violation, for each root. Reveal paths in order
+after their starting states are fixed. At each transition the
+chance a prescribed label appears among the three terms is
+\(O(m^{-1/2+\alpha})\). The three terms are distinct, so leaf
+collisions have probability \(O((h+1)^2 m^{-1/2+\alpha})\).
+In particular a terminal state at its last step is checked
+against earlier leaves, and is distinct from the two leaves
+of that step.
+
+Fix one tested graph \(G\). A leaf pair from a transition will
+be called a block for this paragraph. A block meets the
+neighbourhood of any prescribed label with probability
+\(O(m^{-2a})\) given the history before that step, by the degree
+bounds in the starting graph and in \(G\). A union bound over
+placements of a sufficiently large constant number of such
+blocks shows that the number meeting each such neighbourhood is
+bounded simultaneously for all graphs and labels with failure
+probability \(o(1)\). Indeed \(r\) specified positions cost
+\((O(m^{-2a}))^r\) by successive conditioning, and there are
+\(O(m^2(27h)^r)\) choices. The 27 terminal labels contribute
+only a bounded number more. Thus the induced maximum degrees
+are bounded, using also bounded edge multiplicities.
+
+It remains to bound the induced matching numbers. Omit the
+first three blocks and the terminal of each path temporarily.
+For a specified later block, condition just before the three
+transitions immediately preceding it. The distribution at the
+start of the block, with survival, is bounded by the maximum
+entry of \(P^3\). The probability that the two leaves make
+an edge of \(G\) is therefore at most
+\[
+ O(m)\cdot O(km^\alpha)\cdot m^{-1}\cdot m^{-1/2-c/2}
+                 =O(m^{\alpha-c/2}),
+\]
+using the total multiplicity of a leaf pair. For two leaf
+positions in distinct blocks, the later block hits the
+neighbourhood of the earlier leaf with probability \(O(m^{-2a})\)
+conditional just before the later block. This holds also across
+different paths revealed successively.
+
+For a matching of leaf positions charge each edge to its later
+block, using that same block when both ends are in it. Each block
+is charged at most twice. Greedy selection keeps at least a fixed
+fraction of the edges with charged block indices separated by at
+least four on each path. In increasing order, each previous
+selected event is then measurable before the three preceding
+transitions needed for a within-block test. For a cross-block
+test one conditions immediately before the later block, when the
+earlier label is known. These bounds include survival up to the
+required positions, without conditioning on future survival.
+Thus any \(r\) such specified edges cost
+\((O(m^{-c/3}))^r\). There are \(O(m(54h)^{2r})\)
+choices including the graph. A sufficiently large fixed \(r\)
+makes the failure probability \(o(1)\). Restoring the omitted
+positions changes the matching number by a constant.
+The endpoints of a maximal matching meet all edges, so the
+degree and matching bounds give the required \(L_0\).
+\end{proof}
+
+\section{Controlling intersections of two trees}\label{sec:moment}
+Let \(T\) be the leaf set of a fixed good tree. Set
+\(\gamma=\eta k\) with a small absolute constant \(\eta>0\).
+Give label \(z\) weight \(b_z=1+\gamma\1_T(z)\).
+We estimate the excess over one of the product of leaf weights
+on a second tree. The signs on the leaves play no role in
+this upper bound.
+
+Let \(K=P+R\) be the transition matrix in which each transition
+with leaves \(u,v\) is weighted by \(b_u b_v\). Thus a surviving
+choice now contributes \(b_u b_v/m\) to its matrix entry.
+Put \(r=R\1\), \(g=\gamma\1_T\), with \(\1\) the vector of ones.
+The matrix \(R\) is nonnegative. Given any fixed \(\rho>0\),
+choose \(\eta\) sufficiently small that for large \(m\)
+\begin{equation}\label{pert}
+ \max_i\sum_j R_{ij},\ \max_j\sum_i R_{ij}\le \rho,
+ \qquad
+ \|r\|_1+\|g\|_1=O((h+1)^2 k m^\alpha).
+\end{equation}
+Indeed each row or column sum is bounded by
+\[
+       O(\gamma |T|km^{-a}/m)+\gamma^2 L_0/m ,
+\]
+using both families of graphs. For the total sum of \(R\),
+a specified leaf occurs in \(O(m)\) transitions by the column
+sum of \(B\), and a specified pair occurs in \(O(km^\alpha)\).
+Thus the total is \(O(\gamma |T|+\gamma^2|T|^2km^\alpha/m)\).
+
+\begin{lemma}\label{second}
+For a root with good probability at least \(1/2\), let the
+second tree be sampled conditional on goodness and let \(T'\)
+be its leaf set. Uniformly in \(T\) and that root,
+\[
+        \E\big[(1+\gamma)^{|T\cap T'|}-1\big]
+                                     =O(m^{-c/4}).
+\]
+\end{lemma}
+\begin{proof}
+For a path of length \(h\) the expected product on survival,
+with zero on failure, is \(K^h(\1+g)\). The survival probability
+vector is \(P^h\1\). Their difference is bounded entrywise by
+\begin{equation}\label{q}
+ q=K^h g+\sum_{s=0}^{h-1}K^s r,
+\end{equation}
+by telescoping \(K^h-P^h\) and using \(P^j\1\le\1\).
+We claim that
+\begin{equation}\label{qbounds}
+       \|q\|_\infty=O(1),\qquad
+                   \|B^3 q\|_\infty=O(m^{-c/4}).
+\end{equation}
+Take \(\rho<1\). The column sums of \(K^s\) are at most
+\(21^h\le m^{\beta/100}\) for \(s\le h\) and large \(m\).
+By \eqref{spread} and \eqref{pert}, for \(v=r,g\) and \(s\le h\)
+\[
+ \|B^3 K^s v\|_\infty
+ \le m^{-1/2-c/2}\,21^h \|v\|_1
+       \ll (h+1)^2 m^{-c/2+\alpha+\beta/100}
+       \ll m^{-c/3}.
+\]
+This gives the second bound in \eqref{qbounds}, with room
+for the sum over \(s\).
+
+For the first bound expand in words in \(P,R\).
+Among words of length \(l\) avoiding three consecutive \(P\)'s
+the sum of the maximum-row-sum norms is at most
+\(2^l\rho^{\floor{l/3}}\), since \(\|P\|_{\infty\to\infty}\le1\).
+Choose \(\rho\) so small that this is summable in \(l\) and
+\[
+              2^h\rho^{\floor{h/3}}\gamma=o(1).
+\]
+For example \(2\rho^{1/3}<\exp(-2000/\beta)\) suffices.
+The words with no such triple now contribute \(O(1)\) to
+\eqref{q}, by \(\|r\|_\infty\le\rho\).
+For all other words split at the first three consecutive
+\(P\)'s. The suffix summed over all possibilities after the
+triple, together with the triple, gives \(P^3 K^s v\) for
+some \(s\) and \(v=r,g\). This is bounded by \(B^3K^s v\)
+entrywise. The prefixes have summable norms by the avoidance
+bound. Summing over the possible lengths in \eqref{q} gives
+\(O((h+1)m^{-c/3})\), proving \eqref{qbounds}.
+
+Given the 27 starting states \(x_1,\ldots,x_{27}\), independence
+shows that the expected product on survival minus the probability
+of survival is at most a constant times
+\(\sum_{j=1}^{27}q(x_j)\). Indeed each of the 27 factors before
+subtraction is at most \(1+\|q\|_\infty\), and the difference
+on each path is bounded by \(q\). The expectation of the sum
+over the initial three levels, assigning zero on a kill, is
+bounded by \(B^3q\) at the root. One may drop the survival
+requirements on the other branches when counting a particular
+descendant. Finally the product minus one on a surviving tree
+is nonnegative. Restricting to good trees and dividing by their
+probability costs at most two. On a good tree the leaf product
+is exactly \((1+\gamma)^{|T\cap T'|}\).
+\end{proof}
+
+\section{Counting the multipliers}\label{sec:end}
+Let \(D\) be the representatives of the roots in
+Lemma~\ref{good} with good probability at least \(1/2\).
+We prove that \(D\) admits simultaneous approximation. This
+step also explains why errors in \eqref{depart} are allowed.
+
+For a multiplier \(l\in\Fp\) put \(Z_j=\exp(2\pi i l x_j/p)\)
+for all \(m\) representatives. Record the box of the fine marks
+as in \eqref{approx}, using sufficiently fine subdivisions also
+to determine the phase of each signed sum of tree errors to
+complex absolute accuracy \(m^{-3}\). Indeed the sum contains
+\(13+27h\) fine errors and the required precision is only an
+additional polynomial factor. This still costs \(\exp(O(\sqrt n))\)
+boxes. Determination here means an approximation fixed by the
+box, for example by using the midpoint in every coordinate.
+Use the fixed error expression for each row.
+
+Observe independent variables \(Y_j=Z_j+N_j\), where the
+real and imaginary parts of \(N_j\) are independent centred
+Gaussians of variance \(\gamma/2\).
+For each root in \(D\), average over the finite law of a good
+tree from that root. For each tree take the product of its
+\(Y_j\)'s at the leaves, using a conjugate for a negative sign,
+and multiply by the unit phase of its combined signed error
+as approximated from the box. Denote the average by \(\widehat Z_i\).
+It is a deterministic function of the box and observations.
+The mean of each product, including the unit factor, differs from
+\(Z_i\) by at most \(m^{-3}\), by distinctness of the leaves.
+
+For two fixed good trees the absolute covariance of their products
+is at most \((1+\gamma)^{|T\cap T'|}-1\), using complex covariance
+with the second product conjugated. Indeed, unshared leaf means
+have modulus one. Each shared factor has expectation equal to
+the product of its means plus a term of modulus at most \(\gamma\).
+Expand and remove the term with no correction. Independence
+between different labels and Lemma~\ref{second} therefore give
+\begin{equation}\label{mse}
+              \E|\widehat Z_i-Z_i|^2\ll m^{-c/4}.
+\end{equation}
+The bound is uniform in the multiplier.
+
+For any fixed \(\epsilon>0\), a single estimate misses by
+more than \(\epsilon/4\) with probability at most \(m^{-c/5}\)
+eventually. Take a fixed odd number \(J>20/c\) of independent
+copies of the observations. Use real and imaginary medians
+separately. The probability of at least half the copies missing
+at a particular coordinate is at most \(2^J m^{-Jc/10}\).
+By a union bound the simultaneous complex error is below
+\(\epsilon/2\) on all of \(D\) with probability at least
+\(3/4\) for sufficiently large \(m\).
+
+Fix one box. If two different multipliers in it can fit the same
+output estimates to this accuracy, their difference is a nonzero
+multiplier satisfying \eqref{approx}. Indeed chord length on
+the unit circle is at least four times distance in turns.
+Otherwise the success regions of the multipliers in that box
+are disjoint in the space of the \(Jm\) observations.
+Under the centred Gaussian law with the same variances, each
+region has probability at least
+\[
+                   (3/4)^2\exp(-2Jm/\gamma).
+\]
+To see this, the likelihood ratio of the translated law to the
+centred law has second moment \(\exp(2Jm/\gamma)\) under the
+latter. In one real coordinate of variance \(\sigma^2\) shifted
+by \(v\) this moment is \(\exp(v^2/\sigma^2)\), by completing
+the square, and the squared shifts sum to \(Jm\).
+Apply Cauchy--Schwarz on the success region.
+Thus each box in the disjoint case has at most
+\(\exp(O(\sqrt m))\) multipliers. Summing over boxes proves
+the alternative in \eqref{approx}.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+The procedure of Section~\ref{sec:pre} either terminates by
+the small block count, terminates by Lemma~\ref{extension},
+or reaches the table of Section~\ref{sec:walk}. Each restart
+strictly reduces the block count, with the stated uniform
+bounds on all prefixes. In the last case regard the points in
+the blocks represented by \(D\) as old, using one entry of
+\(D\) and an initial fine offset. The other blocks number
+\(O(m^{1-\beta/4})\le n^{1-\beta/8}\) for large \(n\).
+Lemma~\ref{finish} applies with \(\delta=\beta/8\) by the
+simultaneous approximation just proved.
+
+Thus in all cases \(\log p\le C\sqrt n\) for an absolute
+\(C\) and all sufficiently large \(n\). The bound at the start
+of Section 1 permits enlarging \(C\) to include all bounded \(n\).
+With \(c_0=C^{-2}\) we obtain the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+We include an elementary construction, using the symmetric-square
+principle of \cite{cy}. For \(p>3\) let \(x_i=\floor{p/2^i}\)
+for \(0\le i\le\floor{\log_2p}\) and take the residues of zero
+and all \(\pm x_i\) as a set \(C\). Every member \(x\) has a
+nontrivial expression \(2x=u+v\) within \(C\).
+Indeed \(x_0=0\) modulo \(p\), \(x_{\floor{\log_2p}}=1\)
+and \(2x_i=x_{i-1}-d_i\) with \(d_i\in\{0,1\}\).
+Use also the reflected expressions and \(2\cdot0=1+(-1)\).
+In particular each \(3x\) is the sum of three members of \(C\)
+not all equal to \(x\).
+
+For a pair of elements of \(C+C\) use four summands from \(C\).
+If the other two pairings both give the same unordered pair
+of sums, at least three summands agree. Indeed for summands
+\(a,b,c,d\) initially paired as \(a+b,c+d\), equality with the
+other two pairings gives \(b=c\) or \(a=d\), and \(b=d\)
+or \(a=c\), respectively. It remains to repair \(\{2x,x+y\}\).
+Some term \(u\) of the triple for \(3x\) is outside
+\(\{x,2x-y\}\), since otherwise for \(x\ne y\) the number
+\(j\in\{1,2,3\}\) of terms different from \(x\) would give
+\(j(x-y)=0\). For \(x=y\) use nontriviality.
+Then \(\{u+y,3x-u\}\) works. This proves that \(C+C\) has no
+unique sums, and \(|C+C|=O((\log p)^2)\).
+For \(p=3\) use the whole field.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bedert}
+B. Bedert, \emph{On unique sums in abelian groups},
+Combinatorica \textbf{44} (2024), no.~2, 269--298.
+\href{https://doi.org/10.1007/s00493-023-00069-w}{doi:10.1007/s00493-023-00069-w}.
+
+\bibitem{cy}
+J.-L. Cao and Y. Yuan, \emph{A second-logarithm lower bound for sets
+with no unique sums}, preprint, 2026. \arx{2608.06728v1}.
+
+\bibitem{davis}
+C. Davis, \emph{A lower bound for sets without unique sums},
+\href{https://itsdavis.com/solved-conjectures/results/green-27-no-unique-sums/proof/}{online proof}
+in \href{https://itsdavis.com/solved-conjectures/results/green-27-no-unique-sums/}{Green 27 and sets without unique sums},
+Solved conjectures, December 2026. See also the
+\href{https://itsdavis.com/solved-conjectures/results/green-27-no-unique-sums/audit/}{source and audit notes}.
+
+\bibitem{green}
+B. Green, \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{\emph{100 open problems}},
+Problem~27, p.~16.
+
+\bibitem{he}
+X. He, \emph{A near-quadratic lower bound for sets with no unique sums},
+\href{https://github.com/xinjiegit/ben_27_formalization/blob/f70352964007662e97a810c880abbfea1e2ea262/NUS_edited.tex}{working manuscript}, dated 21 July 2026, commit
+\texttt{f7035296}.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-18-000003&version=1}{Palomar registration PALOMAR-2026-08-18-000003, version 1}.
+
+\bibitem{hy}
+J. Hou and K. Yang, \emph{A near-quadratic lower bound for sets with
+no unique sums}, first version, 7 October 2026.
+\arx{2610.09349v1}.
+\bibitem{draft}
+J. Hou and K. Yang, \emph{Multiscale covers and ternary cycles
+for sets with no unique sums}, working draft. See also the
+accompanying research notes \emph{A conditional quadratic lower
+bound from diffuse sum repairs}, \emph{Transferring phase estimates
+to partial covers} and \emph{Local conservation and quadratic
+lower bounds for no-unique-sums subsets}.
+\end{thebibliography}
+\end{document}
