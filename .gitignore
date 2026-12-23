@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+name = "green27"
+version = "1.0.0"
+defaultTargets = ["Green27Complete"]
+
+[leanOptions]
+maxHeartbeats = 1000000
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "1082fe00c1d9aef84df818af79102460ba04ff85"
+
+[[lean_lib]]
+name = "Green27Complete"
+
+[[lean_lib]]
+name = "Green27"
+roots = ["Green27", "FiniteSimultaneousApproximation", "SmallIntegerModel", "OmittedDiagonal"]
+globs = ["Green27"]
