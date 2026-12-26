@@ -341,14 +341,17 @@ eight-term relations into pieces and uses a graph on classes of
 labels to find a small list for completion.
 \item \emph{Dispersed incidences.} After further contractions prompted
 by dense rectangles, the surviving table satisfies the rectangle
-criterion of Lemma~\ref{lem:graphs}. This gives three-step spreading.
+criterion of Lemma~\ref{lem:graphs}, which gives three-step spreading.
 The random repair trees of Sections~\ref{sec:walk} and~\ref{sec:moment}
-then expand three full levels and continue along \(27\) independent
-paths. Controlling leaf intersections lets us recover character
-values and simultaneously approximate all but
-\(O(m^{1-\beta/4})\) of the \(m\) representatives.
-Lemma~\ref{lem:finish} completes the proof.
+expand three full levels and continue along \(27\) independent paths;
+controlling leaf intersections lets us recover character values.
+Section~\ref{sec:end} applies this to the surviving table to
+simultaneously approximate all but \(O(m^{1-\beta/4})\) of the \(m\)
+representatives, and Lemma~\ref{lem:finish} completes the proof.
 \end{enumerate}
+
+Section~\ref{sec:upper} gives a self-contained elementary proof of
+the quadratic upper bound in Theorem~\ref{thm:main}.
 
 Sections~\ref{sec:geometry}--\ref{sec:threshold} can be read without
 the prime-field reduction. Section~\ref{sec:geometry} passes from
@@ -360,8 +363,11 @@ paths give a cover in mean square, and linearization refines it to
 a coordinatewise cover. Each round increases the logarithm of the
 covering number by \(O_\delta(R(A))\), so the total cost of
 \(O(\log n)\) rounds is \(O_{\delta,K_0}(\sqrt n)\).
-Section~\ref{sec:threshold} proves Theorem~\ref{thm:boundary} and
-gives examples in the integers and in prime fields.
+Section~\ref{sec:applications} deduces consequences for Freiman
+homomorphisms, torsion, high-order rectification, and maps with local
+exceptions. Section~\ref{sec:threshold} proves
+Theorem~\ref{thm:boundary} and gives examples in the integers and in
+prime fields.
 
 \section{Precision framework, elementary operations, and completion}\label{sec:framework}
 
@@ -2890,14 +2896,14 @@ Section~\ref{sec:critical}.
 
 \section*{Formal verification}
 We have formalized Theorems~\ref{thm:main}--\ref{thm:boundary}
-and~\ref{thm:rt} in Lean~4. The four results are collected in
-\href{https://github.com/YangKai0011/Green27/blob/3cfc28fb221dfbfcb159670760c4f24614634917/output/Merged.lean}{\texttt{Merged.lean}}
-under the name \texttt{Green27.Repair.Merged.headlines}.
-The repository
-\href{https://github.com/YangKai0011/Green27/tree/3cfc28fb221dfbfcb159670760c4f24614634917}{\texttt{YangKai0011/Green27}}
-(commit~\texttt{3cfc28fb22}) contains the source files, instructions
-for reproducing the checks and an
-\href{https://github.com/YangKai0011/Green27/blob/3cfc28fb221dfbfcb159670760c4f24614634917/output/Green27_Merged_Index.tsv}{index of the corresponding Lean declarations}.
+and~\ref{thm:rt} in Lean~4, with the four headline statements
+collected in
+\href{https://github.com/YangKai0011/Green27/blob/3cfc28fb221dfbfcb159670760c4f24614634917/output/Merged.lean}{a summary file}.
+The
+\href{https://github.com/YangKai0011/Green27/tree/3cfc28fb221dfbfcb159670760c4f24614634917}{public repository}
+contains the source files, instructions for reproducing the checks,
+and an
+\href{https://github.com/YangKai0011/Green27/blob/3cfc28fb221dfbfcb159670760c4f24614634917/output/Green27_Merged_Index.tsv}{index of the corresponding formal declarations}.
 Some auxiliary lemmas are formalized as explicit finite estimates,
 and some Lean proofs differ from the arguments given here.
 
