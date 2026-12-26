@@ -1,6 +1,6 @@
 name = "green27"
-version = "1.0.0"
-defaultTargets = ["WholeReview", "ChaptersReview", "RemainingReview", "ProofAlignment"]
+version = "1.1.0"
+defaultTargets = ["FullAudit", "CriticalReview", "LatestEndpoints", "WholeReview", "ChaptersReview", "RemainingReview"]
 
 [leanOptions]
 maxHeartbeats = 1000000
@@ -41,6 +41,62 @@ srcDir = "formal"
 
 [[lean_lib]]
 name = "ProofAlignment"
+srcDir = "formal"
+
+[[lean_lib]]
+name = "Green27Critical"
+srcDir = "output"
+
+[[lean_lib]]
+name = "Green27CriticalSharp"
+srcDir = "output"
+
+[[lean_lib]]
+name = "Arbitrary"
+srcDir = "output"
+
+[[lean_lib]]
+name = "CriticalPartition"
+srcDir = "output"
+
+[[lean_lib]]
+name = "CriticalJoint"
+srcDir = "output"
+
+[[lean_lib]]
+name = "CriticalConsequences"
+srcDir = "output"
+
+[[lean_lib]]
+name = "Boundary"
+srcDir = "output"
+
+[[lean_lib]]
+name = "Lifted"
+srcDir = "output"
+
+[[lean_lib]]
+name = "ReductionMod"
+srcDir = "output"
+
+[[lean_lib]]
+name = "Details"
+srcDir = "output"
+
+[[lean_lib]]
+name = "Merged"
+srcDir = "output"
+
+[[lean_lib]]
+name = "CriticalReview"
+srcDir = "formal"
+
+[[lean_lib]]
+name = "LatestEndpoints"
+srcDir = "formal"
+
+[[lean_lib]]
+name = "FullAudit"
 srcDir = "formal"
 
 [[lean_lib]]

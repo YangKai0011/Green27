@@ -1,0 +1,956 @@
+def Green27.Repair.Merged.Theorem12 : Prop :=
+∀ (δ K : ℝ),
+  0 < δ →
+    δ < 1 / 2 →
+      1 ≤ K →
+        ∃ N C,
+          2 ≤ N ∧
+            0 < C ∧
+              ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (A : Finset G),
+                have n := A.card;
+                N ≤ n →
+                  ↑(Merged.R A) * Real.log ↑n ≤ K * √↑n →
+                    (δ * ↑n ^ 2 ≤ ↑(n.choose 2) - ↑(Finset.image (fun z => z.1 + z.2) A.offDiag).card →
+                        ∃ B ⊆ A, δ * ↑n / 4 ≤ ↑B.card ∧ Merged.Profile δ K C A B) ∧
+                      ((∀ x ∈ A, δ * ↑n ≤ ↑(Finset.filter (Additive.repeated A x) A).card) → Merged.Profile δ K C A A)
+def Green27.Repair.Merged.Profile : {G : Type} →
+  [AddCommGroup G] → [DecidableEq G] → ℝ → ℝ → ℝ → Finset G → Finset G → Prop :=
+fun {G} [AddCommGroup G] [DecidableEq G] δ K C A B =>
+  have n := A.card;
+  have d := Module.finrank ℤ (Selected.U₂ B);
+  Selected.simultaneous n (Merged.R A) C B ∧
+    (∀ (h : ℕ),
+        1 ≤ h →
+          have Y := {x | ∃ w, ∑ i, (w i).natAbs ≤ h ∧ ∑ i, w i • ↑i = x};
+          Y.Finite ∧ Real.log ↑Y.ncard ≤ C * √↑n + C * ↑(Merged.R A) * Real.log (2 * ↑h)) ∧
+      Real.log ↑{x | Green27.Sparse.Word B n x}.ncard ≤ C * (1 + 2 * K) * √↑n ∧
+        ↑d ≤ 48 / δ * ↑(Merged.R A) ∧
+          (∀ (p : ℕ),
+              Nat.Prime p →
+                have m := (Selected.homs B (ZMod p)).ncard;
+                p ^ d ≤ m ∧ ↑m ≤ ↑p ^ d * Real.exp (C * √↑n) ∧ (Real.exp (C * √↑n) < ↑p → m = p ^ d)) ∧
+            (∀ D ⊆ B, Selected.dissociated D → ↑D.card ≤ C * (1 + 2 * K) / Real.log 2 * √↑n) ∧
+              (∀ D ⊆ B,
+                  Selected.minimal D →
+                    Finite ↥(Selected.generated D) ∧ ↑(Nat.card ↥(Selected.generated D)) ≤ Real.exp (C * √↑n)) ∧
+                (Finite G → Selected.balanced B → Real.log ↑(Nat.card G).minFac ≤ C * √↑n)
+def Green27.Repair.Merged.R : {G : Type} → [AddCommGroup G] → [DecidableEq G] → Finset G → ℕ :=
+fun {G} [AddCommGroup G] [DecidableEq G] A =>
+  ((Finset.image (fun z => z.1 - z.2) (A ×ˢ A)).erase 0).sup (Merged.count A)
+def Green27.Repair.Merged.count : {G : Type} → [AddCommGroup G] → [DecidableEq G] → Finset G → G → ℕ :=
+fun {G} [AddCommGroup G] [DecidableEq G] A v => {z ∈ A ×ˢ A | z.1 - z.2 = v}.card
+def Green27.Repair.Endpoint.Partition : {V : Type} → [Fintype V] → Set (V → ℤ) → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] L c d =>
+  Module.finrank ℤ (Universal.GroupOf L) = Module.finrank ℝ ↥(Geometry.space L) ∧
+    ↑(Module.finrank ℝ ↥(Geometry.space L)) ≤ 3 * System.nV V * d ∧
+      Finite ↥(Submodule.torsion ℤ (Universal.GroupOf L)) ∧
+        Real.log ↑(Nat.card ↥(Submodule.torsion ℤ (Universal.GroupOf L))) ≤ c * √(System.nV V) ∧
+          ∀ (h : ℕ),
+            1 ≤ h →
+              ∃ t,
+                ↑t ≤ Real.exp (c * √(System.nV V)) * (1 + 2 * ↑h) ^ Module.finrank ℝ ↥(Geometry.space L) ∧
+                  ∃ p, ∀ (z y : ↑(Geometry.solutions L)), p z = p y → Geometry.fine L h ↑z ↑y
+def Green27.Repair.Boundary.SharpAtOne : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ (θ ε : ℝ),
+      0 < θ →
+        θ ≤ 1 →
+          0 < ε →
+            ∃ N,
+              ∀ (Q : ℕ) [inst : Fact (Nat.Prime Q)],
+                N ≤ Q →
+                  have d := CriticalSharp.width 1 Q;
+                  have A := Layers.set (Layers.coeff Q d);
+                  Q ≤ A.card ∧
+                    Boundary.Dense A ∧
+                      Boundary.Partners A ε ∧
+                        Boundary.Maximum A d ∧
+                          √↑A.card / (2 * Real.log ↑A.card) ≤ ↑d ∧
+                            ↑d ≤ 2 * √↑A.card / Real.log ↑A.card ∧
+                              θ / 8 ≤ Boundary.minimum A θ ∧ Boundary.minimum A θ ≤ C
+def Green27.Repair.Boundary.Beyond : Prop :=
+∀ (ω : ℕ → ℝ),
+  Filter.Tendsto ω Filter.atTop Filter.atTop →
+    ∃ v,
+      Filter.Tendsto (fun i => (Boundary.points (v i)).card) Filter.atTop Filter.atTop ∧
+        (∀ (i : ℕ),
+            have A := Boundary.points (v i);
+            Boundary.Dense A ∧ Boundary.Maximum A (v i).d ∧ ↑(v i).d ≤ ω A.card * √↑A.card / Real.log ↑A.card) ∧
+          (∀ (ε : ℝ), 0 < ε → ∀ᶠ (i : ℕ) in Filter.atTop, Boundary.Partners (Boundary.points (v i)) ε) ∧
+            ∀ (θ : ℝ),
+              0 < θ →
+                θ ≤ 1 → Filter.Tendsto (fun i => Boundary.minimum (Boundary.points (v i)) θ) Filter.atTop Filter.atTop
+def Green27.Repair.Boundary.minimum : {G : Type} → [AddCommGroup G] → Finset G → ℝ → ℝ :=
+fun {G} [AddCommGroup G] A θ => sInf (Boundary.ratios A θ)
+def Green27.Repair.Boundary.ratios : {G : Type} → [AddCommGroup G] → Finset G → ℝ → Set ℝ :=
+fun {G} [AddCommGroup G] A θ => Boundary.logRatio A '' {S | S ⊆ A ∧ θ * ↑A.card ≤ ↑S.card}
+def Green27.Repair.Boundary.logRatio : {G : Type} → [AddCommGroup G] → Finset G → Finset G → ℝ :=
+fun {G} [AddCommGroup G] A S => Real.log ↑{x | Green27.Sparse.Word S A.card x}.ncard / √↑A.card
+def Green27.Repair.Boundary.Maximum : {G : Type} → [AddCommGroup G] → [DecidableEq G] → Finset G → ℕ → Prop :=
+fun {G} [AddCommGroup G] [DecidableEq G] A d =>
+  (∀ (v : G), v ≠ 0 → {z ∈ A ×ˢ A | z.1 - z.2 = v}.card ≤ d) ∧ ∃ v, v ≠ 0 ∧ {z ∈ A ×ˢ A | z.1 - z.2 = v}.card = d
+def Green27.Repair.Boundary.Partners : {G : Type} → [AddCommGroup G] → Finset G → ℝ → Prop :=
+fun {G} [AddCommGroup G] A ε => ∀ x ∈ A, (1 - ε) * ↑A.card ≤ ↑(Finset.filter (Additive.repeated A x) A).card
+def Green27.Repair.Boundary.Dense : {G : Type} → [AddCommGroup G] → [DecidableEq G] → Finset G → Prop :=
+fun {G} [AddCommGroup G] [DecidableEq G] A => 1 / 16 * ↑A.card ^ 2 ≤ ↑(A.card.choose 2) - ↑(Additive.restricted A).card
+def Green27.Repair.Divergence.ArbitraryFactor : Prop :=
+∀ (ω : ℕ → ℝ),
+  Filter.Tendsto ω Filter.atTop Filter.atTop →
+    ∃ q w,
+      ∀ (k : ℕ),
+        have Q := q k;
+        have d := w k;
+        Nat.Prime Q ∧
+          Divergence.Stage ω (k + 1) Q d ∧
+            (∀ [inst : Fact (Nat.Prime Q)], Divergence.Rich ω (k + 1) Q d) ∧
+              Divergence.Lifted ω (k + 1) Q d ℤ ∧
+                ∀ (p : ℕ), Nat.Prime p → (4 * (d * Q) * Q + 1) ^ (d + 2) < p → Divergence.Lifted ω (k + 1) Q d (ZMod p)
+def Green27.Repair.Divergence.Breaks : {G : Type} →
+  [AddCommGroup G] → [DecidableEq G] → (ℕ → ℝ) → ℕ → ℕ → Finset G → Prop :=
+fun {G} [AddCommGroup G] [DecidableEq G] ω j d A =>
+  have n := A.card;
+  j ≤ n ∧
+    Additive.differences A d ∧
+      ↑d * Real.log ↑n ≤ ω n * √↑n ∧
+        ∀ (θ : ℝ),
+          0 < θ →
+            θ ≤ 1 →
+              2 ≤ θ * ↑j →
+                ∀ S ⊆ A,
+                  θ * ↑n ≤ ↑S.card →
+                    have Y := {x | Green27.Sparse.Word S n x};
+                    Y.Finite ∧
+                      θ * ↑j / 4 * √↑n ≤ Real.log ↑(Layers.sumset S n).card ∧ θ * ↑j / 4 * √↑n ≤ Real.log ↑Y.ncard
+def Green27.Repair.Divergence.Stage : (ℕ → ℝ) → ℕ → ℕ → ℕ → Prop :=
+fun ω j Q d =>
+  5 ≤ Q ∧
+    j ≤ Q ∧
+      2 ≤ d ∧
+        j ≤ d ∧ d ≤ (Q - 1) / 2 ∧ ↑d * Real.log ↑(d * Q) ≤ ω (d * Q) * √↑(d * Q) ∧ ↑j * √↑(d * Q) ≤ 2 * ↑d * Real.log ↑Q
+'Green27.Repair.Merged.headlines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27.Closure.elementary {p : ℕ} (hprime : Nat.Prime p) {A : Finset (ZMod p)} (hA : Green27.NoUniqueSums A) :
+  p ≤ 4 ^ A.card
+Green27.Closure.explicit_upper {p : ℕ} (hprime : Nat.Prime p) (hp : 2 < p) :
+  ↑(Green27.Closure.m p) ≤ 5 / Real.log 2 ^ 2 * Real.log ↑p ^ 2
+Green27.Closure.upper_closed : Green27.Closure.FixedUpper
+Green27.Repair.Boundary.beyond : Boundary.Beyond
+Green27.Repair.Boundary.min_attained {G : Type} [AddCommGroup G] [DecidableEq G] (A : Finset G) {θ : ℝ} (tu : θ ≤ 1) :
+  (∃ S ⊆ A, θ * ↑A.card ≤ ↑S.card ∧ Boundary.minimum A θ = Boundary.logRatio A S) ∧
+    Boundary.minimum A θ ≤ Boundary.logRatio A A
+Green27.Repair.Boundary.sharp_at_one : Boundary.SharpAtOne
+Green27.Repair.Boundary.theorem13 : Boundary.SharpAtOne ∧ Boundary.Beyond
+Green27.Repair.Critical.all_lengths : Critical.AllLengths
+Green27.Repair.Critical.compress {V : Type} [Fintype V] [DecidableEq V] (A : Critical.H V →ₗ[ℂ] Critical.H V)
+  (r : V → Critical.H V) (rows : ∀ (i : V) (v : Critical.H V), (A v).ofLp i = inner ℂ (r i) v) :
+  ∃ U, ↑(Module.finrank ℝ ↥U) ≤ 2048 * ∑ i, ‖r i‖ ^ 2 ∧ ∀ (v : Critical.H V), ∃ u, ‖A v - ↑u‖ ≤ ‖v‖ / 16
+Green27.Repair.Critical.cover {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d K ρ η : ℝ}
+  (f : Critical.Flat g B d) (r : Critical.Room (System.nV (V × Bool)) (4 * B) (8 * K) (2 * d) ρ η)
+  (small : 4096 * (4 * B) * (400 * ρ) ≤ 1) (m : 4 ≤ System.nV V)
+  (up : d * (√(System.nV V) * Real.log (System.nV V)) ≤ K) {S : Set (V → ℂ)} (sat : ∀ z ∈ S, Critical.Exact g z) :
+  Geometry.Cells S (Real.exp ((2 + 32 / η + 2000000 * K) * √(System.nV V))) (Geometry.closeOn Finset.univ)
+Green27.Repair.Critical.decode_mean {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E)
+  {B d K ρ η : ℝ} {color : V → Bool} (f : Critical.Flat g B d) (a : Critical.Painted g color)
+  (r : Critical.Room (System.nV V) B K d ρ η) :
+  have γ := η * √(System.nV V);
+  ∃ estimate,
+    ∀ (z : V → ℂ),
+      Critical.Exact g z →
+        ∀ (i : V), ∑ o, Green27.Sparse.Observe.dist Finset.univ γ z o * ‖estimate o i - z i‖ ^ 2 ≤ 10 * ρ
+Green27.Repair.Critical.endpoint : Critical.Target
+Green27.Repair.Critical.enough {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d K : ℝ}
+  {color : V → Bool} (sp : Critical.Flat g B d) (paint : Critical.Painted g color)
+  (r : Critical.Ready (System.nV V) B K d) : g.Enough 0 (Critical.len B (System.nV V)) (Critical.cutoff B)
+Green27.Repair.Critical.entry_crit {δ K n : ℝ} {R : ℕ} {m : ℝ} (dp : 0 < δ) (p : 4 ≤ m) (l : m ≤ n) (r : 1 ≤ R)
+  (cap : ↑R * Real.log n ≤ K * √n) : Critical.entry δ n R * (√m * Real.log m) ≤ 16 * K / δ
+Green27.Repair.Critical.exponential {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d : ℝ}
+  {c : V → Bool} (paint : Critical.Painted g c) (f : Critical.Flat g B d) {b : Bool} {x : V} {F : Finset V → ℝ}
+  (test : Test (g.W B b x) F) {r : ℝ} (rp : 1 ≤ r) (N k : ℕ) {S : Finset V} (sz : S.card + 2 * k ≤ N) (i : V) :
+  Critical.expTest g F r S k i ≤ (1 + Critical.toll B d r N (System.nV V)) ^ k * r ^ 2 * r ^ F S
+Green27.Repair.Critical.frame_flat {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] {δ n : ℝ} {R : ℕ}
+  [DecidableEq E] (f : Selected.Frame V E) (dp : 0 < δ) (du : δ < 1 / 2) (np : 0 < System.nV V) (mn : System.nV V ≤ n)
+  (l : f.minimum (δ * n / 4)) (t : f.bounded R) : Critical.Flat f.sys (32 / δ) (Critical.entry δ n R)
+Green27.Repair.Critical.halve {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d : ℝ}
+  (f : Critical.Flat g B d) {S : Set (V → ℂ)} (sat : ∀ z ∈ S, Critical.Exact g z) {t : ℝ} (tp : 0 < t)
+  (sm : 4096 * B * t ^ 2 ≤ System.nV V) (ne : S.Nonempty) (close : ∀ z ∈ S, ∀ y ∈ S, Critical.near t z y) :
+  Geometry.Cells S (Real.exp (200000 * System.nV V * d)) (Critical.near (t / 2))
+Green27.Repair.Critical.net_coarse {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d K ρ η : ℝ}
+  (f : Critical.Flat g B d) (r : Critical.Room (System.nV (V × Bool)) (4 * B) K (2 * d) ρ η) {S : Set (V → ℂ)}
+  (sat : ∀ z ∈ S, Critical.Exact g z) :
+  Geometry.Cells S (Real.exp ((2 + 32 / η) * √(System.nV V))) (Critical.near √(400 * ρ * System.nV V))
+Green27.Repair.Critical.overlap {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d K ρ η : ℝ}
+  {color : V → Bool} (paint : Critical.Painted g color) (f : Critical.Flat g B d)
+  (r : Critical.Room (System.nV V) B K d ρ η) :
+  g.Overlaps 0 (Critical.len B (System.nV V)) (Critical.cutoff B) (η * √(System.nV V)) (10 * ρ)
+Green27.Repair.Critical.painted {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) :
+  Critical.Painted (Critical.dup g) Prod.snd
+Green27.Repair.Critical.pair_density (δ K : ℝ) (dp : 0 < δ) (kp : 0 < K) :
+  ∃ N C,
+    2 ≤ N ∧
+      0 < C ∧
+        ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (A : Finset G),
+          have n := A.card;
+          N ≤ n →
+            δ * ↑n ^ 2 ≤ ↑(Critical.duplicate A).card →
+              (∀ (v : G), v ≠ 0 → ↑{z ∈ A ×ˢ A | z.1 - z.2 = v}.card ≤ K * √↑n / Real.log ↑n) →
+                ∃ B ⊆ A,
+                  δ * ↑n / 16 ≤ ↑B.card ∧
+                    have Y := {x | Green27.Sparse.Word B n x};
+                    Y.Finite ∧ Real.log ↑Y.ncard ≤ C * √↑n
+Green27.Repair.Critical.path_cap {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d K ρ η : ℝ}
+  (f : Critical.Flat g B d) (r : Critical.Room (System.nV V) B K d ρ η) (T : Finset V)
+  (ht : T.card ≤ Critical.N B (System.nV V)) (ok : g.SparseLeaves (Critical.cutoff B) T) (x : V) :
+  g.path (System.factors T (η * √(System.nV V))) (Critical.len B (System.nV V)) x ≤ 5 * ρ
+Green27.Repair.Critical.room_for {B K : ℝ} (bp : 3 ≤ B) (kp : 1 ≤ K) :
+  ∃ n ρ η,
+    0 < η ∧
+      0 < ρ ∧
+        4096 * B * (400 * ρ) ≤ 1 ∧
+          ∀ (m : ℕ) (d : ℝ), n ≤ m → 0 ≤ d → d * (√↑m * Real.log ↑m) ≤ K → Critical.Room (↑m) B K d ρ η
+Green27.Repair.Critical.sparse {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d K : ℝ}
+  {color : V → Bool} (sp : Critical.Flat g B d) (paint : Critical.Painted g color)
+  (r : Critical.Ready (System.nV V) B K d) (i : V) :
+  (massOf (g.policy 0 (Critical.len B (System.nV V)) i) fun t => ¬g.SparseLeaves (Critical.cutoff B) t.sup) ≤ 1 / 8
+Green27.Repair.Critical.steps {m : ℝ} (p : 4 ≤ m) :
+  ↑(Critical.rounds m) ≤ 10 * Real.log m ∧ 8 * √m ≤ 2 ^ Critical.rounds m
+Green27.Repair.Critical.taylor {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B d : ℝ}
+  (f : Critical.Flat g B d) {z y : V → ℂ} (a : Critical.Exact g z) (b : Critical.Exact g y) :
+  have v := Critical.vec (Critical.shift z y);
+  ‖v - (Critical.action g) v‖ ^ 2 ≤ 4 * (B / System.nV V) * (‖v‖ ^ 2) ^ 2
+Green27.Repair.CriticalSharp.endpoint_lower : CriticalSharp.Lower 1
+Green27.Repair.CriticalSharp.obstruction_proof {b : ℝ} (p : 0 < b) (u : b ≤ 1) : CriticalSharp.obstruction b
+Green27.Repair.CriticalSharp.signed_lower {b : ℝ} (p : 0 < b) (u : b ≤ 1) : CriticalSharp.Lower b
+Green27.Repair.Details.pruning_path {V E : Type} [DecidableEq V] [DecidableEq E] (A : Finset V) (edges : Finset E)
+  (ends : E → Finset V) (inside : ∀ e ∈ edges, ends e ⊆ A) (four : ∀ e ∈ edges, (ends e).card = 4)
+  (linear : ∀ S ⊆ A, ∀ x ∈ S, (Selected.through (Selected.retained edges ends S) ends x).card ≤ 2 * S.card) (δ : ℝ)
+  (dp : 0 < δ) (small : δ ≤ 1) (dense : δ * ↑A.card ^ 2 / 2 ≤ ↑edges.card) (S : Finset V)
+  (path : Relation.ReflTransGen (Details.Step edges ends (δ * ↑A.card / 4)) A S) : δ * ↑A.card / 4 ≤ ↑S.card
+Green27.Repair.Details.real_cutoff {δ K : ℝ} (dp : 0 < δ) (du : δ < 1 / 2) (kp : 1 ≤ K) :
+  ∃ N C,
+    0 < C ∧
+      ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (A : Finset G) (r : ℝ),
+        N ≤ A.card →
+          1 ≤ r →
+            r ≤ K * √↑A.card / Real.log ↑A.card →
+              δ * ↑A.card ^ 2 ≤ ↑(A.card.choose 2) - ↑(Additive.restricted A).card →
+                δ * ↑A.card ^ 2 / 4 ≤ ↑(∑ v ∈ Details.tail A r, (Selected.freq A v).card ^ 2) ∨
+                  ∃ S ⊆ A,
+                    δ * ↑A.card / 4 ≤ ↑S.card ∧
+                      ∀ (h : ℕ),
+                        1 ≤ h →
+                          Real.log ↑{x | Green27.Sparse.Word S h x}.ncard ≤ C * √↑A.card + C * r * Real.log (2 * ↑h)
+Green27.Repair.Divergence.arbitrary_factor : Divergence.ArbitraryFactor
+Green27.Repair.Divergence.eventual_lower {ω : ℕ → ℝ} {θ : ℝ} (tp : 0 < θ) (tu : θ ≤ 1) (C : ℝ) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (d : ℕ) (A : Finset G),
+      Divergence.Breaks ω (k + 1) d A →
+        ∀ S ⊆ A, θ * ↑A.card ≤ ↑S.card → C < Real.log ↑{x | Green27.Sparse.Word S A.card x}.ncard / √↑A.card
+Green27.Repair.Duality.prime_rectification (a : Parameters) :
+  ∃ N C,
+    3 ≤ C ∧
+      ∀ (V E : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype E] (g : System V E),
+        N ≤ Fintype.card V →
+          g.Spreading a.B a.σ a.τ a.r →
+            ∀ (s : Signs V E) (R : Set (V → ℤ)),
+              Geometry.includes R g s →
+                Geometry.short R →
+                  ∀ (p : ℕ) [inst_3 : Fact (Nat.Prime p)] (b : V → ZMod p),
+                    Duality.respects R b →
+                      ∀ (h : ℕ),
+                        1 ≤ h →
+                          have Q :=
+                            Geometry.cost C (System.nV V) (Finset.univ \ g.roots a.r (a.L V)).card
+                              (Module.finrank ℝ ↥(Geometry.space R)) h;
+                          have A := Finset.image b Finset.univ;
+                          ↑p / Q ≤ ↑(Duality.multipliers A h).card ∧ (1 < ↑p / Q → Duality.rectified A h)
+Green27.Repair.Duality.signed_sumsets (a : Parameters) :
+  ∃ N C,
+    3 ≤ C ∧
+      ∀ (V E : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype E] (g : System V E),
+        N ≤ Fintype.card V →
+          g.Spreading a.B a.σ a.τ a.r →
+            ∀ (s : Signs V E) (R : Set (V → ℤ)),
+              Geometry.includes R g s →
+                Geometry.short R →
+                  ∀ (G : Type) [inst_3 : AddCommGroup G] [inst_4 : DecidableEq G] (b : V → G),
+                    Duality.respects R b →
+                      ∀ (h : ℕ),
+                        1 ≤ h →
+                          have Y := {x | Green27.Sparse.Word (Finset.image b Finset.univ) h x};
+                          Y.Finite ∧
+                            Real.log ↑Y.ncard ≤
+                              Duality.sumCost C (System.nV V) (Finset.univ \ g.roots a.r (a.L V)).card
+                                (Module.finrank ℝ ↥(Geometry.space R)) h
+Green27.Repair.Endpoint.balanced_prime {K C : ℝ} {n R p : ℕ} [Fact (Nat.Prime p)] {A : Finset (ZMod p)}
+  (q : Selected.simultaneous n R C A) (cp : 0 < C) (m : 2 ≤ n) (up : ↑R * Real.log ↑n ≤ K * √↑n)
+  (b : Selected.balanced A) : Real.log ↑p ≤ C * (1 + 2 * K) * √↑n
+Green27.Repair.Endpoint.critical_partition {K B : ℝ} (bp : 3 ≤ B) (kp : 1 ≤ K) :
+  ∃ N c,
+    3 ≤ c ∧
+      ∀ (V E : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype E] (g : System V E) (d : ℝ),
+        N ≤ Fintype.card V →
+          Critical.Flat g B d →
+            d * (√(System.nV V) * Real.log (System.nV V)) ≤ K →
+              ∀ (L : Set (V → ℤ)),
+                Geometry.includes L g (Selected.signs V E) → Geometry.short L → Endpoint.Partition L c d
+Green27.Repair.Endpoint.difference_tail {δ K : ℝ} (dp : 0 < δ) (du : δ < 1 / 2) (kp : 1 ≤ K) :
+  ∃ N C,
+    0 < C ∧
+      ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (A : Finset G) (R : ℕ),
+        N ≤ A.card →
+          ↑R * Real.log ↑A.card ≤ K * √↑A.card →
+            δ * ↑A.card ^ 2 ≤ ↑(A.card.choose 2) - ↑(Additive.restricted A).card →
+              δ * ↑A.card ^ 2 / 4 ≤ ↑(∑ d ∈ Selected.Table.heavy A R, (Selected.freq A d).card ^ 2) ∨
+                ∃ S ⊆ A, δ * ↑A.card / 4 ≤ ↑S.card ∧ Additive.growth A.card R C S
+Green27.Repair.Endpoint.dissociated_limit {G : Type} [AddCommGroup G] [DecidableEq G] {K C : ℝ} {S : Finset G} {n R : ℕ}
+  (q : Selected.simultaneous n R C S) (cp : 0 < C) (m : 2 ≤ n) (up : ↑R * Real.log ↑n ≤ K * √↑n) (sz : S.card ≤ n)
+  {D : Finset G} (d : D ⊆ S) (u : Selected.dissociated D) : ↑D.card ≤ C * (1 + 2 * K) / Real.log 2 * √↑n
+Green27.Repair.Endpoint.joint : Endpoint.Joint
+Green27.Repair.Endpoint.joint_transfer {δ K : ℝ} (dp : 0 < δ) (du : δ < 1 / 2) (kp : 1 ≤ K) :
+  ∃ N C, 2 ≤ N ∧ 0 < C ∧ Endpoint.JointTransfer δ K N C
+Green27.Repair.Endpoint.partition_of_net {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] {B d : ℝ} {g : System V E}
+  (f : Critical.Flat g B d) {c : ℝ} (m : 1 ≤ System.nV V) (L : Set (V → ℤ))
+  (inc : Geometry.includes L g (Selected.signs V E)) (sh : Geometry.short L)
+  (a : Geometry.Cells (Geometry.solutions L) (Real.exp (c * √(System.nV V))) (Geometry.closeOn Finset.univ)) :
+  Endpoint.Partition L (c + 3) d
+Green27.Repair.Endpoint.polynomial_order {K C a : ℝ} {n R p : ℕ} [Fact (Nat.Prime p)] {A : Finset (ZMod p)}
+  (q : Selected.simultaneous n R C A) (cp : 0 < C) (m : 2 ≤ n) (ap : 0 < a) (up : ↑R * Real.log ↑n ≤ K * √↑n)
+  (bound : C * (1 + (1 + a) * K) * √↑n < Real.log ↑p) : Duality.rectified A ⌊↑n ^ a⌋₊
+Green27.Repair.Endpoint.rate {δ n : ℝ} {R : ℕ} {m : ℝ} (dp : 0 < δ) (mp : 0 < m) (mn : m ≤ n) (rs : 1 ≤ R) :
+  m * Critical.entry δ n R ≤ 16 * ↑R / δ
+Green27.Repair.Endpoint.sharp_rank {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] {B d : ℝ} {g : System V E}
+  (f : Critical.Flat g B d) (W : Submodule ℝ (V → ℝ)) (w : g.compatible W) :
+  ↑(Module.finrank ℝ ↥W) ≤ 3 * System.nV V * d
+Green27.Repair.Extensions.density {G : Type} [AddCommGroup G] [DecidableEq G] {Q d : ℕ} {A : Finset G}
+  (sp : Coding.specification A Q d) : 1 / 4000 * ↑A.card ^ 2 ≤ ↑(A.card.choose 2) - ↑(Additive.restricted A).card
+Green27.Repair.Extensions.fails {ω : ℕ → ℝ} (div : Filter.Tendsto ω Filter.atTop Filter.atTop) (θ : ℝ) (tp : 0 < θ)
+  (tu : θ ≤ 1) (C : ℝ) (N : ℕ) :
+  ∃ i Q d,
+    Nat.Prime Q ∧
+      N ≤ Q ∧
+        (∃ A, Coding.specification A Q d ∧ Divergence.Breaks ω (i + 1) d A ∧ C < Boundary.minimum A θ) ∧
+          ∀ (p : ℕ),
+            Nat.Prime p →
+              (4 * (d * Q) * Q + 1) ^ (d + 2) < p →
+                ∃ A, Coding.specification A Q d ∧ Divergence.Breaks ω (i + 1) d A ∧ C < Boundary.minimum A θ
+Green27.Repair.Extensions.lifted_lower (θ : ℝ) (tp : 0 < θ) (tu : θ ≤ 1) :
+  ∃ N,
+    ∀ (Q : ℕ),
+      N ≤ Q →
+        ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (A : Finset G),
+          Coding.specification A Q (CriticalSharp.width 1 Q) →
+            ∀ S ⊆ A, θ * ↑A.card ≤ ↑S.card → θ / 4 * √↑A.card ≤ Real.log ↑(Layers.sumset S A.card).card
+Green27.Repair.Extensions.lifted_upper :
+  ∃ N C,
+    0 < C ∧
+      ∀ (Q : ℕ),
+        N ≤ Q →
+          ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (A : Finset G),
+            Coding.specification A Q (CriticalSharp.width 1 Q) →
+              Real.log ↑{x | Green27.Sparse.Word A A.card x}.ncard ≤ C * √↑A.card ∧
+                (∀ (v : G), v ≠ 0 → ↑(Selected.freq A v).card ≤ 2 * √↑A.card / Real.log ↑A.card) ∧
+                  ∃ v, v ≠ 0 ∧ √↑A.card / (32 * Real.log ↑A.card) ≤ ↑(Selected.freq A v).card
+Green27.Repair.Geometry.fine_cover (a : Parameters) :
+  ∃ N C,
+    3 ≤ C ∧
+      ∀ (V E : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype E] (g : System V E),
+        N ≤ Fintype.card V →
+          g.Spreading a.B a.σ a.τ a.r →
+            ∀ (s : Signs V E) (R : Set (V → ℤ)),
+              Geometry.includes R g s →
+                Geometry.short R →
+                  ∀ (h : ℕ),
+                    1 ≤ h →
+                      Geometry.Cells (Geometry.solutions R)
+                        (Geometry.cost C (System.nV V) (Finset.univ \ g.roots a.r (a.L V)).card
+                          (Module.finrank ℝ ↥(Geometry.space R)) h)
+                        (Geometry.fine R h)
+Green27.Repair.Layers.log_obstruction {I K : Type} [DecidableEq I] [Field K] [DecidableEq K] {c : I → K} [Fintype I]
+  [Fintype K] {S : Finset ((I → ℤ) × K × K)} (sub : S ⊆ Layers.set c) {θ : ℝ} (pos : 0 < θ)
+  (dense : θ * ↑(Layers.set c).card ≤ ↑S.card) (d : 1 ≤ Fintype.card I) :
+  (θ * ↑(Fintype.card I) - 1) * Real.log ↑(Fintype.card K) ≤
+    Real.log ↑(Layers.sumset S (Fintype.card I * Fintype.card K)).card
+Green27.Repair.Layers.prime_deficit {Q d : ℕ} [Fact (Nat.Prime Q)] (big : 5 ≤ Q) (small : d ≤ (Q - 1) / 2) :
+  have A := Layers.set (Layers.coeff Q d);
+  A.card.choose 2 - (Additive.restricted A).card = d * (d - 1) * Q * (Q - 1) / 4
+Green27.Repair.Layers.prime_layers {Q d : ℕ} [Fact (Nat.Prime Q)] (big : 5 ≤ Q) (lo : 2 ≤ d) (hi : d ≤ (Q - 1) / 2) :
+  have c := Layers.coeff Q d;
+  have A := Layers.set c;
+  A.card = d * Q ∧
+    Additive.differences A d ∧
+      (∃ v, v ≠ 0 ∧ (Selected.freq A v).card = d) ∧
+        (∀ a ∈ A, (Finset.filter (Additive.repeated A a) A).card = (d - 1) * (Q - 1)) ∧
+          ∀ a ∈ A, ∀ u ∈ A, ∀ v ∈ A, a + a = u + v → a = u ∧ a = v
+Green27.Repair.Layers.projection_bounds {I K : Type} [DecidableEq I] [Field K] [DecidableEq K] {c : I → K} [Fintype I]
+  [Fintype K] {S : Finset ((I → ℤ) × K × K)} (sub : S ⊆ Layers.set c) {θ : ℝ} (pos : 0 < θ)
+  (dense : θ * ↑(Layers.set c).card ≤ ↑S.card) :
+  have s := (Layers.met c S).card;
+  θ * ↑(Fintype.card I) ≤ ↑s ∧
+    s ≤ Module.finrank ℤ (Selected.U₂ S) ∧ ∀ (h : ℕ), (s + h - 1).choose h ≤ (Layers.sumset S h).card
+Green27.Repair.Layers.within {I K : Type} [DecidableEq I] [Field K] [DecidableEq K] {c : I → K}
+  (h : Layers.Admissible c) {i j k : I} {x y u v : K}
+  (eq : Layers.point c (i, x) + Layers.point c (i, y) = Layers.point c (j, u) + Layers.point c (k, v)) :
+  (i, x) = (j, u) ∧ (i, y) = (k, v) ∨ (i, x) = (k, v) ∧ (i, y) = (j, u)
+Green27.Repair.Merged.assemble {G : Type} [AddCommGroup G] [DecidableEq G] {A B : Finset G} {δ K C : ℝ} (cp : 0 < C)
+  (m : 2 ≤ A.card) (up : ↑(Merged.R A) * Real.log ↑A.card ≤ K * √↑A.card) (sub : B ⊆ A)
+  (z : Endpoint.Strong δ A.card (Merged.R A) C B) : Merged.Profile δ K C A B
+Green27.Repair.Merged.attained {G : Type} [AddCommGroup G] [DecidableEq G] {A : Finset G} {r : ℕ}
+  (t : Boundary.Maximum A r) : Merged.R A = r
+Green27.Repair.Merged.correct {G : Type} [AddCommGroup G] [DecidableEq G] (A : Finset G) :
+  Additive.differences A (Merged.R A)
+Green27.Repair.Merged.maximum_iff {G : Type} [AddCommGroup G] [DecidableEq G] (A : Finset G) (r : ℕ) :
+  Merged.R A ≤ r ↔ ∀ (v : G), v ≠ 0 → Merged.count A v ≤ r
+Green27.Repair.Merged.theorem12 : Merged.Theorem12
+Green27.Repair.Rectangle.Alignment.completion_variants {p : ℕ} [Fact (Nat.Prime p)] {A D R : Finset (ZMod p)}
+  (L : Rectangle.Marks p) {K ε₀ κ₀ δ : ℝ} {r : ℕ} (kp : 0 < K) (ep : 0 < ε₀) (de : 8 * Green27.Sparse.xi ≤ δ)
+  (s : Green27.Sparse.Scale A.card) (nus : Green27.NoUniqueSums A) (base : L.allowed A.card K) (sub : R ⊆ A)
+  (size : ↑R.card ≤ ↑A.card ^ (1 - δ))
+  (cover :
+    ∀ z ∈ A,
+      (∃ x y, Green27.Sparse.Word D r x ∧ L.contains y ∧ z = x + y) ∨
+        ∃ x ∈ R,
+          L.contains (z - x) ∨
+            ∀ (N : Finset (ZMod p)),
+              (Rectangle.Completion.extend L N).allowed A.card (K + 1) →
+                ∀ (t : Green27.Sparse.Turn (ZMod p)),
+                  Rectangle.Completion.Valid (Rectangle.Completion.extend L N) D ε₀ κ₀ A.card t →
+                    |t.f (z - x)| ≤ Rectangle.Completion.radius A.card)
+  (C : ℝ → ℝ → ℝ)
+  (admitTests :
+    ∀ (ε κ : ℝ),
+      0 < ε →
+        0 < κ →
+          ∀ (M : Rectangle.Marks p),
+            M.allowed A.card (K + 1) → Real.log ↑p ≤ C ε κ * √↑A.card ∨ Rectangle.Rows.Simultaneous D id M A.card ε κ) :
+  Real.log ↑p ≤ C (min ε₀ (1 / (32 * (↑r + 1)))) (max 200 κ₀) * √↑A.card
+Green27.Repair.Rectangle.Alignment.crossing {p : ℕ} [Fact (Nat.Prime p)] (d : Green27.Sparse.Chart (ZMod p))
+  (sp : d.Split) {t : Green27.Sparse.Turn (ZMod p)} (bd : t.Bounded) {F : Finset (ZMod p)}
+  (offset : ∀ {z x y : ZMod p}, d.At z x y → Green27.Sparse.Word F 3 (z - (x + y))) {τ : ℝ} (tp : 0 < τ)
+  (tu : τ < 1 / 24) (test : t.Small F τ) {x h y k : ZMod p} (ex : (x, h) ∈ d.E) (ey : (y, k) ∈ d.E) (xy : y ∉ d.N x)
+  (hy : y ∉ d.N h) (xk : k ∉ d.N x) (hk : k ∉ d.N h) : (∃ u v, d.At u x y ∧ d.At v h k) ∨ ∃ u v, d.At u x k ∧ d.At v h y
+Green27.Repair.Rectangle.Alignment.envelope (m J : ℕ) {γ : ℝ} (p : 0 < γ) :
+  Real.log (((1 + 16 / γ) ^ m) ^ J) ≤ 16 * ↑J * ↑m / γ
+Green27.Repair.Rectangle.Alignment.small_high {p n : ℕ} [Fact (Nat.Prime p)] (d : Green27.Sparse.Chart (ZMod p)) {D : ℕ}
+  (s : Green27.Sparse.Scale n) (degree : ↑D ≤ ↑n ^ 26e-3) (size : ↑d.C.card ≤ ↑n ^ Green27.Sparse.Field.alphabetExp)
+  (many : ↑n ^ 0.85 < ↑d.E.card) (bd : ∀ (x : ZMod p), (d.N x).card ≤ D) (sp : d.Split) (X : Finset (ZMod p))
+  (large : ↑n ^ 0.25 < ↑X.card) (rich : ∀ x ∈ X, ¬d.High x ∧ ¬d.Paid x ∧ ↑n ^ 0.25 ≤ ↑(d.nb x).card)
+  (F : Finset (ZMod p)) (pieces : ∀ z ∈ d.F, Green27.Sparse.Word F 9 z) (t : Green27.Sparse.Turn (ZMod p))
+  (v : t.Bounded) (τ : ℝ) (hp : 0 < τ) (low : t.Small F τ) (hi : t.Small d.highs (1 / 100)) (h : ZMod p) :
+  h ∈ d.incident → |t.f h| ≤ 100 * τ
+Green27.Repair.Rectangle.Blocks.absorption {X : Type} [DecidableEq X] (P T : Finset X) (sub : T ⊆ P) (R : X → X → Prop)
+  (sym : ∀ (x y : X), R x y → R y x) (active : ∀ x ∈ T, ∃ y ∈ P, x ≠ y ∧ R x y) :
+  ∃ L ⊆ T, T.card ≤ 2 * L.card ∧ ∀ x ∈ L, ∃ y ∈ P \ L, Rectangle.Blocks.reach R x y
+Green27.Repair.Rectangle.Blocks.contraction {X : Type} [AddCommGroup X] [DecidableEq X] (S P F : Finset X) (sub : S ⊆ P)
+  (sn : S.Nonempty) (c : ℝ) (cp : 0 < c)
+  (dense : c * ↑S.card ^ 2 ≤ ∑ x ∈ S, ↑(Rectangle.Blocks.partners S P F x).card) :
+  ∃ M ⊆ P,
+    ↑M.card ≤ 4 * ↑P.card / √↑S.card ∧
+      ∃ L ⊆ S,
+        min (c / 8) (c ^ 2 / 32) * ↑S.card ≤ ↑L.card ∧
+          ∀ x ∈ L, ∃ y ∈ P \ L, Rectangle.Blocks.reach (Rectangle.Blocks.edge F M) x y
+Green27.Repair.Rectangle.Blocks.row_choice {X : Type} [AddCommGroup X] [DecidableEq X] {S P F : Finset X} (sub : S ⊆ P)
+  {x y : X} (a : x ∈ S) (b : y ∈ S) (h : Rectangle.Blocks.eligible P F x y) :
+  ∃ u ∈ P,
+    ∀ (M : Finset X),
+      u ∈ M → (x ∈ M → y ∈ Rectangle.Blocks.touch S P F M) ∧ (y ∈ M → x ∈ Rectangle.Blocks.touch S P F M)
+Green27.Repair.Rectangle.Completion.at_scale {p : ℕ} [Fact (Nat.Prime p)] {A D : Finset (ZMod p)}
+  (s : Green27.Sparse.Scale A.card) (nus : Green27.NoUniqueSums A) (sub : D ⊆ A)
+  (sz : ↑D.card ≤ ↑A.card ^ (1 - 8 * Green27.Sparse.xi)) (ok : Green27.Sparse.Turn (ZMod p) → Prop)
+  (bd : ∀ (t : Green27.Sparse.Turn (ZMod p)), ok t → t.Bounded)
+  (cover :
+    ∀ z ∈ A,
+      (∀ (t : Green27.Sparse.Turn (ZMod p)), ok t → |t.f z| ≤ 1 / 16) ∨
+        ∃ x ∈ D, ∀ (t : Green27.Sparse.Turn (ZMod p)), ok t → |t.f (z - x)| ≤ Rectangle.Completion.radius A.card)
+  (test :
+    ∀ (N : Finset (ZMod p)),
+      ↑N.card ≤ ↑A.card ^ (1 / 2 - Green27.Sparse.xi) → ∃ t, ok t ∧ t.Small N (Rectangle.Completion.radius A.card)) :
+  False
+Green27.Repair.Rectangle.Completion.completion {p : ℕ} [Fact (Nat.Prime p)] {A D R : Finset (ZMod p)}
+  (L : Rectangle.Marks p) {K ε κ C : ℝ} {r : ℕ} (kp : 0 < K) (ep : 0 < ε) (tiny : ↑r * ε ≤ 1 / 32) (k : 200 ≤ κ)
+  (s : Green27.Sparse.Scale A.card) (nus : Green27.NoUniqueSums A) (base : L.allowed A.card K) (sub : R ⊆ A)
+  (size : ↑R.card ≤ ↑A.card ^ (1 - 8 * Green27.Sparse.xi))
+  (cover :
+    ∀ z ∈ A,
+      (∃ x y, Green27.Sparse.Word D r x ∧ L.contains y ∧ z = x + y) ∨
+        ∃ x ∈ R,
+          L.contains (z - x) ∨
+            ∀ (N : Finset (ZMod p)),
+              (Rectangle.Completion.extend L N).allowed A.card (K + 1) →
+                ∀ (t : Green27.Sparse.Turn (ZMod p)),
+                  Rectangle.Completion.Valid (Rectangle.Completion.extend L N) D ε κ A.card t →
+                    |t.f (z - x)| ≤ Rectangle.Completion.radius A.card)
+  (admitTests :
+    ∀ (M : Rectangle.Marks p),
+      M.allowed A.card (K + 1) → Real.log ↑p ≤ C * √↑A.card ∨ Rectangle.Rows.Simultaneous D id M A.card ε κ) :
+  Real.log ↑p ≤ C * √↑A.card
+Green27.Repair.Rectangle.Exact.data {p : ℕ} [Fact (Nat.Prime p)] {A : Finset (ZMod p)}
+  (w : Green27.Sparse.Tab.Strict.Residual A) (s : Green27.Sparse.Scale A.card)
+  (l : ↑A.card ^ (1 - Green27.Sparse.beta / 2) ≤ System.nV ↥w.T.D) :
+  Rectangle.Exact.TableBounds (Rectangle.Exact.rows w)
+Green27.Repair.Rectangle.Exact.lower : Green27.Closure.FixedLower
+Green27.Repair.Rectangle.Exact.output_two {p : ℕ} [Fact (Nat.Prime p)] {A : Finset (ZMod p)}
+  (w : Green27.Sparse.Tab.Strict.Residual A) (x z : ↥w.T.D) : Rectangle.number ((Rectangle.Exact.rows w).output x z) ≤ 2
+Green27.Repair.Rectangle.Exact.prime_field : Green27.Closure.Theorem11
+Green27.Repair.Rectangle.Exact.reduction : Rectangle.Exact.Reduction
+Green27.Repair.Rectangle.Exact.testing {p : ℕ} [Fact (Nat.Prime p)] {A : Finset (ZMod p)}
+  (w : Green27.Sparse.Tab.Strict.Residual A) (s : Green27.Sparse.Scale A.card) {C : ℝ} (cp : 0 < C)
+  (pack : (Rectangle.Exact.rows w).Packs Rectangle.Exact.plan C)
+  (sl : Rectangle.scale Rectangle.Exact.plan (System.nV ↥w.T.D) ≤ 1 / 32) (big : (C + 2) * √↑A.card < Real.log ↑p)
+  (N : Finset (ZMod p)) (small : N.card ≤ Green27.Sparse.Tab.fee A.card) : Rectangle.Exact.Test w N
+Green27.Repair.Rectangle.Paper.cover {n D : ℕ} {G : Type} [AddCommGroup G] [DecidableEq G] (d : Green27.Sparse.Chart G)
+  (s : Green27.Sparse.Scale n) (degree : ↑D ≤ ↑n ^ 26e-3) (size : ↑d.C.card ≤ ↑n ^ Green27.Sparse.Field.alphabetExp)
+  (many : ↑n ^ 0.85 < ↑d.E.card) (bd : ∀ (x : G), (d.N x).card ≤ D) (sp : d.Split) (t : Green27.Sparse.Turn G)
+  (sm : ∀ x ∈ d.F, |t.f x| < 1 / 4) : d.Covers
+Green27.Repair.Rectangle.Paper.incident {n D : ℕ} {G : Type} [AddCommGroup G] [DecidableEq G]
+  (d : Green27.Sparse.Chart G) (s : Green27.Sparse.Scale n) (degree : ↑D ≤ ↑n ^ 26e-3)
+  (size : ↑d.C.card ≤ ↑n ^ Green27.Sparse.Field.alphabetExp) (many : ↑n ^ 0.85 < ↑d.E.card)
+  (bd : ∀ (x : G), (d.N x).card ≤ D) (sp : d.Split) (X : Finset G) (large : ↑n ^ 0.25 < ↑X.card)
+  (rich : ∀ x ∈ X, ¬d.High x ∧ ¬d.Paid x ∧ ↑n ^ 0.25 ≤ ↑(d.nb x).card) (t : Green27.Sparse.Turn G) (τ : ℝ) (hp : 0 < τ)
+  (test : d.Test t (9 * τ)) (h : G) : h ∈ d.incident → |t.f h| ≤ 100 * τ
+Green27.Repair.Rectangle.Pieces.cut {V : Type} [Fintype V] [DecidableEq V] {G I : Type} [AddCommGroup G] [DecidableEq G]
+  [Fintype G] [Fintype I] [DecidableEq I] (p : Green27.Sparse.Frame G) (label : V → G) (s : I → Bool) {d q r : ℕ}
+  (n : Fintype.card I = 8) (qp : 0 < q) (rp : 1 ≤ r)
+  (room : ↑(Green27.Sparse.Petal.complexity (Fintype.card V)) * ↑q < Real.exp (↑r / ↑q ^ 8)) (M : Finset G) {h : ℕ}
+  (hp : 1 ≤ h) :
+  ∃ S N,
+    q * S.card ≤ d * Fintype.card V ∧
+      (∀ (x : V), x ∈ N x ∧ (N x).card ≤ 1 + d * Green27.Sparse.Petal.dstep r) ∧
+        (∀ (x y : V), y ∈ N x → x ∈ N y) ∧
+          ∀ (w : I → V) (R : Finset I),
+            R.card ≤ d →
+              p.Cheap M h (Green27.Sparse.Split.mass w (Rectangle.Pieces.letter label s) R) →
+                Green27.Sparse.Divides R (Rectangle.Pieces.ok p label s w (M ∪ Finset.image label S) (10 ^ d * h) N)
+Green27.Repair.Rectangle.Pieces.eight {V : Type} [Fintype V] [DecidableEq V] {G I : Type} [AddCommGroup G]
+  [DecidableEq G] [Fintype G] [Fintype I] [DecidableEq I] (p : Green27.Sparse.Frame G) (label : V → G) (s : I → Bool)
+  {n : ℕ} (h : Green27.Sparse.Scale n) (cnt : ↑(Fintype.card V) ≤ ↑n ^ Green27.Sparse.Field.alphabetExp)
+  (i : Fintype.card I = 8) :
+  ∃ S N,
+    ↑S.card ≤ 8 * ↑n ^ 0.4998 ∧
+      (∀ (x : V), x ∈ N x ∧ ↑(N x).card ≤ ↑n ^ 23e-3) ∧
+        (∀ (x y : V), y ∈ N x → x ∈ N y) ∧
+          ∀ (w : I → V),
+            p.Cheap ∅ 4 (Green27.Sparse.Split.mass w (Rectangle.Pieces.letter label s) Finset.univ) →
+              Green27.Sparse.Divides Finset.univ (Rectangle.Pieces.ok p label s w (Finset.image label S) (10 ^ 8 * 4) N)
+Green27.Repair.Rectangle.Rows.missing_count {V E : Type} [Fintype V] [DecidableEq V] [Fintype E]
+  (T : Rectangle.Rows V E) : T.missing = ↑{a | ¬∃ e, T.input a.1 a.2 e}.card
+Green27.Repair.Rectangle.Rows.records_count {V E : Type} [Fintype V] [DecidableEq V] [Fintype E]
+  (T : Rectangle.Rows V E) (Y W : Finset V) :
+  T.records Y W = ↑(∑ e, (Finset.filter (T.src e) Y).card * (Finset.filter (T.dst e) W).card)
+Green27.Repair.Rectangle.Rows.signs_valid {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (T : Rectangle.Rows V E)
+  {x : V} {e : E} (h : T.src e x) :
+  (T.sys.u x e = T.l e ∧ x = T.r e ∨ T.sys.u x e = T.r e ∧ x = T.l e) ∧
+    (T.sys.y x e = T.u e ∧ T.sys.v x e = T.v e ∨ T.sys.y x e = T.v e ∧ T.sys.v x e = T.u e)
+Green27.Repair.Rectangle.Rows.triple {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (T : Rectangle.Rows V E)
+  {d : Rectangle.Data} (h : T.Bounds d) (m : 1 ≤ System.nV V) (x z : V) : T.sys.power 3 x z ≤ d.error (System.nV V)
+Green27.Repair.Rectangle.Sampling.two_sided {I J K : Type} [DecidableEq I] [DecidableEq J] [DecidableEq K]
+  (S : Finset I) (U : Finset J) (A : Finset K) (P : I → Finset J) (f : I → J → K) (c₁ c₂ : ℝ) (p : 0 < c₁) (q : 0 < c₂)
+  (ne : U.Nonempty) (many : c₁ * ↑U.card ≤ ↑S.card) (valid : ∀ i ∈ S, P i ⊆ U)
+  (rich : ∀ i ∈ S, c₂ * ↑U.card ≤ ↑(P i).card) (pool : ∀ i ∈ S, ∀ j ∈ P i, f i j ∈ A) :
+  (∃ i ∈ S, ∃ W ⊆ A, ↑W.card ≤ √↑U.card ∧ c₂ * ↑U.card / 2 ≤ ↑{j ∈ P i | f i j ∈ W}.card) ∨
+    ∃ T ⊆ U,
+      ∃ W ⊆ A,
+        ↑T.card + ↑W.card ≤ 2 * (↑U.card + ↑A.card) / √↑U.card ∧
+          c₁ * c₂ * ↑U.card / 4 ≤ ↑(Rectangle.Sampling.served S (Rectangle.Sampling.marks P f T) W).card
+Green27.Repair.Rectangle.at_table : Rectangle.AtTable
+Green27.Repair.Rectangle.criterion : Rectangle.Criterion
+Green27.Repair.Rectangle.short_lists (K ε κ : ℝ) (pK : 0 < K) (ep : 0 < ε) (kp : 0 < κ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n p : ℕ) [inst : Fact (Nat.Prime p)],
+        2 ≤ n →
+          ∀ (D : Finset (ZMod p)) (L : Rectangle.Marks p),
+            ↑D.card ≤ K * √↑n →
+              L.allowed n K →
+                Real.log ↑p ≤ C * √↑n ∨
+                  ∃ t,
+                    t ≠ 0 ∧
+                      (∀ i ∈ D, |Green27.Sparse.Field.phase t i| ≤ ε) ∧
+                        ∀ (z : ZMod p), L.contains z → |Green27.Sparse.Field.phase t z| ≤ ↑n ^ (-κ)
+Green27.Repair.Rectangle.simultaneous : Rectangle.Approximation
+Green27.Repair.ReductionMod.reduce_layers {I K : Type} [DecidableEq I] [Fintype I] [Field K] [DecidableEq K] [Fintype K]
+  {M n : ℕ} (c : I → K) (p : 2 ≤ n) (cap : 2 * n < M) :
+  have A := Layers.set c;
+  have f := ReductionMod.reduce I K M;
+  Set.InjOn ⇑f ↑A ∧
+    (∀ x ∈ A, ∀ y ∈ A, ∀ u ∈ A, ∀ v ∈ A, f x + f y = f u + f v ↔ x + y = u + v) ∧
+      ∀ B ⊆ Finset.image (⇑f) A,
+        ∃ S ⊆ A,
+          Finset.image (⇑f) S = B ∧ S.card = B.card ∧ ∀ h ≤ n, (Layers.sumset S h).card ≤ (Layers.sumset B h).card
+Green27.Repair.Robust.Coding.integer_lifts : Coding.IntegerTarget
+Green27.Repair.Robust.D_spread {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (a : Parameters) (g : System V E)
+  (s : Signs V E) (m : 1 ≤ System.nV V) (h : g.Spreading a.B a.σ a.τ a.r) :
+  D g s a.r ≤ 3 ^ a.r * a.B * System.nV V ^ (1 / 2 - a.σ)
+Green27.Repair.Robust.approx_maps : MapTarget
+Green27.Repair.Robust.power_maps (δ σ K : ℝ) (dp : 0 < δ) (du : δ < 1 / 2) (sp : 0 < σ) (su : σ ≤ 1 / 2) (kp : 1 ≤ K) :
+  ∃ N c,
+    0 < c ∧
+      ∀ (b : ℝ),
+        0 < b →
+          ∃ C,
+            0 < C ∧
+              ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (A : Finset G) (R : ℕ),
+                N ≤ A.card →
+                  Additive.differences A R →
+                    ↑R ≤ K * ↑A.card ^ (1 / 2 - σ) →
+                      (∀ (x : ↥A), δ * ↑A.card ≤ ↑(partners A x)) →
+                        ∀ (Q : ℕ) [inst_2 : NeZero Q],
+                          2 ≤ Q → ↑Q ≤ ↑A.card ^ b → Real.log ↑(maps A Q c).card ≤ C * √↑A.card
+Green27.Repair.Robust.power_packing (a : Parameters) :
+  ∃ N c,
+    0 < c ∧
+      ∀ (b : ℝ),
+        0 < b →
+          ∃ C,
+            0 < C ∧
+              ∀ (V E : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype E] (g : System V E),
+                N ≤ Fintype.card V →
+                  g.Spreading a.B a.σ a.τ a.r →
+                    (∀ (i : V), g.loss i = 0) →
+                      ∀ (s : Signs V E) (w : Coeff V E) (ξ : ℝ),
+                        System.nV V ^ (-b) ≤ ξ →
+                          ξ ≤ 1 →
+                            ∀ (S : Set (V → ℂ)),
+                              (∀ z ∈ S, sparse g s w (c / Real.log (System.nV V)) z) →
+                                separated S ξ → S.Finite ∧ Real.log ↑S.ncard ≤ C * √(System.nV V)
+Green27.Repair.Robust.robust_packing : Target
+Green27.Repair.Selected.Table.On.bounded_of_freq {G : Type} [AddCommGroup G] [DecidableEq G] {A : Finset G}
+  {f : G × G → G × G} {S : Finset G} {T : Finset (G × G)} (C : Selected.Table.On A S f T) (sub : S ⊆ A) (R : ℕ)
+  (cap :
+    ∀ (x z : ↥S), ∀ j ∈ C.frame.star x, C.frame.u x j = z ∨ C.frame.v x j = z → (Selected.freq A (↑x - ↑z)).card ≤ R) :
+  C.frame.bounded R
+Green27.Repair.Selected.balanced_bound {G : Type} [AddCommGroup G] [DecidableEq G] {S : Finset G} {n R : ℕ} {C : ℝ}
+  {D : Finset G} (h : Selected.minimal D) (sub : D ⊆ S) (q : Selected.simultaneous n R C S) :
+  Finite ↥(Selected.generated D) ∧ ↑(Nat.card ↥(Selected.generated D)) ≤ Real.exp (C * √↑n)
+Green27.Repair.Selected.freiman_count {G : Type} [AddCommGroup G] [DecidableEq G] {S : Finset G} {n R : ℕ} {C : ℝ}
+  (q : Selected.simultaneous n R C S) (p : ℕ) [Fact (Nat.Prime p)] :
+  have r := Module.finrank ℤ (Selected.U₂ S);
+  have m := (Selected.homs S (ZMod p)).ncard;
+  p ^ r ≤ m ∧ ↑m ≤ ↑p ^ r * Real.exp (C * √↑n) ∧ (Real.exp (C * √↑n) < ↑p → m = p ^ r)
+Green27.Repair.Selected.growing_order {σ K : ℝ} {n R : ℕ} {C : ℝ} {p : ℕ} [Fact (Nat.Prime p)] {A : Finset (ZMod p)}
+  (q : Selected.simultaneous n R C A) (cp : 0 < C) (m : 1 ≤ n) (s : 0 < σ) (k : 1 ≤ K) (up : ↑R ≤ K * ↑n ^ (1 / 2 - σ))
+  (bound : C * (1 + 2 * K) * √↑n < Real.log ↑p) : Duality.rectified A ⌊Real.exp (↑n ^ σ)⌋₊
+Green27.Repair.Selected.joint : Selected.JointTarget
+Green27.Repair.Selected.least_prime {G : Type} [AddCommGroup G] [DecidableEq G] {S : Finset G} {n R : ℕ} {C : ℝ}
+  [Finite G] (b : Selected.balanced S) (q : Selected.simultaneous n R C S) : Real.log ↑(Nat.card G).minFac ≤ C * √↑n
+Green27.Repair.Selected.prune {V E : Type} [DecidableEq V] [DecidableEq E] (A : Finset V) (edges : Finset E)
+  (ends : E → Finset V) (inside : ∀ e ∈ edges, ends e ⊆ A) (four : ∀ e ∈ edges, (ends e).card = 4)
+  (linear : ∀ S ⊆ A, ∀ x ∈ S, (Selected.through (Selected.retained edges ends S) ends x).card ≤ 2 * S.card) (δ : ℝ)
+  (dp : 0 < δ) (small : δ ≤ 1) (ap : A.Nonempty) (dense : δ * ↑A.card ^ 2 / 2 ≤ ↑edges.card) :
+  ∃ S ⊆ A,
+    δ * ↑A.card / 4 ≤ ↑S.card ∧
+      δ * ↑A.card ^ 2 / 4 ≤ ↑(Selected.retained edges ends S).card ∧
+        ∀ x ∈ S, δ * ↑A.card / 4 ≤ ↑(Selected.through (Selected.retained edges ends S) ends x).card
+Green27.Repair.Selected.rectify {n R : ℕ} {C : ℝ} {p : ℕ} [Fact (Nat.Prime p)] {A : Finset (ZMod p)}
+  (q : Selected.simultaneous n R C A) {h : ℕ} (hp : 1 ≤ h) (l : C * (√↑n + ↑R * Real.log (2 * ↑h)) < Real.log ↑p) :
+  Duality.rectified A h
+Green27.Repair.Selected.repeated_growth : Additive.GrowthTarget
+Green27.Repair.Selected.successors {G : Type} [AddCommGroup G] [DecidableEq G] (A : Finset G) :
+  ∃ f,
+    Set.InjOn f ↑(Selected.chosen A) ∧
+      ∀ p ∈ Selected.chosen A, f p ∈ Selected.sides A ∧ Selected.output (f p) = Selected.output p ∧ f p ≠ p
+Green27.Repair.System.all_roots {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) {B : ℝ}
+  (hb : 1 ≤ B) (cap : ∀ (z : V), ∑ x, g.matrix x z ≤ B) (r l : ℕ) (no : ∀ (x : V), g.loss x = 0) :
+  g.roots r l = Finset.univ
+Green27.Repair.System.edge_bound {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) (T : Finset V)
+  {γ : ℝ} (p : 0 ≤ γ) (b : Bool) (x : V) :
+  g.graph b x (System.extra (System.factors T γ)) ≤ 2 * γ * ∑ a ∈ T, g.degree b x a + γ ^ 2 * g.span b x T
+Green27.Repair.System.good_mass {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E) (a : Parameters)
+  (sp : g.Spreading a.B a.σ a.τ a.r) (h : a.ready (System.nV V)) (hp : 2 ≤ a.bet (System.nV V))
+  (hp' : 4 ≤ System.nV V) : Coverage a a.cutoff g
+Green27.Repair.System.weighted_bound {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E)
+  (a : Parameters) (sp : g.Spreading a.B a.σ a.τ a.r) (h : a.ready (System.nV V)) {E₀ : ℝ} (pos : 0 < E₀) {T : Finset V}
+  (ht : T.card ≤ 3 ^ a.r * (2 * a.L V + 1)) (ok : g.SparseLeaves E₀ T) (x : V) :
+  g.excess (Shape.plan a.r (a.L V)) (System.factors T (a.eta E₀ * √(System.nV V))) x ≤
+    System.amp a.U a.r * System.nV V ^ (-a.Δ / 2)
+Green27.Repair.System.weighted_overlap {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (g : System V E)
+  (a : Parameters) (sp : g.Spreading a.B a.σ a.τ a.r) (h : a.ready (System.nV V)) {E₀ : ℝ} (pos : 0 < E₀)
+  (mass : g.Enough a.r (a.L V) E₀) : ExpMoment a E₀ (a.eta E₀) (2 * System.amp a.U a.r + 1) g
+Green27.Repair.Universal.fine_theorem (a : Parameters) :
+  ∃ N C,
+    3 ≤ C ∧
+      ∀ (V E : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype E] (g : System V E),
+        N ≤ Fintype.card V →
+          g.Spreading a.B a.σ a.τ a.r →
+            ∀ (s : Signs V E) (R : Set (V → ℤ)), Geometry.includes R g s → Geometry.short R → Universal.Bound a C g R
+Green27.Repair.Universal.rank_eq {V : Type} [Fintype V] [DecidableEq V] (R : Set (V → ℤ)) :
+  Module.finrank ℤ (Universal.GroupOf R) = Module.finrank ℝ ↥(Geometry.space R)
+Green27.Repair.Universal.torsion_order {V : Type} [Fintype V] [DecidableEq V] {R : Set (V → ℤ)} {Q : ℝ}
+  (cover : Geometry.Cells (Geometry.solutions R) Q (Geometry.closeOn Finset.univ)) (p : Geometry.short R) :
+  have T := Submodule.torsion ℤ (Universal.GroupOf R);
+  Finite ↥T ∧ ↑(Nat.card ↥T) ≤ 4 * Q
+Green27.Repair.mass_proof : MassTarget
+Green27.Repair.repair_tree : RepairTreeTarget
+Green27.Repair.root_estimate {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (a : Parameters) (g : System V E)
+  (h : g.Spreading a.B a.σ a.τ a.r) : RootEstimate a g
+Green27.Sparse.Chart.crossing_classes.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (d : Green27.Sparse.Chart G)
+  (sp : d.Split) (t : Green27.Sparse.Turn G) (small : ∀ z ∈ d.F, |t.f z| < 1 / 4) {x h y k : G} (ex : (x, h) ∈ d.E)
+  (ey : (y, k) ∈ d.E) (xy : y ∉ d.N x) (hy : y ∉ d.N h) (xk : k ∉ d.N x) (hk : k ∉ d.N h) :
+  (∃ u v, d.At u x y ∧ d.At v h k) ∨ ∃ u v, d.At u x k ∧ d.At v h y
+Green27.Sparse.Chart.sharp_high_phase_bound.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G]
+  (d : Green27.Sparse.Chart G) {D : ℕ} (bd : ∀ (x : G), (d.N x).card ≤ D) (sp : d.Split)
+  (big : 8 * D ^ 2 * d.C.card ≤ d.E.card) {X : Finset G} (many : 5 * D ^ 4 < X.card)
+  (rich : ∀ x ∈ X, ¬d.High x ∧ ¬d.Paid x ∧ 2 * D ^ 4 < (d.nb x).card) {t : Green27.Sparse.Turn G} {τ : ℝ}
+  (test : d.Test t τ) (h : G) : h ∈ d.incident → |t.f h| ≤ 10 * τ
+Green27.Sparse.Graph.high_cover.{u_1} {V : Type u_1} [DecidableEq V] (g : Green27.Sparse.Graph V) {D : ℕ}
+  (bd : ∀ (x : V), (g.N x).card ≤ D) (large : 8 * D ^ 2 * g.C.card ≤ g.E.card) (cross : g.Crosses) {x y : V}
+  (e : (x, y) ∈ g.E) : g.High x ∨ g.High y
+Green27.Sparse.Regime.State.finish.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {p : Green27.Sparse.Regime G}
+  {A : Finset G} (nus : Green27.NoUniqueSums A) {m : ℕ} (mp : 0 < m) (h : ℕ) {M D U : Finset G} {r : ℝ}
+  (st : p.State A M D U r) (cap : D.card + 1 ≤ m ^ 2) (limit : U.card * 23 ^ h < 8 * 24 ^ h)
+  (radius : r * 8 ^ h < 1 / 32)
+  (tests : ∀ (N : Finset G), N.card ≤ M.card + h * (5 * m) + 8 → ∃ t, p.ok t ∧ t.Small N p.τ) : False
+Green27.Sparse.Tab.Strict.residual {p : ℕ} [Fact (Nat.Prime p)] {A : Finset (ZMod p)} (s : Green27.Sparse.Scale A.card)
+  (nus : Green27.NoUniqueSums A) (large : (3 + 4 * Real.log 128) * √↑A.card < Real.log ↑p) :
+  Nonempty (Green27.Sparse.Tab.Strict.Residual A)
+Green27.Sparse.alphabet_large {p : ℕ} [Fact (Nat.Prime p)] {A C S₀ S₁ : Finset (ZMod p)} {h₀ h₁ : ℕ} {K : ℝ}
+  (s : Green27.Sparse.Scale A.card) (hk : 0 < K) (hK : max K 1 ≤ ↑A.card ^ Green27.Sparse.gap)
+  (hn : Green27.NoUniqueSums A) (hc : ↑C.card ≤ ↑A.card ^ Green27.Sparse.Field.alphabetExp)
+  (hb : Green27.Sparse.FineBounds A.card S₀.card S₁.card h₀ h₁ K)
+  (rep : Green27.Sparse.Representation A C S₀ S₁ h₀ h₁) : Real.log ↑p ≤ (3 + 4 * Real.log 128) * √↑A.card
+Green27.Sparse.extension41 : Green27.Sparse.Extension41
+Green27.Sparse.extension_large {p : ℕ} [Fact (Nat.Prime p)] {A C D S₀ S₁ : Finset (ZMod p)} {h₀ h₁ : ℕ} {K : ℝ}
+  (s : Green27.Sparse.Scale A.card) (hk : 0 < K) (hK : max K 1 + 200 ≤ ↑A.card ^ Green27.Sparse.gap)
+  (nus : Green27.NoUniqueSums A) (hc : ↑C.card ≤ ↑A.card ^ 0.50002) (hd : ↑D.card ≤ ↑A.card ^ (1 - Green27.Sparse.beta))
+  (hb : Green27.Sparse.FineBounds A.card S₀.card S₁.card h₀ h₁ K)
+  (rep : Green27.Sparse.PartialRepresentation A C D S₀ S₁ h₀ h₁) : Real.log ↑p ≤ (3 + 4 * Real.log 128) * √↑A.card
+Green27.Sparse.proposition31 : Green27.Sparse.Proposition31
+Green27.all_odd_prime_binary_construction {p : ℕ} [Fact (Nat.Prime p)] (hp : 2 < p) :
+  Green27.Balanced (Green27.binarySeed p) ∧
+    (Green27.binarySeed p).card = 2 * Nat.log 2 p + 1 ∧
+      Green27.NoUniqueSums (Green27.Sumset (Green27.binarySeed p)) ∧
+        (Green27.Sumset (Green27.binarySeed p)).card ≤ min p (2 * Nat.log 2 p ^ 2 + 2 * Nat.log 2 p + 1)
+COUNT Green27RepairAudit proof declarations 1771
+COUNT Green27NewChapters proof declarations 394
+COUNT Green27CriticalSharp proof declarations 30
+COUNT Green27Critical proof declarations 220
+COUNT Green27Remaining proof declarations 226
+COUNT Arbitrary proof declarations 31
+COUNT CriticalPartition proof declarations 7
+COUNT CriticalJoint proof declarations 12
+COUNT CriticalConsequences proof declarations 8
+COUNT Boundary proof declarations 20
+COUNT Details proof declarations 6
+COUNT Lifted proof declarations 9
+COUNT ReductionMod proof declarations 12
+COUNT Green27Rectangle proof declarations 391
+COUNT Merged proof declarations 11
+COUNT ProofAlignment proof declarations 6
+COUNT all 4446 proofs 3154
+ITEM 1.1 Green27.Repair.Rectangle.Exact.prime_field OK
+ITEM 1.1 Green27.Repair.Rectangle.Exact.lower OK
+ITEM 1.1 Green27.Closure.explicit_upper OK
+ITEM 1.1 Green27.Closure.elementary OK
+ITEM 1.2 Green27.Repair.Selected.repeated_growth OK
+ITEM 1.2 Green27.Repair.Selected.joint OK
+ITEM 1.2 Green27.Repair.Merged.theorem12 OK
+ITEM 1.2 Green27.Repair.Merged.maximum_iff OK
+ITEM 1.2 Green27.Repair.Merged.correct OK
+ITEM 1.2 Green27.Repair.Critical.all_lengths OK
+ITEM 1.2 Green27.Repair.Critical.endpoint OK
+ITEM 1.2 Green27.Repair.Critical.pair_density OK
+ITEM 1.2 Green27.Repair.Endpoint.joint OK
+ITEM 1.3 Green27.Repair.Boundary.theorem13 OK
+ITEM 1.3 Green27.Repair.Boundary.sharp_at_one OK
+ITEM 1.3 Green27.Repair.Boundary.beyond OK
+ITEM 1.3 Green27.Repair.Boundary.min_attained OK
+ITEM 1.3 Green27.Repair.Merged.attained OK
+ITEM 1.3 Green27.Repair.Divergence.arbitrary_factor OK
+ITEM 1.3 Green27.Repair.Divergence.eventual_lower OK
+ITEM 2.3 Green27.Repair.Rectangle.short_lists OK
+ITEM 2.4 Green27.Repair.Rectangle.Blocks.absorption OK
+ITEM 2.5 Green27.Repair.Rectangle.Sampling.two_sided OK
+ITEM 2.6 Green27.Repair.Rectangle.Blocks.contraction OK
+ITEM 2.6 Green27.Repair.Rectangle.Blocks.row_choice OK
+ITEM 2.7 Green27.Repair.Rectangle.Completion.completion OK
+ITEM 2.7 Green27.Repair.Rectangle.Completion.at_scale OK
+ITEM 2.7 Green27.Sparse.Regime.State.finish OK
+ITEM 2.7 Green27.Repair.Rectangle.Alignment.completion_variants OK
+ITEM 3.1 Green27.Sparse.proposition31 OK
+ITEM 3.1 Green27.Sparse.alphabet_large OK
+ITEM 3.2 Green27.Repair.Rectangle.Pieces.eight OK
+ITEM 3.2 Green27.Repair.Rectangle.Pieces.cut OK
+ITEM 3.3 Green27.Sparse.Chart.crossing_classes OK
+ITEM 3.3 Green27.Sparse.Graph.high_cover OK
+ITEM 3.3 Green27.Repair.Rectangle.Paper.cover OK
+ITEM 3.3 Green27.Repair.Rectangle.Alignment.crossing OK
+ITEM 3.4 Green27.Sparse.Chart.sharp_high_phase_bound OK
+ITEM 3.4 Green27.Repair.Rectangle.Paper.incident OK
+ITEM 3.4 Green27.Repair.Rectangle.Alignment.small_high OK
+ITEM 4.1 Green27.Sparse.extension41 OK
+ITEM 4.1 Green27.Sparse.extension_large OK
+ITEM 5.1 Green27.Repair.Rectangle.Exact.reduction OK
+ITEM 5.1 Green27.Repair.Rectangle.Exact.output_two OK
+ITEM 5.1 Green27.Repair.Rectangle.Exact.data OK
+ITEM 5.1 Green27.Sparse.Tab.Strict.residual OK
+ITEM 6.2 Green27.Repair.repair_tree OK
+ITEM 6.2 Green27.Repair.System.all_roots OK
+ITEM 6.3 Green27.Repair.root_estimate OK
+ITEM 6.3 Green27.Repair.System.good_mass OK
+ITEM 6.3 Green27.Repair.mass_proof OK
+ITEM 7.1 Green27.Repair.System.weighted_overlap OK
+ITEM 7.1 Green27.Repair.System.weighted_bound OK
+ITEM 7.2 Green27.Repair.Rectangle.Alignment.envelope OK
+ITEM 7.2 Green27.Repair.System.edge_bound OK
+ITEM 8.1 Green27.Repair.Rectangle.criterion OK
+ITEM 8.1 Green27.Repair.Rectangle.Rows.triple OK
+ITEM 8.1 Green27.Repair.Rectangle.Rows.signs_valid OK
+ITEM 8.1 Green27.Repair.Rectangle.Rows.records_count OK
+ITEM 8.1 Green27.Repair.Rectangle.Rows.missing_count OK
+ITEM 8.2 Green27.Repair.Rectangle.at_table OK
+ITEM 8.2 Green27.Repair.Rectangle.simultaneous OK
+ITEM 8.2 Green27.Repair.Rectangle.Exact.testing OK
+ITEM 9 Green27.all_odd_prime_binary_construction OK
+ITEM 9 Green27.Closure.upper_closed OK
+ITEM 10.1 Green27.Repair.Universal.fine_theorem OK
+ITEM 10.1 Green27.Repair.Universal.rank_eq OK
+ITEM 10.1 Green27.Repair.Universal.torsion_order OK
+ITEM 10.1 Green27.Repair.Geometry.fine_cover OK
+ITEM 10.2 Green27.Repair.Duality.signed_sumsets OK
+ITEM 10.2 Green27.Repair.Duality.prime_rectification OK
+ITEM 10.3 Green27.Repair.Robust.robust_packing OK
+ITEM 10.3 Green27.Repair.Robust.power_packing OK
+ITEM 10.3 Green27.Repair.Robust.D_spread OK
+ITEM 11.1 Green27.Repair.Details.pruning_path OK
+ITEM 11.1 Green27.Repair.Selected.prune OK
+ITEM 11.1 Green27.Repair.Selected.successors OK
+ITEM 11.1 Green27.Repair.Selected.Table.On.bounded_of_freq OK
+ITEM 11.1 Green27.Repair.Critical.frame_flat OK
+ITEM 11.1 Green27.Repair.Endpoint.sharp_rank OK
+ITEM 11.1 Green27.Repair.Endpoint.rate OK
+ITEM 11.2 Green27.Repair.Critical.enough OK
+ITEM 11.2 Green27.Repair.Critical.sparse OK
+ITEM 11.2 Green27.Repair.Critical.exponential OK
+ITEM 11.2 Green27.Repair.Critical.painted OK
+ITEM 11.3 Green27.Repair.Critical.overlap OK
+ITEM 11.3 Green27.Repair.Critical.path_cap OK
+ITEM 11.4 Green27.Repair.Critical.net_coarse OK
+ITEM 11.4 Green27.Repair.Critical.decode_mean OK
+ITEM 11.5 Green27.Repair.Critical.halve OK
+ITEM 11.5 Green27.Repair.Critical.taylor OK
+ITEM 11.5 Green27.Repair.Critical.compress OK
+ITEM 11.6 Green27.Repair.Critical.cover OK
+ITEM 11.6 Green27.Repair.Critical.steps OK
+ITEM 11.6 Green27.Repair.Critical.room_for OK
+ITEM 11.7 Green27.Repair.Endpoint.critical_partition OK
+ITEM 11.7 Green27.Repair.Endpoint.partition_of_net OK
+ITEM 11.7 Green27.Repair.Endpoint.sharp_rank OK
+ITEM 11.7 Green27.Repair.Endpoint.rate OK
+ITEM 11.7 Green27.Repair.Critical.entry_crit OK
+ITEM 11.7 Green27.Repair.Endpoint.joint_transfer OK
+ITEM 12.1 Green27.Repair.Details.real_cutoff OK
+ITEM 12.1 Green27.Repair.Endpoint.difference_tail OK
+ITEM 12.2 Green27.Repair.Merged.theorem12 OK
+ITEM 12.2 Green27.Repair.Merged.assemble OK
+ITEM 12.2 Green27.Repair.Endpoint.joint OK
+ITEM 12.2 Green27.Repair.Selected.freiman_count OK
+ITEM 12.2 Green27.Repair.Endpoint.dissociated_limit OK
+ITEM 12.3 Green27.Repair.Robust.approx_maps OK
+ITEM 12.3 Green27.Repair.Robust.power_maps OK
+ITEM 12.4 Green27.Repair.Merged.assemble OK
+ITEM 12.4 Green27.Repair.Selected.balanced_bound OK
+ITEM 12.4 Green27.Repair.Selected.least_prime OK
+ITEM 12.5 Green27.Repair.Merged.theorem12 OK
+ITEM 12.5 Green27.Repair.Selected.rectify OK
+ITEM 12.5 Green27.Repair.Endpoint.polynomial_order OK
+ITEM 12.5 Green27.Repair.Selected.growing_order OK
+ITEM 12.5 Green27.Repair.Endpoint.balanced_prime OK
+ITEM 13.1 Green27.Repair.Layers.prime_layers OK
+ITEM 13.1 Green27.Repair.Layers.prime_deficit OK
+ITEM 13.1 Green27.Repair.Layers.projection_bounds OK
+ITEM 13.1 Green27.Repair.Layers.within OK
+ITEM 13.2 Green27.Repair.CriticalSharp.signed_lower OK
+ITEM 13.2 Green27.Repair.CriticalSharp.obstruction_proof OK
+ITEM 13.2 Green27.Repair.CriticalSharp.endpoint_lower OK
+ITEM 13.2 Green27.Repair.Layers.log_obstruction OK
+ITEM 13.mod Green27.Repair.ReductionMod.reduce_layers OK
+ITEM 13.3 Green27.Repair.Robust.Coding.integer_lifts OK
+ITEM 13.3 Green27.Repair.Extensions.density OK
+ITEM 13.3 Green27.Repair.Extensions.lifted_upper OK
+ITEM 13.3 Green27.Repair.Extensions.lifted_lower OK
+ITEM 13.3 Green27.Repair.Extensions.fails OK
+ITEM 13.3 Green27.Repair.Divergence.arbitrary_factor OK
+TARGET Green27.Closure.Theorem11 VERIFIED Green27.Repair.Rectangle.Exact.prime_field
+TARGET Green27.Repair.Critical.AllLengths VERIFIED Green27.Repair.Critical.all_lengths
+TARGET Green27.Repair.Critical.Target VERIFIED Green27.Repair.Critical.endpoint
+TARGET Green27.Repair.Endpoint.Joint VERIFIED Green27.Repair.Endpoint.joint
+TARGET Green27.Repair.Merged.Theorem12 VERIFIED Green27.Repair.Merged.theorem12
+TARGET Green27.Repair.Divergence.ArbitraryFactor VERIFIED Green27.Repair.Divergence.arbitrary_factor
+TARGET Green27.Repair.Boundary.SharpAtOne VERIFIED Green27.Repair.Boundary.sharp_at_one
+TARGET Green27.Repair.Boundary.Beyond VERIFIED Green27.Repair.Boundary.beyond
+TARGET Green27.Repair.Additive.GrowthTarget VERIFIED Green27.Repair.Selected.repeated_growth
+TARGET Green27.Sparse.Proposition31 VERIFIED Green27.Sparse.proposition31
+TARGET Green27.Sparse.Extension41 VERIFIED Green27.Sparse.extension41
+TARGET Green27.Repair.Rectangle.Exact.Reduction VERIFIED Green27.Repair.Rectangle.Exact.reduction
+TARGET Green27.Repair.RepairTreeTarget VERIFIED Green27.Repair.repair_tree
+TARGET Green27.Repair.Rectangle.Criterion VERIFIED Green27.Repair.Rectangle.criterion
+TARGET Green27.Repair.Rectangle.Approximation VERIFIED Green27.Repair.Rectangle.simultaneous
+TARGET Green27.Repair.Rectangle.AtTable VERIFIED Green27.Repair.Rectangle.at_table
+TARGET Green27.Repair.Robust.Target VERIFIED Green27.Repair.Robust.robust_packing
+TARGET Green27.Repair.Robust.MapTarget VERIFIED Green27.Repair.Robust.approx_maps
+TARGET Green27.Repair.Selected.JointTarget VERIFIED Green27.Repair.Selected.joint
+TARGET Green27.Repair.Robust.Coding.IntegerTarget VERIFIED Green27.Repair.Robust.Coding.integer_lifts
+TRACE Green27.Repair.Merged.headlines reachable 2593 includes [Green27.Repair.Rectangle.Exact.prime_field,
+ Green27.Repair.repair_tree,
+ Green27.Repair.Merged.theorem12,
+ Green27.Repair.Boundary.theorem13]
+CRITICAL ONLY Green27.Repair.Merged.theorem12
+TRACE Green27.Repair.Merged.theorem12 reachable 893 includes [Green27.Repair.Endpoint.joint,
+ Green27.Repair.Endpoint.critical_partition,
+ Green27.Repair.Endpoint.sharp_rank,
+ Green27.Repair.Critical.cover,
+ Green27.Repair.Critical.halve,
+ Green27.Repair.Critical.taylor,
+ Green27.Repair.Critical.net_coarse,
+ Green27.Repair.Critical.enough,
+ Green27.Repair.Critical.overlap,
+ Green27.Repair.Selected.freiman_count,
+ Green27.Repair.Selected.balanced_bound,
+ Green27.Repair.Endpoint.dissociated_limit]
+CRITICAL ONLY Green27.Repair.Details.real_cutoff
+TRACE Green27.Repair.Details.real_cutoff reachable 789 includes [Green27.Repair.Endpoint.difference_tail,
+ Green27.Repair.Critical.transfer]
+TRACE Green27.Repair.Boundary.theorem13 reachable 1124 includes [Green27.Repair.Boundary.minimum,
+ Green27.Repair.Boundary.min_attained,
+ Green27.Repair.CriticalSharp.signed_lower,
+ Green27.Repair.Critical.all_lengths,
+ Green27.Repair.Divergence.eventual_lower,
+ Green27.Repair.Divergence.arbitrary_factor,
+ Green27.Repair.Divergence.stage]
+TRACE Green27.Repair.Extensions.fails reachable 314 includes [Green27.Repair.Divergence.arbitrary_factor,
+ Green27.Repair.Robust.Coding.integer_lifts]
+TRACE Green27.Repair.Rectangle.Exact.prime_field reachable 1763 includes [Green27.Repair.Rectangle.Exact.large,
+ Green27.Repair.Rectangle.Exact.testing,
+ Green27.Repair.Rectangle.Exact.data,
+ Green27.Sparse.Tab.Strict.residual,
+ Green27.Repair.Rectangle.criterion,
+ Green27.Resolution.triple_bound,
+ Green27.Repair.Rectangle.table_packing,
+ Green27.Repair.repair_tree,
+ Green27.Sparse.Tab.Strict.Residual.close,
+ Green27.Sparse.extension_large,
+ Green27.Sparse.alphabet_large,
+ Green27.Closure.upper_closed]
+TRACE Green27.Repair.Rectangle.Exact.reduction reachable 922 includes [Green27.Sparse.Tab.Strict.maximal_stage,
+ Green27.Sparse.Tab.Strict.prepare,
+ Green27.Repair.Rectangle.Exact.output_two,
+ Green27.Repair.Rectangle.Exact.blocks,
+ Green27.Repair.Rectangle.Exact.data]
+TRACE Green27.Repair.Rectangle.criterion reachable 157 includes [Green27.Repair.Rectangle.Rows.columns,
+ Green27.Repair.Rectangle.Rows.degrees,
+ Green27.Repair.Rectangle.Rows.edges,
+ Green27.Repair.Rectangle.Rows.triple,
+ Green27.Repair.Rectangle.Data.threshold]
+TRACE Green27.Repair.Rectangle.at_table reachable 852 includes [Green27.Repair.Rectangle.simultaneous,
+ Green27.Repair.Rectangle.table_packing,
+ Green27.Repair.Rectangle.Rows.recover,
+ Green27.Repair.Rectangle.boxes,
+ Green27.Repair.repair_tree]
+TRACE Green27.Repair.Selected.repeated_growth reachable 834 includes [Green27.Repair.repair_tree,
+ Green27.Repair.Geometry.fine_cover,
+ Green27.Repair.Duality.signed_sumsets,
+ Green27.Repair.Selected.transfer]
+TRACE Green27.Repair.Robust.approx_maps reachable 815 includes [Green27.Repair.Robust.robust_packing,
+ Green27.Repair.Robust.error_transfer]
+TRACE Green27.Repair.Robust.large_examples reachable 210 includes [Green27.Repair.Robust.Coding.integer_lifts,
+ Green27.Repair.Robust.Coding.finite_words]
+MERGED REVIEW PASSED

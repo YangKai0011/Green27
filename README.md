@@ -2,49 +2,59 @@
 
 **Jianfeng Hou and Kai Yang**
 
-[Latest LaTeX source](RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex) · [Download the Lean verification project](Green27_Whole_Lean.zip?raw=1) · [Theorem index](output/Green27_Whole_Index_zh.md) · [Verification report](output/Green27_Whole_Report_zh.md)
+[Lean project (ZIP)](Green27_Merged_Lean_Verification.zip?raw=1) · [Theorem index](output/Green27_Merged_Index.tsv) · [Combined statement](output/Merged.lean) · [Audit output](formal/merged_check/FullAudit.build)
 
-For every odd prime $p$, let $m(p)$ be the smallest cardinality of a set $A\subseteq\mathbb F_p$ with at least two elements such that each sum has two distinct representations as an unordered pair with multiplicity. Diagonal sums are included. The manuscript proves
+## Lean formalization for the 13-section manuscript
 
-$$
-c(\log p)^2 \le m(p) \le C(\log p)^2
-$$
+The current formalization covers the prime-field bounds, the random repair tree theorem, and the growth and sharpness results at the logarithmic difference threshold. The [TeX file stored in this repository](RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex) is an earlier 12-section manuscript. For the 13-section numbering use the index above.
 
-for positive absolute constants $c,C$. It also develops a weighted repair tree theorem for approximate phase relations and applies it to repeated sums in abelian groups.
+For an odd prime $p$, write $m(p)$ for the least size of a set of at least two elements of $\mathbb F_p$ in which each sum has at least two unordered representations, allowing repeated summands. The prime-field result is $m(p)\asymp(\log p)^2$. For the prior result and the extension to nontrivial finite abelian groups of odd order, see [Zecheng Li's paper](https://doi.org/10.5281/zenodo.25440649) and [Lean project](https://github.com/lang1lang1/Green-Problem-27).
 
-## Manuscript versions
+The declaration `Green27.Repair.Merged.headlines` in [Merged.lean](output/Merged.lean) collects the following results.
 
-The LaTeX file above is the latest author revision. The Lean archive, recorded checks and source line numbers in the index refer to the [earlier manuscript](https://github.com/YangKai0011/Green27/blob/ec5c1b5394f4325cdf3154f29db090118c8fd855/RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex). The verification scripts check the revised source and the archived version separately. The Lean sources and recorded proof results are unchanged.
+| Manuscript | Lean declaration | Proof entry |
+| --- | --- | --- |
+| Theorem 1.1, prime-field estimate | `Green27.Repair.Rectangle.Exact.prime_field` | [Rectangle](output/Green27Rectangle.lean) |
+| Theorem 1.2, one subset for all signed lengths | `Green27.Repair.Merged.theorem12` | [Combined profile](output/Merged.lean) and [threshold transfer](output/CriticalJoint.lean) |
+| Theorem 1.3, both sharpness assertions | `Green27.Repair.Boundary.theorem13` | [Sharpness](output/Boundary.lean) and [arbitrary diverging factors](output/Arbitrary.lean) |
+| Theorem 6.2, random repair trees | `Green27.Repair.repair_tree` | [Proof](output/Green27RepairAudit.lean) and [expanded statement](formal/LatestEndpoints.lean) |
 
-## Proofs and checks
+Under the repeated-pair density hypothesis, Theorem 1.2 uses $R(A)\log n\le K\sqrt n$. The subset is chosen before the length $h$. The sharpness construction in Theorem 1.3 works for every function tending to infinity, with one sequence of examples for all fixed relative densities. [CriticalPartition.lean](output/CriticalPartition.lean) treats fine covers and ranks. [CriticalConsequences.lean](output/CriticalConsequences.lean), [Details.lean](output/Details.lean), [Lifted.lean](output/Lifted.lean) and [ReductionMod.lean](output/ReductionMod.lean) give further consequences. Corollary 12.3 retains a fixed power saving for maps with local errors.
 
-| Source | Where to start |
-| --- | --- |
-| [Prime-field bounds and repair trees](output/Green27RepairAudit.lean) | `Green27.Repair.repair_tree` |
-| [Repeated sums and Freiman applications](output/Green27NewChapters.lean) | `Green27.Repair.Selected.repeated_growth` |
-| [Sparse violations and examples](output/Green27Remaining.lean) | `Green27.Repair.Robust.robust_packing` and `Green27.Repair.Robust.Coding.integer_lifts` |
-| [Rectangle criterion and the revised lower bound](output/Green27Rectangle.lean) | `Green27.Repair.Rectangle.criterion` and `Green27.Repair.Rectangle.Exact.prime_field` |
+## Reproducing the checks
 
-The [whole-paper audit](formal/WholeReview.lean) checks that the revised lower bound uses the rectangle criterion and the repair tree theorem. The [index](output/Green27_Whole_Index.tsv) links the manuscript’s 30 numbered results and the Section 9 upper bound to Lean declarations. The correspondence between prose and formal statements requires mathematical review. Earlier scope comments in individual modules describe their own stage of the proof.
+Install [elan](https://github.com/leanprover/elan) and Git. The project pins Lean 4.32.0-rc1 and [Mathlib commit 1082fe00](https://github.com/leanprover-community/mathlib4/commit/1082fe00c1d9aef84df818af79102460ba04ff85). From the repository root or the extracted Lean project, run
 
-## Reproduce the verification
-
-The toolchain is Lean 4.32.0-rc1 with [Mathlib at 1082fe00](https://github.com/leanprover-community/mathlib4/commit/1082fe00c1d9aef84df818af79102460ba04ff85). From the repository root or the extracted project, install [elan](https://github.com/leanprover/elan) and run
-
-```sh
+~~~sh
 lake exe cache get
 lake build
-```
+~~~
 
-For a separate source build and kernel replay of the four mathematics modules and the four review files, run
+For a clean, separate rebuild and kernel replay of all 22 modules, use Python 3.10 or later and the matching `leanchecker` executable. The verifier works with the installed Mathlib dependencies and does not reuse project proof objects.
 
-```sh
-lake env python -B formal/verify_complete.py
-```
+~~~sh
+lake env python -B formal/verify_merged.py
+~~~
 
-Use Python 3.10 or later. The verifier also accepts `--lean PATH_TO_LEAN` and `--packages PATH_TO_LAKE_PACKAGES`. See [the clean run](formal/whole_check/clean.log) and [the additional alignment proof](formal/ProofAlignment.lean). The published project preserves the verified Lean sources and logs. Local machine paths have been removed from the public scripts and metadata.
+The [verification script](formal/verify_merged.py) accepts `--lean PATH_TO_LEAN`, `--packages PATH_TO_LAKE_PACKAGES` and `--jobs 2` for independent modules. To check only the stored evidence and source digests without running Lean, use
 
-For the same prime-field order of magnitude and a generalization to finite abelian groups of odd order, see [Zecheng Li's paper](https://doi.org/10.5281/zenodo.25440649) and [Lean project](https://github.com/lang1lang1/Green-Problem-27).
+~~~sh
+python -B formal/verify_merged.py --records-only
+~~~
+
+The optional `--paper FILE.tex` compares the 41 numbered TeX environments of a 13-section version with the archived fingerprints after normalizing whitespace. This checks the text of the statements. The correspondence between a mathematical statement and its Lean formulation requires mathematical review.
+
+## Reading the evidence
+
+[FullAudit.lean](formal/FullAudit.lean) checks the proof dependencies of the main results and audits the mathematical modules for unsafe declarations, local axioms and unexpected axiom dependencies. In particular it checks that the critical growth argument does not rely on the earlier power-saving transfer. The [index](output/Green27_Merged_Index.tsv) covers 37 numbered mathematical results, Remark 7.2, the Section 9 construction and the unnumbered finite-group reduction. It uses theorem numbers and TeX labels so that references survive reflow. Some rows give explicit quantitative versions or components of an argument. The formal proofs can differ from the printed proofs.
+
+The [evidence archive](formal/merged_check/evidence.zip) contains build output, replay logs and file digests for each module. The [module list](formal/merged_check/modules.json) records the source layout. Individual earlier modules and review files retain the comments and numbering of their own stage. The current entry points are `Merged.lean` and `FullAudit.lean`.
+
+## Earlier 12-section project
+
+[TeX source](RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex) · [Previous Lean archive](Green27_Whole_Lean.zip?raw=1) · [Previous statement index](output/Green27_Whole_Index.tsv) · [Previous review](output/Green27_Whole_Report_zh.md)
+
+The previous index covers 30 numbered results and the Section 9 upper bound. Its line numbers refer to the [earlier snapshot](https://github.com/YangKai0011/Green27/blob/ec5c1b5394f4325cdf3154f29db090118c8fd855/RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex). The original verifier remains available via `lake env python -B formal/verify_complete.py`.
 
 ## Earlier prime-field version
 

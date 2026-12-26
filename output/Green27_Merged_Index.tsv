@@ -1,0 +1,134 @@
+item	tex_label	topic	form	declaration
+1.1	thm:main	Prime-field bound	statement	Green27.Repair.Rectangle.Exact.prime_field
+1.1	thm:main	Prime-field bound	statement	Green27.Repair.Rectangle.Exact.lower
+1.1	thm:main	Prime-field bound	statement	Green27.Closure.explicit_upper
+1.1	thm:main	Prime-field bound	statement	Green27.Closure.elementary
+1.2	thm:rich	Growth at the logarithmic threshold	full threshold plus simultaneous consequences	Green27.Repair.Merged.theorem12
+1.2	thm:rich	Growth at the logarithmic threshold	ordered difference count	Green27.Repair.Merged.maximum_iff
+1.2	thm:rich	Growth at the logarithmic threshold	difference cap	Green27.Repair.Merged.correct
+1.2	thm:rich	Growth at the logarithmic threshold	all lengths and both density hypotheses	Green27.Repair.Critical.all_lengths
+1.2	thm:rich	Growth at the logarithmic threshold	length n	Green27.Repair.Critical.endpoint
+1.2	thm:rich	Growth at the logarithmic threshold	ordered repeated pairs at length n	Green27.Repair.Critical.pair_density
+1.2	thm:rich	Growth at the logarithmic threshold	simultaneous conclusions at the threshold	Green27.Repair.Endpoint.joint
+1.2	thm:rich	Growth at the logarithmic threshold	power-saving special case only	Green27.Repair.Selected.repeated_growth
+1.2	thm:rich	Growth at the logarithmic threshold	power-saving special case only	Green27.Repair.Selected.joint
+1.3	thm:boundary	Sharpness at length n	statement	Green27.Repair.Boundary.theorem13
+1.3	thm:boundary	Sharpness at length n	statement	Green27.Repair.Boundary.sharp_at_one
+1.3	thm:boundary	Sharpness at length n	statement	Green27.Repair.Boundary.beyond
+1.3	thm:boundary	Sharpness at length n	statement	Green27.Repair.Boundary.min_attained
+1.3	thm:boundary	Sharpness at length n	statement	Green27.Repair.Merged.attained
+1.3	thm:boundary	Sharpness at length n	statement	Green27.Repair.Divergence.arbitrary_factor
+1.3	thm:boundary	Sharpness at length n	statement	Green27.Repair.Divergence.eventual_lower
+2.3	lem:small-simapprox	Simultaneous approximation for small lists	quantitative	Green27.Repair.Rectangle.short_lists
+2.4	lem:absorb	Short-path absorption	quantitative	Green27.Repair.Rectangle.Blocks.absorption
+2.5	lem:sampling	Two-sided sampling	quantitative	Green27.Repair.Rectangle.Sampling.two_sided
+2.6	lem:ord-contract	Ordinary block contraction	quantitative	Green27.Repair.Rectangle.Blocks.contraction
+2.6	lem:ord-contract	Ordinary block contraction	quantitative	Green27.Repair.Rectangle.Blocks.row_choice
+2.7	lem:finish	Completion and its variants	finite estimates	Green27.Repair.Rectangle.Completion.completion
+2.7	lem:finish	Completion and its variants	finite estimates	Green27.Repair.Rectangle.Completion.at_scale
+2.7	lem:finish	Completion and its variants	finite estimates	Green27.Sparse.Regime.State.finish
+2.7	lem:finish	Completion and its variants	finite estimates	Green27.Repair.Rectangle.Alignment.completion_variants
+3.1	prop:alphabet	Small alphabet	statement	Green27.Sparse.proposition31
+3.1	prop:alphabet	Small alphabet	statement	Green27.Sparse.alphabet_large
+3.2	lem:split	Relation splitting	quantitative	Green27.Repair.Rectangle.Pieces.eight
+3.2	lem:split	Relation splitting	quantitative	Green27.Repair.Rectangle.Pieces.cut
+3.3	lem:crossing	Crossings and vertex cover	finite estimates	Green27.Sparse.Chart.crossing_classes
+3.3	lem:crossing	Crossings and vertex cover	finite estimates	Green27.Sparse.Graph.high_cover
+3.3	lem:crossing	Crossings and vertex cover	finite estimates	Green27.Repair.Rectangle.Paper.cover
+3.3	lem:crossing	Crossings and vertex cover	finite estimates	Green27.Repair.Rectangle.Alignment.crossing
+3.4	lem:smallH	Uniform bound on high endpoints	finite estimates	Green27.Sparse.Chart.sharp_high_phase_bound
+3.4	lem:smallH	Uniform bound on high endpoints	finite estimates	Green27.Repair.Rectangle.Paper.incident
+3.4	lem:smallH	Uniform bound on high endpoints	finite estimates	Green27.Repair.Rectangle.Alignment.small_high
+4.1	lem:extension	Extension from a partial representation	statement	Green27.Sparse.extension41
+4.1	lem:extension	Extension from a partial representation	statement	Green27.Sparse.extension_large
+5.1	prop:reduce	Table reduction	statement	Green27.Repair.Rectangle.Exact.reduction
+5.1	prop:reduce	Table reduction	statement	Green27.Repair.Rectangle.Exact.output_two
+5.1	prop:reduce	Table reduction	statement	Green27.Repair.Rectangle.Exact.data
+5.1	prop:reduce	Table reduction	statement	Green27.Sparse.Tab.Strict.residual
+6.2	thm:rt	Random repair trees	statement	Green27.Repair.repair_tree
+6.2	thm:rt	Random repair trees	statement	Green27.Repair.System.all_roots
+6.3	lem:good	Good roots	quantitative	Green27.Repair.root_estimate
+6.3	lem:good	Good roots	quantitative	Green27.Repair.System.good_mass
+6.3	lem:good	Good roots	quantitative	Green27.Repair.mass_proof
+7.1	lem:second	Weighted overlap	quantitative	Green27.Repair.System.weighted_overlap
+7.1	lem:second	Weighted overlap	quantitative	Green27.Repair.System.weighted_bound
+7.2	-	Observation cost	remark	Green27.Repair.Rectangle.Alignment.envelope
+7.2	-	Observation cost	remark	Green27.Repair.System.edge_bound
+8.1	lem:graphs	Rectangle criterion	statement	Green27.Repair.Rectangle.criterion
+8.1	lem:graphs	Rectangle criterion	statement	Green27.Repair.Rectangle.Rows.triple
+8.1	lem:graphs	Rectangle criterion	statement	Green27.Repair.Rectangle.Rows.signs_valid
+8.1	lem:graphs	Rectangle criterion	statement	Green27.Repair.Rectangle.Rows.records_count
+8.1	lem:graphs	Rectangle criterion	statement	Green27.Repair.Rectangle.Rows.missing_count
+8.2	prop:simapprox	Simultaneous approximation of good representatives	statement	Green27.Repair.Rectangle.at_table
+8.2	prop:simapprox	Simultaneous approximation of good representatives	statement	Green27.Repair.Rectangle.simultaneous
+8.2	prop:simapprox	Simultaneous approximation of good representatives	statement	Green27.Repair.Rectangle.Exact.testing
+9	sec:upper	Elementary upper bound	construction	Green27.all_odd_prime_binary_construction
+9	sec:upper	Elementary upper bound	construction	Green27.Closure.upper_closed
+10.1	thm:finecover	Fine covers for exact relations	statement	Green27.Repair.Universal.fine_theorem
+10.1	thm:finecover	Fine covers for exact relations	statement	Green27.Repair.Universal.rank_eq
+10.1	thm:finecover	Fine covers for exact relations	statement	Green27.Repair.Universal.torsion_order
+10.1	thm:finecover	Fine covers for exact relations	statement	Green27.Repair.Geometry.fine_cover
+10.2	cor:growth	Signed sumsets and high-order rectification	components	Green27.Repair.Duality.signed_sumsets
+10.2	cor:growth	Signed sumsets and high-order rectification	components	Green27.Repair.Duality.prime_rectification
+10.3	thm:robust	Packing with sparse violations	statement	Green27.Repair.Robust.robust_packing
+10.3	thm:robust	Packing with sparse violations	statement	Green27.Repair.Robust.power_packing
+10.3	thm:robust	Packing with sparse violations	statement	Green27.Repair.Robust.D_spread
+11.1	lem:prune	Pruning and orientation	components	Green27.Repair.Details.pruning_path
+11.1	lem:prune	Pruning and orientation	components	Green27.Repair.Selected.prune
+11.1	lem:prune	Pruning and orientation	components	Green27.Repair.Selected.successors
+11.1	lem:prune	Pruning and orientation	components	Green27.Repair.Selected.Table.On.bounded_of_freq
+11.1	lem:prune	Pruning and orientation	components	Green27.Repair.Critical.frame_flat
+11.1	lem:prune	Pruning and orientation	components	Green27.Repair.Endpoint.sharp_rank
+11.1	lem:prune	Pruning and orientation	components	Green27.Repair.Endpoint.rate
+11.2	ep:good	Sparse outputs	quantitative	Green27.Repair.Critical.enough
+11.2	ep:good	Sparse outputs	quantitative	Green27.Repair.Critical.sparse
+11.2	ep:good	Sparse outputs	quantitative	Green27.Repair.Critical.exponential
+11.2	ep:good	Sparse outputs	quantitative	Green27.Repair.Critical.painted
+11.3	ep:overlap	Intersection moment	quantitative	Green27.Repair.Critical.overlap
+11.3	ep:overlap	Intersection moment	quantitative	Green27.Repair.Critical.path_cap
+11.4	ep:coarse	Mean square cover	quantitative	Green27.Repair.Critical.net_coarse
+11.4	ep:coarse	Mean square cover	quantitative	Green27.Repair.Critical.decode_mean
+11.5	ep:halve	Halving the diameter	quantitative	Green27.Repair.Critical.halve
+11.5	ep:halve	Halving the diameter	quantitative	Green27.Repair.Critical.taylor
+11.5	ep:halve	Halving the diameter	quantitative	Green27.Repair.Critical.compress
+11.6	ep:fine	Coordinatewise cover	quantitative	Green27.Repair.Critical.cover
+11.6	ep:fine	Coordinatewise cover	quantitative	Green27.Repair.Critical.steps
+11.6	ep:fine	Coordinatewise cover	quantitative	Green27.Repair.Critical.room_for
+11.7	prop:criticalcover	Fine covers at the threshold	components	Green27.Repair.Endpoint.critical_partition
+11.7	prop:criticalcover	Fine covers at the threshold	components	Green27.Repair.Endpoint.partition_of_net
+11.7	prop:criticalcover	Fine covers at the threshold	components	Green27.Repair.Endpoint.sharp_rank
+11.7	prop:criticalcover	Fine covers at the threshold	components	Green27.Repair.Endpoint.rate
+11.7	prop:criticalcover	Fine covers at the threshold	components	Green27.Repair.Critical.entry_crit
+11.7	prop:criticalcover	Fine covers at the threshold	components	Green27.Repair.Endpoint.joint_transfer
+12.1	cor:tail	Difference-tail alternative	statement	Green27.Repair.Details.real_cutoff
+12.1	cor:tail	Difference-tail alternative	statement	Green27.Repair.Endpoint.difference_tail
+12.2	cor:freiman	Freiman homomorphisms and dissociated sets	joint and components	Green27.Repair.Merged.theorem12
+12.2	cor:freiman	Freiman homomorphisms and dissociated sets	joint and components	Green27.Repair.Merged.assemble
+12.2	cor:freiman	Freiman homomorphisms and dissociated sets	joint and components	Green27.Repair.Endpoint.joint
+12.2	cor:freiman	Freiman homomorphisms and dissociated sets	joint and components	Green27.Repair.Selected.freiman_count
+12.2	cor:freiman	Freiman homomorphisms and dissociated sets	joint and components	Green27.Repair.Endpoint.dissociated_limit
+12.3	cor:local	Local errors under a power saving	statement	Green27.Repair.Robust.approx_maps
+12.3	cor:local	Local errors under a power saving	statement	Green27.Repair.Robust.power_maps
+12.4	cor:balanced	Balanced subsets	joint and components	Green27.Repair.Merged.assemble
+12.4	cor:balanced	Balanced subsets	joint and components	Green27.Repair.Selected.balanced_bound
+12.4	cor:balanced	Balanced subsets	joint and components	Green27.Repair.Selected.least_prime
+12.5	cor:prime	Rectification at growing order	joint and components	Green27.Repair.Merged.theorem12
+12.5	cor:prime	Rectification at growing order	joint and components	Green27.Repair.Selected.rectify
+12.5	cor:prime	Rectification at growing order	joint and components	Green27.Repair.Endpoint.polynomial_order
+12.5	cor:prime	Rectification at growing order	joint and components	Green27.Repair.Selected.growing_order
+12.5	cor:prime	Rectification at growing order	joint and components	Green27.Repair.Endpoint.balanced_prime
+13.1	prop:layers	Layered parabolas	components	Green27.Repair.Layers.prime_layers
+13.1	prop:layers	Layered parabolas	components	Green27.Repair.Layers.prime_deficit
+13.1	prop:layers	Layered parabolas	components	Green27.Repair.Layers.projection_bounds
+13.1	prop:layers	Layered parabolas	components	Green27.Repair.Layers.within
+13.2	cor:obstruction	Sharpness among logarithmic powers	signed and ordinary sums	Green27.Repair.CriticalSharp.signed_lower
+13.2	cor:obstruction	Sharpness among logarithmic powers	signed and ordinary sums	Green27.Repair.CriticalSharp.obstruction_proof
+13.2	cor:obstruction	Sharpness among logarithmic powers	signed and ordinary sums	Green27.Repair.CriticalSharp.endpoint_lower
+13.2	cor:obstruction	Sharpness among logarithmic powers	signed and ordinary sums	Green27.Repair.Layers.log_obstruction
+13.mod	sec:threshold	Finite-group reduction	additional	Green27.Repair.ReductionMod.reduce_layers
+13.3	prop:lift	Integer and prime-field examples	statement and consequences	Green27.Repair.Robust.Coding.integer_lifts
+13.3	prop:lift	Integer and prime-field examples	statement and consequences	Green27.Repair.Extensions.density
+13.3	prop:lift	Integer and prime-field examples	statement and consequences	Green27.Repair.Extensions.lifted_upper
+13.3	prop:lift	Integer and prime-field examples	statement and consequences	Green27.Repair.Extensions.lifted_lower
+13.3	prop:lift	Integer and prime-field examples	statement and consequences	Green27.Repair.Extensions.fails
+13.3	prop:lift	Integer and prime-field examples	statement and consequences	Green27.Repair.Divergence.arbitrary_factor
