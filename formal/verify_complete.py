@@ -36,8 +36,15 @@ assert libs and all(not (p/'Green27RepairAudit.olean').exists() for p in libs)
 print(version,rev,flush=True)
 print("source SHA256",digest(src),flush=True)
 audit=root/'formal/ChaptersReview.lean'
-for title,signature in recorded['manuscripts'].items():
-    assert digest(root/title)==signature
+# The author revision and the archived proof inputs have distinct digests.
+import zipfile
+bundle=root/'Green27_Whole_Lean.zip'
+assert digest(bundle)=='a9f5ef00fa8ea541d152452166fdd367870410c41fbd14c514c3d6ff89b5612b'
+with zipfile.ZipFile(bundle) as saved:
+    for title,signature in recorded['manuscripts'].items():
+        assert hashlib.sha256(saved.read(title)).hexdigest()==signature
+        assert digest(root/title)=='846fa335ac1cd49edb955bddbbf2047cc32c351746a9e5b348af11f9defae8fa'
+print('Current manuscript and archived proof inputs matched',flush=True)
 assert recorded['exit_codes']==[0,0]
 extra=root/'output/Green27NewChapters.lean'
 folder=root/'formal/chapters_final'

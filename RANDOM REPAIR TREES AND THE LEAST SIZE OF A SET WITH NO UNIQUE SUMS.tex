@@ -41,7 +41,6 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\Var}{\operatorname{Var}}
-\newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\1}{\mathbf{1}}
 \newcommand{\ceil}[1]{\lceil #1\rceil}
@@ -55,15 +54,13 @@
 % Title and metadata
 \title[Repair trees and repeated sums]{Random repair trees and the least size of a set\\ with no unique sums}
 
-\author[J. Hou]{Jianfeng Hou\textsuperscript{1}}
-\author[K. Yang]{Kai Yang\textsuperscript{2}}
+\author[J. Hou]{Jianfeng Hou}
+\address{Fuzhou University}
+\email{\href{mailto:jfhou@fzu.edu.cn}{\texttt{jfhou@fzu.edu.cn}}}
 
-\thanks{%
-  \textsuperscript{1}Fuzhou University. Email: \href{mailto:jfhou@fzu.edu.cn}{\texttt{jfhou@fzu.edu.cn}}.\\
-  \hspace*{\parindent}\textsuperscript{2}Fuzhou University. Email: \href{mailto:2600310016@fzu.edu.cn}{\texttt{2600310016@fzu.edu.cn}}.%
-}
-
-\date{Working draft}
+\author[K. Yang]{Kai Yang}
+\address{Fuzhou University}
+\email{\href{mailto:2600310016@fzu.edu.cn}{\texttt{2600310016@fzu.edu.cn}}}
 
 \subjclass[2020]{11B30, 11B13}
 \keywords{No unique sums, restricted sumsets, random trees, Freiman homomorphisms, rectification}
@@ -71,24 +68,26 @@
 \begin{document}
 
 \begin{abstract}
-We give a prime-field proof of the order of magnitude in Green's
-Problem~27, previously obtained by Zecheng Li. For a set of size at
-least two in the field of odd prime order \(p\), suppose that every sum
-has another representation as an unordered pair, with repetition
-allowed. The minimum size of such a set is of order \((\log p)^2\).
+We give an independent proof of the order of magnitude in Green's
+Problem~27: for a subset of size at least two in the field of odd prime
+order \(p\) such that every pair sum has another representation as an
+unordered pair (with repetition allowed), the minimum cardinality is of
+order \((\log p)^2\).
 
 Our main tool for the dispersed case is a packing bound for approximate
-circle-valued solutions of weighted signed relations. A weighted
+circle-valued solutions of weighted signed relations, where a weighted
 overlap estimate for random repair trees permits simultaneous recovery
-from finitely supported observations. A complementary argument
-splits eight-term relations in the concentrated case.
-For a second application, let \(A\) be an \(n\)-element subset of
-any abelian group. Suppose a positive fraction of distinct pairs
-have a second representation by distinct elements, and that the
-maximum nonzero difference multiplicity is \(R=O(n^{1/2-\sigma})\)
-for some fixed \(\sigma>0\). We obtain a subset of linear size
-whose signed sumsets of length at most \(h\) have logarithmic size
-\(O(\sqrt n+R\log(2h))\) simultaneously for all \(h\ge1\).
+from finitely supported observations; a complementary argument splits
+eight-term relations in the concentrated case.
+As a second application, let \(A\) be an \(n\)-element subset of
+any abelian group such that a positive fraction of unordered pairs of
+distinct elements have a second representation by distinct elements,
+and suppose that the maximum nonzero difference multiplicity satisfies
+\(R=O(n^{1/2-\sigma})\) for some fixed \(\sigma>0\). We obtain a
+subset \(B_0\subseteq A\) of linear size whose signed sumsets
+\(\Sigma_h(B_0)\) of length at most \(h\) satisfy
+\(\log|\Sigma_h(B_0)|=O(\sqrt{n}+R\log(2h))\) simultaneously for all
+\(h\ge 1\).
 \end{abstract}
 
 \maketitle
@@ -118,12 +117,12 @@ There exist absolute constants \(c_0,C_0>0\) such that for every odd prime \(p\)
 All logarithms in this paper are natural unless a base is indicated.
 For the lower bound, we prove \(\log p = O(\sqrt{n})\) for every subset \(A\subseteq\Fp\) with no unique sums and \(n=|A|\ge 2\), without assuming minimality.
 
-Li~\cite{li} obtained this order of magnitude and the corresponding
-result for nontrivial abelian groups of odd finite order. We give a
-different proof over prime fields. Our objective in the dispersed
-case is to count separated circle-valued solutions of a system of
-short signed relations. We state the relevant result independently
-as Theorem~\ref{thm:rt}.
+The same order of magnitude (and the corresponding result for nontrivial
+finite abelian groups of odd order) was obtained independently by
+Li~\cite{li}, whose proof appeared shortly before ours. Our prime-field
+proof takes a completely different approach: in the dispersed case we
+count separated circle-valued solutions of a system of short signed
+relations, stated independently as Theorem~\ref{thm:rt}.
 
 \subsection*{An application beyond sets with no unique sums}
 We record a second consequence, now for arbitrary abelian groups.
@@ -191,29 +190,14 @@ Straus~\cite{straus} initiated the study of subsets of \(\Fp\) with no unique di
 Further structural and quantitative results on unique sums, unique differences, and rectifiability thresholds in finite abelian groups were developed by Bilu, Lev, and Ruzsa~\cite{blr}, Green and Ruzsa~\cite{gr}, Lev~\cite{lev}, and Leung and Schmidt~\cite{ls} (see also~\cite{tv} for general background on sumsets and Freiman isomorphisms).
 
 For the prime-field unique-sums problem recorded in~\cite{green}, Bedert~\cite{bedert} proved a superlogarithmic lower bound on \(m(p)\) together with the quadratic upper bound \(m(p)\ll (\log p)^2\).
+Cao and Yuan~\cite{cy} improved the lower bound to \(\gg \log p\log\log p\) and sharpened the upper bound via weak ternary balancing (for an earlier transfer from triples to two-term sums, see Scheinerman~\cite[Lemma~3.16]{schein}).
+He~\cite{he} obtained the near-quadratic lower bound of order \((\log p/\log\log p)^2\); the earlier preprint~\cite{hy} gave the same order by a closely related compression method and was withdrawn in view of He's earlier work.
+Davis~\cite{davis} reduced the loss to a power of the third iterated logarithm, and we build on his reassignment of repeated outputs, popular endpoint cuts, and deferred substitutions.
+Most recently, Li~\cite{li} independently determined the order of magnitude \((\log p)^2\) by bounding the logarithm of an iterated sumset via a reversible walk and an estimate for the information in permuted lists; our argument instead recovers character values from a small number of independent observations at each coordinate.
 
-Cao and Yuan~\cite{cy} improved the lower bound to
-\(\gg\log p\log\log p\) and obtained a sharper upper bound via
-weak ternary balancing. For an earlier transfer from triples to
-two-term sums see Scheinerman~\cite[Lemma 3.16]{schein}.
-He~\cite{he} obtained the near-quadratic lower bound of order
-\((\log p/\log\log p)^2\). The earlier preprint~\cite{hy} gave
-the same order by a closely related compression method. It was
-withdrawn in view of He's earlier work.
-Davis~\cite{davis} reduced the loss to a power of the third iterated
-logarithm. We use his reassignment of repeated outputs, popular
-endpoint cuts and deferred substitutions.
-Li~\cite{li} bounds the logarithm of an iterated sumset using
-a reversible walk and an estimate for the information in permuted
-lists. We instead recover character values from a small number of
-independent observations at each coordinate.
-
-Chaining short substitutions is related to the work of Kothari
-and Manohar~\cite{km,km2} on locally correctable codes and to the
-working notes of Davis~\cite{davisnote}. The crucial bound for our
-recovery step is an exponential moment of intersections, conditional
-on the sample passing all the tree tests. For additive dimension and
-higher sumset growth see also Shkredov~\cite{shk}.
+Chaining short substitutions is related to the work of Kothari and Manohar~\cite{km,km2} on locally correctable codes and to the working notes of Davis~\cite{davisnote}.
+The crucial bound for our recovery step is an exponential moment of leaf-set intersections, conditional on the random tree passing all validity tests.
+For related questions on additive dimension and higher sumset growth, see also Shkredov~\cite{shk}.
 
 \subsection*{Proof overview}
 The argument centres on the concept of \emph{simultaneous approximation} (Section~\ref{sec:framework}): we say that a list \(D\subseteq\Fp\) admits simultaneous approximation if, whenever we adjoin small lists of auxiliary \emph{fine marks} \((S_0,S_1)\), either \(\log p \ll \sqrt{n}\) directly or there exists a nonzero multiplier \(\lambda\in\Fp\) that simultaneously compresses all elements of \(D\) to within \(\epsilon\) and all bounded-height integer combinations of \((S_0,S_1)\) (\emph{fine errors}) to within \(n^{-\kappa}\) in turns.
@@ -228,7 +212,7 @@ with \(f\) a fine error.
 Whenever the number of remaining ordinary blocks drops below \(n^{1-\delta}\) (while all other points are already expressed by a bounded number of entries of a simultaneously approximable list \(D\) plus fine errors), a multiscale iterative \emph{Completion Lemma} (Lemma~\ref{lem:finish}) reduces the remaining blocks in boundedly many phases and forces a contradiction via the maximal lift in \((-1/4,1/4)\).
 This explains the role of the two mark lists: \(S_0\) holds marks collected across up to \(O(n^\beta)\) contraction stages (permitting subexponential height \(\exp(O(n^\beta))\) since each restart multiplies heights by a constant), whereas \(S_1\) holds marks added during the final \(O(\log n)\)-round completion or alphabet analysis (with polynomial height \(n^{O(1)}\)).
 
-Starting from singleton blocks, Section~\ref{sec:reduce} repeatedly inspects the table of departure equations and can stop in three ways (summarized in Proposition~\ref{prop:reduce}):
+Starting from singleton blocks, Section~\ref{sec:reduce} repeatedly inspects the table of departure equations and can stop in three ways (summarized in Proposition~\ref{prop:reduce}); we present the auxiliary elimination steps in bottom-up order in Sections~\ref{sec:alphabet} and~\ref{sec:extend} before the main table reduction in Section~\ref{sec:reduce}:
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
   \item \emph{Small block count:} contractions along short paths reduce the number of blocks to at most \(n^{1-\beta/2}\), whence Lemma~\ref{lem:finish} finishes immediately with \(D=\emptyset\).
   \item \emph{Local concentration at a vertex:} after reassigning repeated output pairs so each unordered output pair has multiplicity at most two and capping cross-multiplicities at \(km^\alpha\) (where \(k=\sqrt{m}\)), some vertex participates in two \emph{heavy} incidences (multiplicity \(>km^{-a}\)) in at least \(m^{1-t}\) rows.
@@ -237,30 +221,19 @@ Starting from singleton blocks, Section~\ref{sec:reduce} repeatedly inspects the
   Section~\ref{sec:alphabet} (Proposition~\ref{prop:alphabet}) resolves this regime by splitting the resulting eight-term signed relations into bounded-degree pieces, forming the graph \(G\) of separated class pairs, showing every edge of \(G\) meets a high-degree vertex set \(H\) of size at most \(4\sqrt{n}\), and proving that every high vertex incident to a low vertex is uniformly compressed whenever \(H\) and the fine errors are small.
   Lemma~\ref{lem:finish} with \(D=H\) then concludes the proof.
   \item \emph{Diffuse surviving table:} no dense rectangle of size \(m^{1/2+c}\times m^{1/2+c}\) contains \(m^{3/2-b}\) incidence records, and in every surviving row the heavy incidences form a matching.
-
-  Sections~\ref{sec:walk} and~\ref{sec:moment} prove the abstract
-  tree theorem. Section~\ref{sec:end} then shows that the surviving
-  table satisfies its hypotheses with spreading after three steps.
-  At each root we first expand three levels completely, and then
-  continue along \(27\) paths. The joint effect of the leaf-set overlap
-  estimate and a five-point observation law gives simultaneous
-  approximation on all but \(O(m^{1-\beta/4})\) representatives.
-  Lemma~\ref{lem:finish} completes the proof.
+  Sections~\ref{sec:walk} and~\ref{sec:moment} establish the abstract random repair tree theorem (Theorem~\ref{thm:rt}), and Section~\ref{sec:end} verifies that the surviving table satisfies its hypotheses with three-step spreading.
+  At each root we expand three full levels and then continue along \(27\) independent paths; combining the leaf-set overlap moment with a five-point observation law yields simultaneous approximation on all but \(O(m^{1-\beta/4})\) representatives, after which Lemma~\ref{lem:finish} completes the proof.
 \end{enumerate}
 
-Sections~\ref{sec:geometry}--\ref{sec:threshold} use the same
-tree theorem for a different purpose. A coarse packing of characters
-is refined using the rank of the real relations. This controls the
-growth of signed sumsets and proves Theorem~\ref{thm:rich}. These
-sections and the abstract tree theorem can be read independently
-of the prime-field reduction. For applications with local errors,
-Theorem~\ref{thm:robust} gives a second refinement argument that
-allows each map to violate a different set of equations.
+Section~\ref{sec:upper} gives a self-contained elementary proof of the quadratic upper bound \(m(p)\ll(\log p)^2\) in Theorem~\ref{thm:main}.
+Finally, Sections~\ref{sec:geometry}--\ref{sec:threshold} apply the same random repair tree theorem to arbitrary abelian groups (and can be read independently of the prime-field reduction in Sections~\ref{sec:framework}--\ref{sec:reduce} and~\ref{sec:end}).
+A coarse packing of characters is refined via the rank of the real linear relations to control the growth of signed sumsets and prove Theorem~\ref{thm:rich} (together with applications to Freiman homomorphisms, balanced subsets, and high-order rectification in Section~\ref{sec:applications} and sharpness examples in Section~\ref{sec:threshold}).
+For applications with local errors, Theorem~\ref{thm:robust} provides a second refinement argument allowing each map to violate a different subset of equations.
 
 \section{Precision framework, elementary operations, and completion}\label{sec:framework}
 
 \subsection*{Parameters and fine errors}
-We fix the following numerical exponents throughout the paper:
+For the prime-field lower bound (Sections~\ref{sec:framework}--\ref{sec:reduce} and~\ref{sec:end}), we fix the following numerical exponents:
 \begin{equation}\label{eq:par}
 \begin{array}{c|rrrrrrr}
  & \xi & \beta & \alpha & c & b & a & t \\ \hline
@@ -277,8 +250,8 @@ In particular \(\xi=\beta/1000\), and these exponents satisfy the strict hierarc
   a - 2c > b, \qquad
   2b - 2c > \alpha, \\
   b - 2\alpha > \tfrac{1}{2}c, \qquad
-  \tfrac{1}{2}c - \alpha - \tfrac{1}{100}\beta > \tfrac{1}{3}c, \qquad
-  2a > \tfrac{1}{3}c.
+  \alpha < \tfrac{1}{2}c < a, \qquad
+  c < \tfrac{1}{8}.
 \end{gathered}
 \end{equation}
 
@@ -384,7 +357,7 @@ Every absorbed nonroot reaches its new representative along a path of length at 
 Let \(c_1,c_2>0\) be constants and let \(s\ge 1\) be sufficiently large in terms of \(c_1,c_2\).
 Suppose that among \(s\) rows, at least \(c_1 s\) rows each have at least \(c_2 s\) distinct partners from an index set of size \(s\), and each such pair \((i,j)\) carries a specified symbol \(\sigma(i,j)\) drawn from a common pool of size at most \(M\).
 Then at least one of the following holds:
-\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
   \item \emph{(Frequent-symbol pivot)} There exists a row \(i\) and a set of at most \(\sqrt{s}\) symbols such that at least \(\tfrac{1}{2}c_2 s\) partners \(j\) of row \(i\) have \(\sigma(i,j)\) in this set.
   \item \emph{(Joint-hit sample)} There exist a subset of partners and a subset of symbols, of combined size \(O_{c_1,c_2}((s+M)/\sqrt{s})\), such that at least a positive proportion \(\Omega_{c_1,c_2}(s)\) of the rows \(i\) contain a partner \(j\) with both \(j\) and \(\sigma(i,j)\) selected.
 \end{enumerate}
@@ -395,7 +368,7 @@ Since a row has at most \(s\) partners, it has fewer than \(\sqrt{s}\) frequent 
 If some rich row has at least \(\tfrac{1}{2}c_2 s\) partners carrying frequent symbols, then (a) holds.
 
 Otherwise, every rich row retains at least \(\tfrac{1}{2}c_2 s\) partners whose symbols each occur at most \(\sqrt{s}\) times in that row.
-Sample partners and symbols independently at rate \(s^{-1/2}\).
+Sample partners and symbols independently at rate \(s^{-1/2}\) (treating the two pools as disjoint copies if they overlap).
 For a fixed rich row \(i\), let \(Y_i\) be the number of joint hits among its retained partners.
 Then \(\E[Y_i] \ge \tfrac{1}{2}c_2 s\cdot s^{-1}=\tfrac{1}{2}c_2\).
 To bound \(\E[Y_i^2]\), observe that pairs \((j,j')\) of distinct retained partners with \(\sigma(i,j)\ne\sigma(i,j')\) are independent, whereas for a fixed \(j\) at most \(\sqrt{s}\) other partners \(j'\) share \(\sigma(i,j)\), each contributing \(s^{-3/2}\) to the joint probability.
@@ -444,7 +417,7 @@ We now prove the multiscale completion tool that closes every branch of our proo
 \begin{lemma}[Completion]\label{lem:finish}
 Fix \(\delta\) with \(8\xi\le\delta\le 1/4\), and let \(D\subseteq\Fp\) be a list admitting simultaneous approximation.
 Suppose that \(A\) is partitioned into two parts:
-\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
   \item a set of \emph{old} points, each expressed as a signed sum of at most \(r_0\) entries of \(D\) (for some fixed \(r_0\ge 0\)) plus a fine error; and
   \item the remaining points, partitioned into at most \(n^{1-\delta}\) \emph{ordinary} blocks with fine offsets.
 \end{enumerate}
@@ -478,7 +451,7 @@ At the start of phase \(q\), all old expressions are \emph{frozen} for the durat
 During phase \(q\), whenever an active block receives an explicit formula (using frozen old expressions and pure errors), we \emph{park} it: its representative becomes a parked root (so it remains available as an ordinary output block until the end of the phase, and its representative may be marked directly in \(S_1\) without substituting its parked formula), and it is removed from the active list.
 Notice that the total number of ordinary blocks (active plus parked) never exceeds \(M_q \le n^{u_q}\).
 
-Within phase \(q\), while the number \(s\) of active blocks exceeds \(n^{u_{q+1}}\) (and assuming \(s\) is above a large constant; otherwise jump to termination), we take a departure equation \eqref{eq:depart} for each unordered pair of distinct active blocks, keeping old outputs as actual points of \(A\) and expressing ordinary outputs via their ordinary representatives plus pure offsets.
+Within phase \(q\), while the number \(s\) of active blocks exceeds \(n^{u_{q+1}}\) (and assuming \(s\) is above a large constant; otherwise finalize the current phase and mark the remaining \(O(1)\) active representatives directly), we take a departure equation \eqref{eq:depart} for each unordered pair of distinct active blocks, keeping old outputs as actual points of \(A\) and expressing ordinary outputs via their ordinary representatives plus pure offsets.
 (We verify below that the required multipliers exist throughout all rounds unless \(\log p\ll \sqrt{n}\).)
 At least half of the \(\binom{s}{2}\) pairs fall into one of two cases:
 \begin{itemize}[leftmargin=1.8em]
@@ -556,7 +529,7 @@ We view each relation as a multiset of eight signed occurrences from \(C\), and 
 
 \begin{lemma}[Relation splitting]\label{lem:split}
 By adding \(O(n^{0.4998})\) marks to \(S_1\) (and increasing the fine height bounds by at most a constant factor), we can partition every eight-occurrence relation coming from pair-sum equalities in \(A\) into pieces, each having signed sum a fine error, such that:
-\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
   \item every piece either is a cancelling pair \(\{+c,-c\}\) of two opposite occurrences of the same label \(c\in C\), or contains each label in its support with a single sign; and
   \item the simple graph on \(C\) joining two distinct labels whenever they appear together in a common piece has maximum degree at most \(n^{0.023}\).
 \end{enumerate}
@@ -657,7 +630,7 @@ so \(H\) admits simultaneous approximation by Lemma~\ref{lem:small-simapprox}.
 
 \begin{lemma}[Crossing property and vertex cover by \(H\)]\label{lem:crossing}
 Assume \(e>n^{0.85}\).
-\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
   \item Suppose \(\lambda\in\Fp\setminus\{0\}\) satisfies \(|\theta_\lambda(f)|\le\tau\) for all \(f\in\mathcal{F}\), where \(0<\tau<1/24\).
   Then for any two edges \(x_1 y_1, x_2 y_2 \in E(G)\) whose four endpoints are pairwise at \(\Gamma\)-distance greater than \(1\), there exists a pairing across the two edges—either \(\{x_1,x_2\}\) and \(\{y_1,y_2\}\), or \(\{x_1,y_2\}\) and \(\{y_1,x_2\}\)—such that both cross-pairs appear as class pairs of points in \(A\) (and in particular belong to \(E(G)\) whenever their \(\Gamma\)-distance exceeds \(2\)).
   \item Either \(\log p \ll \sqrt{n}\), or every edge of \(G\) has at least one high endpoint (in \(H\)).
@@ -746,7 +719,7 @@ We consider two cases depending on whether the two high input occurrences (at \(
 \noindent\emph{Case A: The high inputs lie in separate pieces.}
 Then all four inputs lie in four distinct pieces.
 By~(P2), each piece receives exactly one output occurrence, matching its input class.
-Since \(x\) and \(y\) cannot pair together (\(\dist(x,y)>6>2\) and \(G\) has no low--low edges), the outputs \(z_1,z_2\) must lie in edge blocks incident to \(x\) and \(y\), respectively.
+Since \(x\) and \(y\) cannot pair together (\(\dist(x,y)>6>2\) and \(G\) has no low--low edges), the outputs \(z_1,z_2\) must lie in edge blocks incident to \(x\) and \(y\), respectively (since \(\dist(x,h_y)>6>2\) and \(\dist(y,h_x)>6>2\)).
 Since \(|\theta(z_1-x)|, |\theta(z_2-y)| \le M+3\tau < 1/50\), the congruence \((z_1-x)+(z_2-y)=(a_x-x)+(a_y-y)\) lifts to a real equality, contradicting the strict maximality (via injectivity of \(\theta\)) of \(a_x\) and \(a_y\).
 
 \smallskip
@@ -911,7 +884,7 @@ The goal of this section is the following structural reduction.
 
 \begin{proposition}[Table reduction]\label{prop:reduce}
 For sufficiently large \(n\), either \(\log p \ll \sqrt{n}\), or there exist a list \(S_0\) obeying an absolute fine allowance (with \(S_1=\emptyset\)), a partition of \(A\) into \(m > n^{1-\beta/2}\) blocks with fine offsets (represented by \(x_1,\dots,x_m\in A\)), and a surviving table of unordered equations \(x_i+x_j = x_u+x_v+f_{ij}\) (each \(f_{ij}\) a fine error) indexed by a subset of unordered pairs \(\{i,j\}\subseteq\{1,\dots,m\}\), together with a fixed designation of input--output incidences as \emph{heavy} or \emph{light}, satisfying all of the following properties:
-\begin{enumerate}[label=(T\arabic*),leftmargin=2.4em]
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=2.4em]
   \item \emph{(Distinct entries and few missing rows)} Every surviving equation has four pairwise distinct indices \(i,j,u,v\), and among all \(m^2\) ordered pairs \((i,j)\in\{1,\dots,m\}^2\) at most
   \begin{equation}\label{eq:missing}
     O\bigl(mU + m^{2-t}\bigr) = O\bigl(m^{2-\beta/2}\bigr)
@@ -1077,12 +1050,13 @@ Properties (T2)--(T5) hold directly from Steps~1--3.
 \section{Weighted repair systems and random trees}\label{sec:walk}
 
 We isolate a result about sparse equations on the circle. The vertices
-are abstract indices. No group structure on them, assumption about
+are abstract indices; no group structure on them, assumption about
 unique sums, or choice of a prime is needed. The rows may have unequal
 probabilities and some probability mass may be missing.
+Notation in Sections~\ref{sec:walk}--\ref{sec:moment} and~\ref{sec:geometry}--\ref{sec:threshold} is local to those sections and independent of the numerical exponents fixed in~\eqref{eq:par}.
 
 \subsection*{The data}
-Write \(\mathbb T=\{z\in\mathbb C:|z|=1\}\), with chordal distance, and
+Write \(\mathbb T=\{z\in\C:|z|=1\}\), with chordal distance, and
 \(\mathrm e(t)=\exp(2\pi\mathrm i t)\).
 Let \(V\) have \(m\) elements. Consider a finite family of rows, allowing
 multiplicities. A row \(e\) consists of four distinct
@@ -1252,7 +1226,7 @@ survival is \(O((L+1)^2m^{-1/2+\tau})=o(1)\).
 Fix a tested graph \(G\), put \(W=mG\), and temporarily omit the
 terminal leaves. Write \(U_j\) for the two leaves of a path step
 in revelation order, and \(S_j\) for the set of leaves from preceding
-steps. Put \(U_j=\varnothing\) if the step fails or is not reached.
+steps. Put \(U_j=\emptyset\) if the step fails or is not reached.
 At current state \(x\) the probability of \(a\in U_j\) is at most
 \(d_{G_x^+}(a)\). For fixed \(v\),
 \[
@@ -1357,7 +1331,7 @@ For matrices write \(\|\cdot\|_{\infty\to\infty}\) for the maximum
 absolute row sum. Expanding the \(r\) factors of \(P+R\) in order gives
 \[
  \|K^r-P^r\|_{\infty\to\infty}
- \le (1+\rho)^r-1=:\theta .
+ \le (1+\rho)^r-1\eqqcolon\theta .
 \]
 Choose \(\rho>0\) so small that \(\theta\le e^{-r/\lambda}\).
 For \(s+r\le L\), the identity
@@ -1371,7 +1345,7 @@ For \(s<r\) the norm is \(O_r(1+\sqrt m)\). Iterating along the
 residue class of \(L\) gives \(\|q_L\|_\infty=O(1)\), since
 \(\theta^{\floor{L/r}}\sqrt m=O(m^{-1/2})\).
 
-Given survival and the states \(x_1,\ldots,x_d\) after the full levels,
+Given survival and the states \(x_1,\dots,x_d\) after the full levels,
 the \(d\) subsequent paths are independent before any further filtering.
 Their weighted expectations \(A_j\) and survival probabilities \(p_j\)
 satisfy \(0\le A_j-p_j\le q_L(x_j)\), \(A_j=O(1)\). Telescoping
@@ -1576,10 +1550,10 @@ such that
 as the path-length parameter \(\lambda\) in Theorem~\ref{thm:rt}.
 By (T1), \(\sum_x b_x=O(m^{1-\beta/2})\). Hence \eqref{rt:loss}
 leaves at most \(O(m^{1-\beta/4})\) exceptional indices.
-Write \(D_{\rm rep}=\{x_i:i\in D\}\) for the good representatives.
+Write \(D_{\mathrm{rep}}=\{x_i:i\in D\}\) for the good representatives.
 
 \begin{proposition}\label{prop:simapprox}
-The list \(D_{\rm rep}\) admits simultaneous approximation in the
+The list \(D_{\mathrm{rep}}\) admits simultaneous approximation in the
 sense of Definition~\ref{def:simapprox}.
 \end{proposition}
 \begin{proof}
@@ -1616,7 +1590,7 @@ Otherwise Theorem~\ref{thm:rt}(iii) bounds the box size by
 \begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
 Take \(n\) sufficiently large and invoke Proposition~\ref{prop:reduce}.
 In the remaining table case, declare points represented by
-\(D_{\rm rep}\) old. Each uses one such representative and an initial
+\(D_{\mathrm{rep}}\) old. Each uses one such representative and an initial
 fine offset. At most \(O(m^{1-\beta/4})\le n^{1-\beta/8}\) ordinary
 blocks remain. Proposition~\ref{prop:simapprox} and
 Lemma~\ref{lem:finish} with \(r_0=1\), \(\delta=\beta/8\) yield
@@ -1694,7 +1668,7 @@ Equivalently \(X=\operatorname{Hom}(\mathcal U,\mathbb T)\).
 Let \(q=|V\setminus D|\), with \(D\) from Theorem~\ref{thm:rt}.
 
 \begin{theorem}[Fine covers for exact relations]\label{thm:finecover}
-Under the hypotheses of Theorem~\ref{thm:rt},
+Under the hypotheses of Theorem~\ref{thm:rt}, for all sufficiently large \(m\),
 \begin{align}
  d_0=\operatorname{rank}\mathcal U&\le q+C m^{1/2-\sigma},
        \label{rt:rank}\\
@@ -1783,11 +1757,11 @@ integer \(h\ge1\),
 \begin{equation}\label{rt:growth}
  \log|\Sigma_h(A)|\le C(\sqrt m+q)+d_0\log(Ch).
 \end{equation}
-If the target group is \(\mathbb F_p\), then at least
+If the target group is \(\Fp\), then at least
 \begin{equation}\label{rt:multi}
     p\exp\big(-C(\sqrt m+q)\big)(Ch)^{-d_0}
 \end{equation}
-multipliers \(\ell\in\mathbb F_p\), counting zero, send every
+multipliers \(\ell\in\Fp\), counting zero, send every
 element of \(A\) into centred absolute residue at most \(p/(16h)\).
 When this lower bound exceeds one, a nonzero such multiplier
 gives a Freiman isomorphism of order \(h\) from \(A\) into the integers.
@@ -1842,7 +1816,8 @@ As \(|(S^r)_{xy}|\le (M^r)_{xy}\) and the absolute row sums of
 
 \begin{theorem}[Packing with sparse violations]\label{thm:robust}
 There exist \(c_*,C>0\), depending only on the fixed parameters in
-Theorem~\ref{thm:rt}, with the following property. For arbitrary
+Theorem~\ref{thm:rt}, with the following property for all sufficiently
+large \(m\). For arbitrary
 common coefficients \(\omega_e\), consider all \(z\in\mathbb T^V\)
 such that
 \[
@@ -1859,7 +1834,7 @@ fixed \(b>0\).
 \end{theorem}
 
 \begin{proof}
-We prove the estimate for large \(m\). Each violated relation costs
+Each violated relation costs
 at most two. Take \(\varepsilon=1/16\) in Theorem~\ref{thm:rt}(iii),
 which is permitted for large \(m\). Choose \(c_*>0\) so small that
 \(2c_*/\log m\le1/(256J_0)\), possible since \(J_0=O(\log m)\).
@@ -1913,7 +1888,11 @@ in \(D_*\).
 \section{Repeated sums in arbitrary abelian groups}\label{sec:applications}
 
 The input to the next argument consists only of ordinary two-term
-sum equalities. It does not involve the order of the ambient group.
+sum equalities and does not involve the order of the ambient group.
+Throughout this section we fix \(0<\delta<1/2\), \(0<\sigma\le1/2\),
+and \(K_0\ge1\), assume \(n=|A|\) is sufficiently large in terms of
+these parameters, and allow implicit constants and \(C\) to depend on
+\(\delta,\sigma,K_0\).
 
 \subsection*{Selecting rows without losing their outputs}
 If the sum \(s\) has \(d_s\ge2\) representations as unordered pairs
@@ -2117,7 +2096,7 @@ so its difference subgroup has order at least \(P\).
 
 \subsection*{Rectification at growing order}
 \begin{corollary}\label{cor:prime}
-Suppose \(A\subseteq\mathbb F_p\) satisfies either version of
+Suppose \(A\subseteq\Fp\) satisfies either version of
 Theorem~\ref{thm:rich}. If \(h\ge2\) is an integer and
 \begin{equation}\label{rt:prime}
     \log p>C\big(\sqrt n+R(A)\log(2h)\big),
@@ -2143,7 +2122,7 @@ cannot be the midpoint of two distinct lifts, a contradiction.
 
 \begin{proposition}[Layered parabolas]\label{prop:layers}
 Let \(Q\ge5\) be an odd prime, \(2\le d\le (Q-1)/2\), and let
-\(\mathbf e_1,\ldots,\mathbf e_d\) be the standard basis of \(\Z^d\).
+\(\mathbf e_1,\dots,\mathbf e_d\) be the standard basis of \(\Z^d\).
 In the group \(\Z^d\oplus\mathbb F_Q^2\) put
 \[
  A=\{(\mathbf e_i,x,ix^2):1\le i\le d,\quad x\in\mathbb F_Q\},
@@ -2313,7 +2292,7 @@ Corollary~\ref{cor:obstruction} proves the last assertion.
 At the boundary, take \(d=\floor{Q/(\log Q)^2}\) in the same examples.
 Then \(R(A_*)\asymp\sqrt n/\log n\) and
 \(\log|nS|\gg_\theta\sqrt n\) whenever \(|S|\ge\theta n\).
-These examples leave open here whether the bound
+These examples leave open whether the bound
 \(R(A)=O(\sqrt n/\log n)\) suffices for
 \(\log|\Sigma_n(B_0)|=O(\sqrt n)\) under the density hypothesis.
 
@@ -2350,6 +2329,12 @@ in \href{https://itsdavis.com/solved-conjectures/results/green-27-no-unique-sums
 Solved conjectures, December 2026.
 See also the \href{https://itsdavis.com/solved-conjectures/results/green-27-no-unique-sums/audit/}{source and audit notes}.
 
+\bibitem{davisnote}
+C.~Davis,
+\emph{Two repeated differences in Green 27},
+working notes, 14 December 2026,
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1593\#issuecomment-7717183342}{comment on issue 1593}.
+
 \bibitem{green}
 B.~Green,
 \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{\emph{100 open problems}},
@@ -2375,6 +2360,16 @@ first version, 7 October 2026, \arx{2610.09349v1}.
 \href{https://arxiv.org/abs/2610.09349v2}{Withdrawn in version 2},
 19 December 2026.
 
+\bibitem{km}
+P.~K.~Kothari and P.~Manohar,
+\emph{An exponential lower bound for linear 3-query locally correctable codes},
+preprint, 2023. \arx{2311.00558}.
+
+\bibitem{km2}
+P.~K.~Kothari and P.~Manohar,
+\emph{Exponential lower bounds for smooth 3-LCCs and sharp bounds for designs},
+preprint, 2024. \arx{2404.06513}.
+
 \bibitem{ls}
 K.~H.~Leung and B.~Schmidt,
 \emph{Unique sums and differences in finite Abelian groups},
@@ -2387,6 +2382,23 @@ V.~F.~Lev,
 Combinatorica \textbf{28} (2008), no.~4, 491--497.
 \href{https://doi.org/10.1007/s00493-008-2299-8}{doi:10.1007/s00493-008-2299-8}.
 
+\bibitem{li}
+Z.~Li,
+\emph{The minimum size of sets with no unique sums},
+20 December 2026.
+\href{https://doi.org/10.5281/zenodo.25440649}{doi:10.5281/zenodo.25440649}.
+
+\bibitem{schein}
+D.~Scheinerman,
+\emph{Several problems in linear algebraic and additive combinatorics},
+Ph.D. thesis, Rutgers University, 2019.
+\href{https://doi.org/10.7282/t3-1w2k-jr68}{doi:10.7282/t3-1w2k-jr68}.
+
+\bibitem{shk}
+I.~D.~Shkredov,
+\emph{Additive dimension and the growth of sets},
+preprint, 2022. \arx{2205.07296}.
+
 \bibitem{straus}
 E.~G.~Straus,
 \emph{Differences of residues (mod~\(p\))},
@@ -2398,28 +2410,6 @@ T.~Tao and V.~H.~Vu,
 Cambridge Studies in Advanced Mathematics, vol.~105,
 Cambridge University Press, Cambridge, 2006.
 
-\bibitem{davisnote}
-C. Davis, \emph{Two repeated differences in Green 27}, working notes,
-14 December 2026,
-\href{https://github.com/1337isnot1337/solved-conjectures/issues/1593\#issuecomment-7717183342}{comment on issue 1593}.
-\bibitem{km}
-P. K. Kothari and P. Manohar,
-\emph{An exponential lower bound for linear 3-query locally correctable codes},
-\arx{2311.00558}.
-\bibitem{km2}
-P. K. Kothari and P. Manohar,
-\emph{Exponential lower bounds for smooth 3-LCCs and sharp bounds for designs},
-\arx{2404.06513}.
-\bibitem{li}
-Z. Li, \emph{The minimum size of sets with no unique sums},
-20 December 2026,
-\href{https://doi.org/10.5281/zenodo.25440649}{doi:10.5281/zenodo.25440649}.
-\bibitem{shk}
-I. D. Shkredov, \emph{Additive dimension and the growth of sets},
-\arx{2205.07296}.
-
-\bibitem{schein}
-D. Scheinerman, \emph{Several problems in linear algebraic and additive combinatorics}, Rutgers University, Ph.D. thesis, 2019, \href{https://doi.org/10.7282/t3-1w2k-jr68}{doi:10.7282/t3-1w2k-jr68}.
 \end{thebibliography}
 
 \end{document}
