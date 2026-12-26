@@ -2,11 +2,11 @@
 
 **Jianfeng Hou and Kai Yang**
 
-[Lean project (ZIP)](Green27_Merged_Lean_Verification.zip?raw=1) · [Theorem index](output/Green27_Merged_Index.tsv) · [Combined statement](output/Merged.lean) · [Audit output](formal/merged_check/FullAudit.build)
+[Manuscript (TeX)](RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex) · [Lean project (ZIP)](Green27_Merged_Lean_Verification.zip?raw=1) · [Theorem index](output/Green27_Merged_Index.tsv) · [Combined statement](output/Merged.lean) · [Audit output](formal/merged_check/FullAudit.build)
 
 ## Lean formalization for the 13-section manuscript
 
-The current formalization covers the prime-field bounds, the random repair tree theorem, and the growth and sharpness results at the logarithmic difference threshold. The [TeX file stored in this repository](RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex) is an earlier 12-section manuscript. For the 13-section numbering use the index above.
+The current formalization covers the prime-field bounds, the random repair tree theorem, and the growth and sharpness results at the logarithmic difference threshold. The manuscript and theorem index above use the same 13-section numbering.
 
 For an odd prime $p$, write $m(p)$ for the least size of a set of at least two elements of $\mathbb F_p$ in which each sum has at least two unordered representations, allowing repeated summands. The prime-field result is $m(p)\asymp(\log p)^2$. For the prior result and the extension to nontrivial finite abelian groups of odd order, see [Zecheng Li's paper](https://doi.org/10.5281/zenodo.25440649) and [Lean project](https://github.com/lang1lang1/Green-Problem-27).
 
@@ -42,7 +42,13 @@ The [verification script](formal/verify_merged.py) accepts `--lean PATH_TO_LEAN`
 python -B formal/verify_merged.py --records-only
 ~~~
 
-The optional `--paper FILE.tex` compares the 41 numbered TeX environments of a 13-section version with the archived fingerprints after normalizing whitespace. This checks the text of the statements. The correspondence between a mathematical statement and its Lean formulation requires mathematical review.
+From the repository root, you can also compare the 41 numbered TeX environments with the archived fingerprints after normalizing whitespace.
+
+~~~sh
+python -B formal/verify_merged.py --records-only --paper "RANDOM REPAIR TREES AND THE LEAST SIZE OF A SET WITH NO UNIQUE SUMS.tex"
+~~~
+
+This checks the text of the statements. The correspondence between a mathematical statement and its Lean formulation requires mathematical review.
 
 ## Reading the evidence
 
@@ -52,9 +58,9 @@ The [evidence archive](formal/merged_check/evidence.zip) contains build output, 
 
 ## Earlier 12-section project
 
-[TeX source](RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex) · [Previous Lean archive](Green27_Whole_Lean.zip?raw=1) · [Previous statement index](output/Green27_Whole_Index.tsv) · [Previous review](output/Green27_Whole_Report_zh.md)
+[Earlier TeX source](https://github.com/YangKai0011/Green27/blob/3cfc28fb221dfbfcb159670760c4f24614634917/RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex) · [Previous Lean archive](Green27_Whole_Lean.zip?raw=1) · [Previous statement index](output/Green27_Whole_Index.tsv) · [Previous review](output/Green27_Whole_Report_zh.md)
 
-The previous index covers 30 numbered results and the Section 9 upper bound. Its line numbers refer to the [earlier snapshot](https://github.com/YangKai0011/Green27/blob/ec5c1b5394f4325cdf3154f29db090118c8fd855/RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex). The original verifier remains available via `lake env python -B formal/verify_complete.py`.
+The previous index covers 30 numbered results and the Section 9 upper bound. Its line numbers refer to the [earlier snapshot](https://github.com/YangKai0011/Green27/blob/ec5c1b5394f4325cdf3154f29db090118c8fd855/RANDOM%20REPAIR%20TREES%20AND%20THE%20LEAST%20SIZE%20OF%20A%20SET%20WITH%20NO%20UNIQUE%20SUMS.tex). The legacy scripts check the 12-section manuscript. To reproduce those checks, run `lake env python -B formal/verify_complete.py` from [the matching checkout](https://github.com/YangKai0011/Green27/tree/3cfc28fb221dfbfcb159670760c4f24614634917).
 
 ## Earlier prime-field version
 
