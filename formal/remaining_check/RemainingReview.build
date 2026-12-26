@@ -1,0 +1,133 @@
+def Green27.Repair.Robust.op : {V E : Type} → [inst : Fintype E] → System V E → Signs V E → (V → ℝ) →ₗ[ℝ] V → ℝ :=
+fun {V E} [Fintype E] g s => { toFun := fun v x => (g.draw x).E (linearRow g s v x), map_add' := ⋯, map_smul' := ⋯ }
+def Green27.Repair.Robust.linearRow : {V E : Type} →
+  [inst : Fintype E] → System V E → Signs V E → (V → ℝ) → V → E → ℝ :=
+fun {V E} [Fintype E] g s v x j => sn (s.y x j) * v (g.y x j) + sn (s.u x j) * v (g.u x j) + sn (s.v x j) * v (g.v x j)
+def Green27.Repair.Robust.D : {V E : Type} →
+  [Fintype V] → [DecidableEq V] → [inst : Fintype E] → System V E → Signs V E → ℕ → ℝ :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] g s r =>
+  sSup (insert 1 (Set.range fun i => nV V * energy (row g s r i)))
+def Green27.Repair.Robust.row : {V E : Type} →
+  [DecidableEq V] → [inst : Fintype E] → System V E → Signs V E → ℕ → V → V → ℝ :=
+fun {V E} [DecidableEq V] [Fintype E] g s r x y => (op g s ^ r) (fun j => if y = j then 1 else 0) x
+def Green27.Repair.Robust.energy : {V : Type} → [Fintype V] → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] v => ∑ i, v i ^ 2
+def Green27.Repair.Robust.maps : {G : Type} →
+  [AddCommGroup G] → [DecidableEq G] → (A : Finset G) → (Q : ℕ) → [NeZero Q] → ℝ → Finset (↥A → ZMod Q) :=
+fun {G} [AddCommGroup G] [DecidableEq G] A Q [NeZero Q] c =>
+  {f | ∀ (x : ↥A), ↑(#(badPartners f x)) ≤ c * ↑(partners A x) / Real.log ↑(#A)}
+def Green27.Repair.Robust.badPartners : {Q : ℕ} →
+  {G : Type} → [AddCommGroup G] → [DecidableEq G] → {A : Finset G} → (↥A → ZMod Q) → ↥A → Finset ↥A :=
+fun {Q} {G} [AddCommGroup G] [DecidableEq G] {A} f x =>
+  {y | x ≠ y ∧ ∃ u v, u ≠ v ∧ ↑x + ↑y = ↑u + ↑v ∧ f x + f y ≠ f u + f v}
+def Green27.Repair.Robust.partners : {G : Type} → [AddCommGroup G] → (A : Finset G) → ↥A → ℕ :=
+fun {G} [AddCommGroup G] A x => #(filter (Additive.repeated A ↑x) A)
+def Green27.Repair.Layers.sumset : {G : Type} → [AddCommGroup G] → [DecidableEq G] → Finset G → ℕ → Finset G :=
+fun {G} [AddCommGroup G] [DecidableEq G] S h => image (fun t => (Multiset.map Subtype.val ↑t).sum) univ
+def Green27.Repair.Robust.Coding.violation : {G : Type} →
+  [AddCommGroup G] → [DecidableEq G] → Finset G → ℕ → ℝ → ℝ → ℝ → Prop :=
+fun {G} [AddCommGroup G] [DecidableEq G] A d θ ε C =>
+  Additive.differences A d ∧
+    ↑d ≤ ε * √↑(#A) ∧
+      (∀ x ∈ A, #A ≤ 1000 * #(filter (Additive.repeated A x) A)) ∧
+        ∀ S ⊆ A,
+          θ * ↑(#A) ≤ ↑(#S) →
+            C * √↑(#A) < Real.log ↑(#(Layers.sumset S #A)) ∧
+              have Y := {x | Sparse.Word S (#A) x};
+              Y.Finite ∧ C * √↑(#A) < Real.log ↑Y.ncard
+Green27.Repair.Robust.power_maps (δ σ K : ℝ) (dp : 0 < δ) (du : δ < 1 / 2) (sp : 0 < σ) (su : σ ≤ 1 / 2) (kp : 1 ≤ K) :
+  ∃ N c,
+    0 < c ∧
+      ∀ (b : ℝ),
+        0 < b →
+          ∃ C,
+            0 < C ∧
+              ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G] (A : Finset G) (R : ℕ),
+                N ≤ #A →
+                  Additive.differences A R →
+                    ↑R ≤ K * ↑(#A) ^ (1 / 2 - σ) →
+                      (∀ (x : ↥A), δ * ↑(#A) ≤ ↑(partners A x)) →
+                        ∀ (Q : ℕ) [inst_2 : NeZero Q], 2 ≤ Q → ↑Q ≤ ↑(#A) ^ b → Real.log ↑(#(maps A Q c)) ≤ C * √↑(#A)
+Green27.Repair.Robust.power_packing (a : Parameters) :
+  ∃ N c,
+    0 < c ∧
+      ∀ (b : ℝ),
+        0 < b →
+          ∃ C,
+            0 < C ∧
+              ∀ (V E : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype E] (g : System V E),
+                N ≤ Fintype.card V →
+                  g.Spreading a.B a.σ a.τ a.r →
+                    (∀ (i : V), g.loss i = 0) →
+                      ∀ (s : Signs V E) (w : Coeff V E) (ξ : ℝ),
+                        nV V ^ (-b) ≤ ξ →
+                          ξ ≤ 1 →
+                            ∀ (S : Set (V → ℂ)),
+                              (∀ z ∈ S, sparse g s w (c / Real.log (nV V)) z) →
+                                separated S ξ → S.Finite ∧ Real.log ↑S.ncard ≤ C * √(nV V)
+Green27.Repair.Robust.large_examples {b θ ε C : ℝ} (p : 0 < b) (u : b < 1) (tp : 0 < θ) (tu : θ ≤ 1) (ep : 0 < ε)
+  (cp : 0 < C) (N : ℕ) :
+  ∃ Q d P A B,
+    Nat.Prime Q ∧
+      Nat.Prime P ∧
+        N ≤ #A ∧
+          N ≤ #B ∧ d = width b Q ∧ specification A Q d ∧ specification B Q d ∧ violation A d θ ε C ∧ violation B d θ ε C
+Green27.Repair.Robust.Coding.explicit_failure {b θ ε C : ℝ} (p : 0 < b) (u : b < 1) (tp : 0 < θ) (tu : θ ≤ 1)
+  (ep : 0 < ε) (cp : 0 < C) (N : ℕ) :
+  ∃ Q d,
+    Nat.Prime Q ∧
+      N ≤ Q ∧
+        d = width b Q ∧
+          (∃ A, specification A Q d ∧ violation A d θ ε C) ∧
+            ∀ (p : ℕ),
+              Nat.Prime p → (4 * (d * Q) * Q + 1) ^ (d + 2) < p → ∃ A, specification A Q d ∧ violation A d θ ε C
+'Green27.Repair.paper10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.paper11_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.paper12_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.paper12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COUNT Green27RepairAudit proof declarations 1771
+COUNT Green27NewChapters proof declarations 394
+COUNT Green27Remaining proof declarations 226
+COUNT all 3423 proofs 2391
+AXIOMS Green27.Repair.Robust.robust_packing [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.approx_maps [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.obstruction_proof [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.Coding.integer_lifts [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.large_examples [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.power_packing [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.power_maps [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.paper10_3 [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.paper11_4 [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.paper12_2 [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.paper12_3 [propext, Classical.choice, Quot.sound]
+TARGET Green27.Repair.Additive.GrowthTarget VERIFIED Green27.Repair.Selected.repeated_growth
+TARGET Green27.Repair.RepairTreeTarget VERIFIED Green27.Repair.repair_tree
+TARGET Green27.Repair.Robust.Target VERIFIED Green27.Repair.Robust.robust_packing
+TARGET Green27.Repair.Robust.Target VERIFIED Green27.Repair.paper10_3
+TARGET Green27.Repair.Robust.MapTarget VERIFIED Green27.Repair.Robust.approx_maps
+TARGET Green27.Repair.Robust.MapTarget VERIFIED Green27.Repair.paper11_4
+TARGET Green27.Repair.Robust.Coding.IntegerTarget VERIFIED Green27.Repair.Robust.Coding.integer_lifts
+TARGET Green27.Repair.Robust.Coding.IntegerTarget VERIFIED Green27.Repair.paper12_3
+TRACE Green27.Repair.Robust.robust_packing reachable 648 includes [Green27.Repair.repair_tree,
+ Green27.Repair.Robust.subdivision,
+ Green27.Repair.Robust.decrease,
+ Green27.Repair.Robust.row_error]
+TRACE Green27.Repair.Robust.approx_maps reachable 815 includes [Green27.Repair.Robust.robust_packing,
+ Green27.Repair.Robust.root_apart,
+ Green27.Repair.Robust.error_transfer,
+ Green27.Repair.Selected.Frame.spread]
+TRACE Green27.Repair.Robust.obstruction_proof reachable 129 includes [Green27.Repair.Layers.prime_layers,
+ Green27.Repair.Robust.width_large,
+ Green27.Repair.Robust.width_scale,
+ Green27.Repair.Layers.log_obstruction]
+TRACE Green27.Repair.Robust.Coding.integer_lifts reachable 180 includes [Green27.Repair.Robust.RandomLift.simultaneous,
+ Green27.Repair.Robust.RandomLift.trials,
+ Green27.Repair.Robust.RandomLift.one_step,
+ Green27.Repair.Robust.Coding.Model.lower,
+ Green27.Repair.Robust.Coding.Model.upper,
+ Green27.Repair.Robust.Coding.Model.many,
+ Green27.Repair.Robust.Coding.code_mod]
+TRACE Green27.Repair.Robust.large_examples reachable 210 includes [Green27.Repair.Robust.Coding.explicit_failure,
+ Green27.Repair.Robust.Coding.integer_lifts,
+ Green27.Repair.Robust.Coding.finite_words]
+REMAINING TARGETS VERIFIED

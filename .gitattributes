@@ -1,0 +1,12 @@
+# Byte-exact inputs for the Lean verification scripts.
+formal/** -text
+output/** -text
+*.tex -text
+*.zip binary
+README.md text eol=lf
+lakefile.toml text eol=lf
+lake-manifest.json text eol=lf
+lean-toolchain text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+SHA256SUMS text eol=lf

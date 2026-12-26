@@ -1,0 +1,185 @@
+Green27Rectangle.lean:32:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Green27Rectangle.lean:38:42: warning: Variable name `e` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Green27Rectangle.lean:66:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Rows.paired`:
+  [Fintype V]
+  [DecidableEq V]
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Rectangle.lean:82:36: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵p̵a̵r̵t̵n̵e̵r̵,̵f̵o̵l̵l̵o̵w̵,̵o̵t̵h̵e̵r̵,̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵,̵i̵f̵_̵n̵e̵g̵[̲p̲a̲r̲t̲n̲e̲r̲,̲ ̲f̲o̲l̲l̲o̲w̲,̲ ̲o̲t̲h̲e̲r̲,̲ ̲i̲f̲_̲n̲e̲g̲ a.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Green27Rectangle.lean:86:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Rows.separate`:
+  [Fintype V]
+  [DecidableEq V]
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Rectangle.lean:89:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Rows.inputs`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Rectangle.Rows.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:113:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Rows.srcSize`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Rectangle.Rows.sys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Data.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.low_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:663:60: warning: Variable name `kp` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Green27.Repair.Rectangle.Rows.total_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.fit_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.table_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.width_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Marks.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.width_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:985:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.tolerance_n`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Rectangle.lean:998:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Rows.family`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Rectangle.lean:1020:40: warning: Variable name `hy` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Green27.Repair.Rectangle.Rows.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:1147:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Sampling.columns`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Rectangle.lean:1148:56: warning: Variable name `p` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Green27Rectangle.lean:1189:27: warning: Variable name `mp` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Green27.Repair.Rectangle.Sampling.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Sampling.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:1263:17: warning: Variable name `p` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Green27.Repair.Rectangle.Sampling.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Blocks.absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Blocks.row_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Blocks.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:1563:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Pieces.cost`:
+  [Fintype V]
+  [DecidableEq V]
+  [Fintype G]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [Fintype G] [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Rectangle.Pieces.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Pieces.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.short_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Sparse.Chart.crossing_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Sparse.Chart.sharp_high_phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Completion.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Completion.at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Completion.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Sparse.Tab.Strict.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Sparse.Tab.Strict.maximal_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Sparse.Tab.Strict.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Sparse.Tab.Strict.Residual.missing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Sparse.Tab.Strict.Residual.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Sparse.Tab.Strict.Residual.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:2962:34: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵o̵t̵h̵e̵r̵,̵R̵o̵w̵s̵.̵p̵a̵r̵t̵n̵e̵r̵,̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]̵[̲o̲t̲h̲e̲r̲,̲ ̲R̲o̲w̲s̲.̲p̲a̲r̲t̲n̲e̲r̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Green27.Repair.Rectangle.Exact.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.output_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:3213:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Exact.bounds`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Rectangle.Exact.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.bad_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.testing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Exact.prime_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Rectangle.lean:3503:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Rectangle.Rows.records_count`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Rectangle.Rows.missing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.records_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Rows.signs_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.at_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Paper.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Paper.incident' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2425 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=26mm,headsep=7mm]{geometry}
+\usepackage{booktabs,xurl,xcolor}
+\usepackage{enumitem}
+
+\definecolor{linkblue}{HTML}{17445D}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Random repair trees and the least size of a set with no unique sums},
+  pdfauthor={Jianfeng Hou, Kai Yang}
+]{hyperref}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+% Macros
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+
+% Title and metadata
+\title[Repair trees and repeated sums]{Random repair trees and the least size of a set\\ with no unique sums}
+
+\author[J. Hou]{Jianfeng Hou\textsuperscript{1}}
+\author[K. Yang]{Kai Yang\textsuperscript{2}}
+
+\thanks{%
+  \textsuperscript{1}Fuzhou University. Email: \href{mailto:jfhou@fzu.edu.cn}{\texttt{jfhou@fzu.edu.cn}}.\\
+  \hspace*{\parindent}\textsuperscript{2}Fuzhou University. Email: \href{mailto:2600310016@fzu.edu.cn}{\texttt{2600310016@fzu.edu.cn}}.%
+}
+
+\date{Working draft}
+
+\subjclass[2020]{11B30, 11B13}
+\keywords{No unique sums, restricted sumsets, random trees, Freiman homomorphisms, rectification}
+
+\begin{document}
+
+\begin{abstract}
+We give a prime-field proof of the order of magnitude in Green's
+Problem~27, previously obtained by Zecheng Li. For a set of size at
+least two in the field of odd prime order \(p\), suppose that every sum
+has another representation as an unordered pair, with repetition
+allowed. The minimum size of such a set is of order \((\log p)^2\).
+
+Our main tool for the dispersed case is a packing bound for approximate
+circle-valued solutions of weighted signed relations. A weighted
+overlap estimate for random repair trees permits simultaneous recovery
+from finitely supported observations. A complementary argument
+splits eight-term relations in the concentrated case.
+For a second application, let \(A\) be an \(n\)-element subset of
+any abelian group. Suppose a positive fraction of distinct pairs
+have a second representation by distinct elements, and that the
+maximum nonzero difference multiplicity is \(R=O(n^{1/2-\sigma})\)
+for some fixed \(\sigma>0\). We obtain a subset of linear size
+whose signed sumsets of length at most \(h\) have logarithmic size
+\(O(\sqrt n+R\log(2h))\) simultaneously for all \(h\ge1\).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and overview}\label{sec:intro}
+
+Throughout this paper, an \emph{unordered pair} means a multiset of cardinality two.
+Let \(p\) be an odd prime.
+A subset \(A\subseteq\Fp\) is said to have \emph{no unique sums} if \(|A|\ge 2\) and for every \(x,y\in A\) there exist \(u,v\in A\) such that
+\[
+  x+y=u+v, \qquad \{x,y\}\ne\{u,v\}.
+\]
+We call such a pair \(\{u,v\}\) a \emph{repair} of \(\{x,y\}\).
+Let \(m(p)\) denote the least cardinality of a subset \(A\subseteq\Fp\) with no unique sums.
+Since \(p\) is odd, the full field \(\Fp\) has no unique sums, so \(m(p)\) is well defined and satisfies \(m(p)\le p\).
+Determining the asymptotic behaviour of \(m(p)\) is a problem of Granville and Kopparty recorded as Problem~27 in Green's collection of 100 open problems~\cite{green}.
+
+We begin with the prime-field conclusion.
+
+\begin{theorem}\label{thm:main}
+There exist absolute constants \(c_0,C_0>0\) such that for every odd prime \(p\),
+\[
+  c_0(\log p)^2 \le m(p) \le C_0(\log p)^2.
+\]
+\end{theorem}
+
+All logarithms in this paper are natural unless a base is indicated.
+For the lower bound, we prove \(\log p = O(\sqrt{n})\) for every subset \(A\subseteq\Fp\) with no unique sums and \(n=|A|\ge 2\), without assuming minimality.
+
+Li~\cite{li} obtained this order of magnitude and the corresponding
+result for nontrivial abelian groups of odd finite order. We give a
+different proof over prime fields. Our objective in the dispersed
+case is to count separated circle-valued solutions of a system of
+short signed relations. We state the relevant result independently
+as Theorem~\ref{thm:rt}.
+
+\subsection*{An application beyond sets with no unique sums}
+We record a second consequence, now for arbitrary abelian groups.
+No control of diagonal sums will be needed.
+
+For a finite subset \(A\) of an abelian group let \(n=|A|\), and put
+\[
+ A\mathbin{\widehat{+}}A=\{a+b:a,b\in A,\ a\ne b\},\qquad
+ \mathcal D(A)=\binom n2-|A\mathbin{\widehat{+}}A|.
+\]
+We call an unordered pair of distinct points \emph{repeated} if
+its sum has another representation by two distinct points, counted
+without order. Define
+\[
+ r_A(v)=|\{(a,b)\in A^2:a-b=v\}|,\qquad
+ R(A)=\max_{v\ne0}r_A(v).
+\]
+We set the maximum over an empty set to zero. Only finitely many
+nonzero terms occur in any sum of the \(r_A(v)\)'s.
+
+\begin{theorem}[Growth from repeated sums]\label{thm:rich}
+Fix \(0<\delta<1/2\), \(0<\sigma\le1/2\) and \(K_0\ge1\).
+Suppose that \(n\) is sufficiently large and that
+\begin{equation}\label{rich:assume}
+       \mathcal D(A)\ge \delta n^2,\qquad
+       R(A)\le K_0 n^{1/2-\sigma}.
+\end{equation}
+There is a \emph{single} subset \(B_0\subseteq A\), of size at least
+\(\delta n/4\), such that for every integer \(h\ge1\),
+\begin{equation}\label{rich:concl}
+       \log|\Sigma_h(B_0)|\le C\sqrt n+C R(A)\log(2h).
+\end{equation}
+Here \(\Sigma_h(B_0)\) consists of sums of at most \(h\) signed elements,
+with repetitions allowed, and \(C\) depends only on
+\(\delta,\sigma,K_0\). In particular \(\log|\Sigma_n(B_0)|=O(\sqrt n)\).
+If the first hypothesis in \eqref{rich:assume} is replaced by the
+condition that \emph{each} \(x\in A\) has at least \(\delta n\) partners
+forming repeated pairs, one can take \(B_0=A\).
+\end{theorem}
+
+The same subset will control the number of Freiman homomorphisms
+and will admit high-order rectification in sufficiently large prime
+fields. Under the minimum-partner hypothesis we also count maps
+to cyclic groups of polynomial order that may violate an
+\(O(1/\log n)\) fraction of the repeated pairs at each point
+(Corollary~\ref{cor:local}). There is no hypothesis on the diagonal sums. In the examples
+below every diagonal sum is uniquely represented.
+
+Returning to the prime-field problem, we introduce the basic lift notation and record the trivial exponential bound \(p\le 4^n\), which allows us to assume throughout the proof of the lower bound that \(n\) is larger than any fixed absolute constant.
+For a multiplier \(\lambda\in\Fp\) and \(x\in\Fp\), let \(\theta_\lambda(x)\in[-1/2,1/2)\) denote the unique centred representative of \(\lambda x/p\) modulo \(1\) (measured in turns); that is,
+\[
+  \theta_\lambda(x) \equiv \frac{\lambda x}{p} \pmod 1, \qquad -\frac{1}{2}\le \theta_\lambda(x) < \frac{1}{2}.
+\]
+To see that \(p\le 4^n\), partition \([0,1)^A\) into \(4^n\) half-open cubes of side length \(1/4\).
+If \(p>4^n\), then by the pigeonhole principle two distinct multipliers \(\lambda_1,\lambda_2\in\Fp\) place the vectors \((\lambda_i x/p\bmod 1)_{x\in A}\) in the same cube.
+Their nonzero difference \(\lambda=\lambda_1-\lambda_2\in\Fp\setminus\{0\}\) satisfies \(|\theta_\lambda(x)|<1/4\) for every \(x\in A\).
+Since \(\lambda\ne 0\) and \(p\) is prime, the lifts \(\theta_\lambda(x)\) are pairwise distinct real numbers in \((-1/4,1/4)\).
+Moreover, any congruence \(x+y\equiv u+v\pmod p\) with \(x,y,u,v\in A\) lifts to a genuine real equality \(\theta_\lambda(x)+\theta_\lambda(y)=\theta_\lambda(u)+\theta_\lambda(v)\) because both sides lie in \((-1/2,1/2)\).
+Taking \(x_{\max}\in A\) to maximize \(\theta_\lambda(x)\), the sum \(2x_{\max}\) admits no repair, a contradiction.
+In the terminology of additive combinatorics, finding a multiplier that lifts \(A\) into \((-1/4,1/4)\) in turns is an instance of \emph{rectification} (a Freiman \(2\)-isomorphism from \(A\subseteq\Fp\) into \(\R\); see~\cite{blr,gr,lev,tv}), and the entire proof of our lower bound may be viewed as a quantitative rectification argument built via simultaneous approximation.
+
+\subsection*{Relation to earlier work}
+Questions concerning subsets of \(\Fp\) and finite abelian groups without unique sums or unique differences have a long history in additive number theory.
+Straus~\cite{straus} initiated the study of subsets of \(\Fp\) with no unique differences (following a question of Feit), and Browkin, Divi\v{s}, and Schinzel~\cite{bds} established classical logarithmic lower bounds for subsets without unique sums or differences in general fields.
+Further structural and quantitative results on unique sums, unique differences, and rectifiability thresholds in finite abelian groups were developed by Bilu, Lev, and Ruzsa~\cite{blr}, Green and Ruzsa~\cite{gr}, Lev~\cite{lev}, and Leung and Schmidt~\cite{ls} (see also~\cite{tv} for general background on sumsets and Freiman isomorphisms).
+
+For the prime-field unique-sums problem recorded in~\cite{green}, Bedert~\cite{bedert} proved a superlogarithmic lower bound on \(m(p)\) together with the quadratic upper bound \(m(p)\ll (\log p)^2\).
+
+Cao and Yuan~\cite{cy} improved the lower bound to
+\(\gg\log p\log\log p\) and obtained a sharper upper bound via
+weak ternary balancing. For an earlier transfer from triples to
+two-term sums see Scheinerman~\cite[Lemma 3.16]{schein}.
+He~\cite{he} obtained the near-quadratic lower bound of order
+\((\log p/\log\log p)^2\). The earlier preprint~\cite{hy} gave
+the same order by a closely related compression method. It was
+withdrawn in view of He's earlier work.
+Davis~\cite{davis} reduced the loss to a power of the third iterated
+logarithm. We use his reassignment of repeated outputs, popular
+endpoint cuts and deferred substitutions.
+Li~\cite{li} bounds the logarithm of an iterated sumset using
+a reversible walk and an estimate for the information in permuted
+lists. We instead recover character values from a small number of
+independent observations at each coordinate.
+
+Chaining short substitutions is related to the work of Kothari
+and Manohar~\cite{km,km2} on locally correctable codes and to the
+working notes of Davis~\cite{davisnote}. The crucial bound for our
+recovery step is an exponential moment of intersections, conditional
+on the sample passing all the tree tests. For additive dimension and
+higher sumset growth see also Shkredov~\cite{shk}.
+
+\subsection*{Proof overview}
+The argument centres on the concept of \emph{simultaneous approximation} (Section~\ref{sec:framework}): we say that a list \(D\subseteq\Fp\) admits simultaneous approximation if, whenever we adjoin small lists of auxiliary \emph{fine marks} \((S_0,S_1)\), either \(\log p \ll \sqrt{n}\) directly or there exists a nonzero multiplier \(\lambda\in\Fp\) that simultaneously compresses all elements of \(D\) to within \(\epsilon\) and all bounded-height integer combinations of \((S_0,S_1)\) (\emph{fine errors}) to within \(n^{-\kappa}\) in turns.
+Any list of size \(O(\sqrt{n})\) admits simultaneous approximation by the pigeonhole principle; the main technical objective is to either construct a small approximating structure or prove that a large set of block representatives itself admits simultaneous approximation.
+
+We maintain a partition of \(A\) into \(m\) \emph{blocks}, each equipped with a representative \(x_i\in A\) and fine \emph{offsets} \(z-x_i\).
+By taking maximal lifted offsets in two disjoint blocks, any nonzero multiplier making all offsets small produces a \emph{departure equation}
+\[
+  x_i+x_j = x_u+x_v + f, \qquad \{i,j\}\ne\{u,v\},
+\]
+with \(f\) a fine error.
+Whenever the number of remaining ordinary blocks drops below \(n^{1-\delta}\) (while all other points are already expressed by a bounded number of entries of a simultaneously approximable list \(D\) plus fine errors), a multiscale iterative \emph{Completion Lemma} (Lemma~\ref{lem:finish}) reduces the remaining blocks in boundedly many phases and forces a contradiction via the maximal lift in \((-1/4,1/4)\).
+This explains the role of the two mark lists: \(S_0\) holds marks collected across up to \(O(n^\beta)\) contraction stages (permitting subexponential height \(\exp(O(n^\beta))\) since each restart multiplies heights by a constant), whereas \(S_1\) holds marks added during the final \(O(\log n)\)-round completion or alphabet analysis (with polynomial height \(n^{O(1)}\)).
+
+Starting from singleton blocks, Section~\ref{sec:reduce} repeatedly inspects the table of departure equations and can stop in three ways (summarized in Proposition~\ref{prop:reduce}):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Small block count:} contractions along short paths reduce the number of blocks to at most \(n^{1-\beta/2}\), whence Lemma~\ref{lem:finish} finishes immediately with \(D=\emptyset\).
+  \item \emph{Local concentration at a vertex:} after reassigning repeated output pairs so each unordered output pair has multiplicity at most two and capping cross-multiplicities at \(km^\alpha\) (where \(k=\sqrt{m}\)), some vertex participates in two \emph{heavy} incidences (multiplicity \(>km^{-a}\)) in at least \(m^{1-t}\) rows.
+  Sampling its heavy neighbourhood yields a large subset \(J'\) of indices whose representatives become fine errors; a further random sample of size \(n^{0.50002}\) then expresses all remaining uncovered blocks as sums of two summands from a small alphabet plus fine errors.
+  Section~\ref{sec:extend} (Lemma~\ref{lem:extension}) extends these two-summand representations across the remaining \(<n^{1-\beta}\) blocks via greedy load-bounded assignment and two-sided sampling, reducing to a full representation of \(A\) by two summands from an alphabet \(C\) of size at most \(n^{0.5001}\).
+  Section~\ref{sec:alphabet} (Proposition~\ref{prop:alphabet}) resolves this regime by splitting the resulting eight-term signed relations into bounded-degree pieces, forming the graph \(G\) of separated class pairs, showing every edge of \(G\) meets a high-degree vertex set \(H\) of size at most \(4\sqrt{n}\), and proving that every high vertex incident to a low vertex is uniformly compressed whenever \(H\) and the fine errors are small.
+  Lemma~\ref{lem:finish} with \(D=H\) then concludes the proof.
+  \item \emph{Diffuse surviving table:} no dense rectangle of size \(m^{1/2+c}\times m^{1/2+c}\) contains \(m^{3/2-b}\) incidence records, and in every surviving row the heavy incidences form a matching.
+
+  Sections~\ref{sec:walk} and~\ref{sec:moment} prove the abstract
+  tree theorem. Section~\ref{sec:end} then shows that the surviving
+  table satisfies its hypotheses with spreading after three steps.
+  At each root we first expand three levels completely, and then
+  continue along \(27\) paths. The joint effect of the leaf-set overlap
+  estimate and a five-point observation law gives simultaneous
+  approximation on all but \(O(m^{1-\beta/4})\) representatives.
+  Lemma~\ref{lem:finish} completes the proof.
+\end{enumerate}
+
+Sections~\ref{sec:geometry}--\ref{sec:threshold} use the same
+tree theorem for a different purpose. A coarse packing of characters
+is refined using the rank of the real relations. This controls the
+growth of signed sumsets and proves Theorem~\ref{thm:rich}. These
+sections and the abstract tree theorem can be read independently
+of the prime-field reduction. For applications with local errors,
+Theorem~\ref{thm:robust} gives a second refinement argument that
+allows each map to violate a different set of equations.
+
+\section{Precision framework, elementary operations, and completion}\label{sec:framework}
+
+\subsection*{Parameters and fine errors}
+We fix the following numerical exponents throughout the paper:
+\begin{equation}\label{eq:par}
+\begin{array}{c|rrrrrrr}
+ & \xi & \beta & \alpha & c & b & a & t \\ \hline
+ \text{value} & 10^{-15} & 10^{-12} & 10^{-11} & 10^{-9} & 10^{-8} & 10^{-7} & 10^{-6}
+\end{array}
+\end{equation}
+In particular \(\xi=\beta/1000\), and these exponents satisfy the strict hierarchy of inequalities used in our estimates:
+\begin{equation}\label{eq:par-ineq}
+\begin{gathered}
+  \alpha > 2\beta, \qquad
+  t > 2a, \qquad
+  10t < 0.00002, \\
+  a > 7b, \qquad
+  a - 2c > b, \qquad
+  2b - 2c > \alpha, \\
+  b - 2\alpha > \tfrac{1}{2}c, \qquad
+  \tfrac{1}{2}c - \alpha - \tfrac{1}{100}\beta > \tfrac{1}{3}c, \qquad
+  2a > \tfrac{1}{3}c.
+\end{gathered}
+\end{equation}
+
+A \emph{mark} is a recorded element of \(\Fp\); copies of the same field element in separate lists are allowed.
+For a finite list \(S\) of elements of \(\Fp\) and a real number \(R\ge 0\), write \(\B_R(S)\) for the set of all integer linear combinations of entries of \(S\) whose sum of absolute coefficients (the \emph{height}) is at most \(R\).
+In particular, \(0\in\B_R(S)\).
+
+\begin{definition}[Fine allowances and fine errors]\label{def:fine}
+A \emph{fine allowance} is a quadruple \(\mathcal{A}=(K_0,H_0,K_1,H_1)\) of positive absolute constants.
+A pair of finite lists \((S_0,S_1)\) of marks in \(\Fp\) \emph{obeys} \(\mathcal{A}\) if
+\begin{equation}\label{eq:fine}
+  |S_0|\le K_0 n^{1/2-\alpha+\beta}, \qquad |S_1|\le K_1 n^{1/2-\xi}.
+\end{equation}
+Given such \((S_0,S_1)\) and \(\mathcal{A}\), the associated \emph{fine error set} is
+\[
+  \mathcal{E}(\mathcal{A};S_0,S_1)
+  \coloneqq \B_{\exp(H_0 n^\beta)}(S_0) + \B_{n^{H_1}}(S_1).
+\]
+An element of \(\mathcal{E}(\mathcal{A};S_0,S_1)\) is called a \emph{fine error} (with respect to \(\mathcal{A}\)).
+\end{definition}
+
+When we say that a construction maintains fine errors, we mean that all error expressions generated throughout the construction lie in \(\mathcal{E}(\mathcal{A};S_0,S_1)\) for an absolute allowance \(\mathcal{A}\) fixed uniformly across all steps (and hence across every prefix of the construction).
+Note that multiplying both height bounds by any polynomial factor \(n^{O(1)}\) is absorbed by enlarging \(H_0\) and \(H_1\) for sufficiently large \(n\), because \(\log n = o(n^\beta)\).
+In particular, \(O(\log n)\) successive rounds that each multiply height bounds by an absolute constant preserve the form of a fine allowance.
+The table-reduction stages in Section~\ref{sec:reduce} use only \(S_0\), while subsequent extension and completion stages add marks to \(S_1\).
+
+\begin{definition}[Simultaneous approximation]\label{def:simapprox}
+A list \(D\) of elements of \(\Fp\) \emph{admits simultaneous approximation} if for every fixed \(\epsilon>0\), every fixed \(\kappa>0\), and every fine allowance \(\mathcal{A}\), there exists a constant \(C=C(\epsilon,\kappa,\mathcal{A})>0\) (depending also on any uniform parameters governing \(D\), all absolute in our applications) such that for every pair of mark lists \((S_0,S_1)\) obeying \(\mathcal{A}\), either
+\[
+  \log p \le C\sqrt{n},
+\]
+or there exists a nonzero multiplier \(\lambda\in\Fp\setminus\{0\}\) satisfying
+\begin{equation}\label{eq:approx}
+  |\theta_\lambda(x)|\le\epsilon \quad (x\in D),
+  \qquad
+  |\theta_\lambda(f)|\le n^{-\kappa} \quad \text{for all } f\in\mathcal{E}(\mathcal{A};S_0,S_1).
+\end{equation}
+\end{definition}
+
+When checking \eqref{eq:approx} after adding new marks to existing lists \((S_0,S_1)\), we simply concatenate the existing and additional lists of each kind (which preserves a fine allowance with summed size constants).
+At each invocation of \eqref{eq:approx} the mark lists are fixed before choosing \(\lambda\); no single multiplier is required to work simultaneously across different stages.
+
+\begin{lemma}[Small lists admit simultaneous approximation]\label{lem:small-simapprox}
+For every fixed \(K>0\), any list \(D\subseteq\Fp\) with \(|D|\le K\sqrt{n}\) admits simultaneous approximation (with \(C\) depending only on \(\epsilon,\kappa,\mathcal{A},K\)).
+\end{lemma}
+\begin{proof}
+Fix \(\epsilon>0\), \(\kappa>0\), an allowance \(\mathcal{A}=(K_0,H_0,K_1,H_1)\), and lists \((S_0,S_1)\) obeying \(\mathcal{A}\).
+Put \(R_0=\max(1,\exp(H_0 n^\beta))\) and \(R_1=\max(1,n^{H_1})\).
+For each \(\lambda\in\Fp\), record the coordinates \(\lambda x/p \bmod 1\) for \(x\in D\cup S_0\cup S_1\) in half-open subintervals of \([0,1)\) of length at most \(\epsilon\) for \(x\in D\) (using \(\ceil{1/\epsilon}\) intervals), length at most \(1/(2 R_0 n^\kappa)\) for \(x\in S_0\) (using \(\ceil{2 R_0 n^\kappa}\) intervals), and length at most \(1/(2 R_1 n^\kappa)\) for \(x\in S_1\) (using \(\ceil{2 R_1 n^\kappa}\) intervals).
+If two distinct multipliers \(\lambda_1,\lambda_2\in\Fp\) fall into the same box, their nonzero difference \(\lambda=\lambda_1-\lambda_2\) satisfies \(|\theta_\lambda(x)|\le \epsilon\) for \(x\in D\), \(|\theta_\lambda(s)|\le (2 R_0 n^\kappa)^{-1}\) for \(s\in S_0\), and \(|\theta_\lambda(s)|\le (2 R_1 n^\kappa)^{-1}\) for \(s\in S_1\).
+By the triangle inequality, every \(f\in\mathcal{E}(\mathcal{A};S_0,S_1)\) then satisfies
+\[
+  |\theta_\lambda(f)| \le R_0\cdot\frac{1}{2 R_0 n^\kappa} + R_1\cdot\frac{1}{2 R_1 n^\kappa} = n^{-\kappa}.
+\]
+Otherwise \(p\) cannot exceed the total number of boxes, so
+\begin{align*}
+  \log p
+  &\le |D|\log\ceil{1/\epsilon} + |S_0|\log\ceil{2 R_0 n^\kappa} + |S_1|\log\ceil{2 R_1 n^\kappa} \\
+  &\ll_{\epsilon,\kappa,\mathcal{A},K} \sqrt{n} + n^{1/2-\alpha+2\beta} + n^{1/2-\xi}\log n
+  \ll_{\epsilon,\kappa,\mathcal{A},K} \sqrt{n},
+\end{align*}
+since \(\alpha>2\beta\) and \(\xi>0\).
+\end{proof}
+
+\subsection*{Blocks and departure equations}
+A \emph{block} is a nonempty subset \(B\subseteq A\) together with a designated representative \(x_i\in B\).
+Its \emph{offsets} are the differences \(z-x_i\) for \(z\in B\).
+We use the maximality argument of~\cite[Lemma 6]{bedert}.
+Suppose a nonzero multiplier \(\lambda\in\Fp\) makes \(|\theta_\lambda(z-x_i)|<1/4\) for every offset in two disjoint blocks \(B_i,B_j\).
+Choose \(a\in B_i\) maximizing \(\theta_\lambda(a-x_i)\) and \(b\in B_j\) maximizing \(\theta_\lambda(b-x_j)\).
+A repair \(\{u,v\}\) of \(\{a,b\}\) cannot place one point in \(B_i\) and the other in \(B_j\): if \(u\in B_i\) and \(v\in B_j\), then \((u-x_i)+(v-x_j)=(a-x_i)+(b-x_j)\) in \(\Fp\), and since all four offsets lie in \((-1/4,1/4)\) in turns, this congruence lifts to a genuine real equality
+\[
+  \theta_\lambda(u-x_i)+\theta_\lambda(v-x_j)=\theta_\lambda(a-x_i)+\theta_\lambda(b-x_j).
+\]
+By maximality of \(a\) and \(b\), both terms must achieve equality; since \(\lambda\ne 0\) and \(p\) is prime, \(z\mapsto\theta_\lambda(z-x_i)\) is injective on \(B_i\) (as all lifts lie in \((-1/4,1/4)\)), forcing \(u=a\) and \(v=b\), contradicting \(\{a,b\}\ne\{u,v\}\).
+
+Consequently, whenever \(A\) (or its subset of ordinary points) is partitioned into blocks whose offsets all satisfy \(|\theta_\lambda(\text{offset})|<1/4\), every unordered pair of distinct blocks \(\{i,j\}\) admits a \emph{departure equation}
+\begin{equation}\label{eq:depart}
+  x_i+x_j = x_u+x_v + f, \qquad \{i,j\}\ne\{u,v\},
+\end{equation}
+where \(f\) is a signed sum of four block offsets.
+When some points of \(A\) already possess explicit expressions (called \emph{old} or \emph{expressed} points), we may retain any such output as an actual point of \(A\) rather than replacing it by a block representative plus offset.
+
+\subsection*{Three elementary operations}
+We package the combinatorial absorption and sampling primitives used repeatedly in Sections~\ref{sec:framework}, \ref{sec:extend}, and~\ref{sec:reduce}.
+By an \emph{edge} between two distinct blocks \(i,j\), we mean a recorded relation expressing \(x_i-x_j\) via a known formula.
+ The following short-path argument is from~\cite[Section 2]{davis}.
+\begin{lemma}[Short-path absorption]\label{lem:absorb}
+Let a collection of blocks be divided into \emph{roots} and \emph{nonroots}, and suppose a set of edges between distinct blocks touches \(s\) nonroots.
+Then we can merge blocks so that at least \(s/2\) nonroots are absorbed, all roots remain distinct representatives, and every new offset is obtained by adding an original offset to at most two signed edge expressions.
+\end{lemma}
+\begin{proof}
+Let \(V_0\) be the set of \(s\) touched nonroots.
+Choose a maximal matching on the subgraph induced by \(V_0\).
+For each matched pair, retain one endpoint as a block representative and absorb the other along the matching edge (path length \(1\)).
+By maximality of the matching, every unmatched vertex in \(V_0\) is joined by an edge to either a matched endpoint in \(V_0\) or a root.
+Attach each such unmatched vertex to its retained representative (via one edge to a root or a retained matched endpoint, or via two edges through an absorbed matched endpoint).
+If the matching has size \(q\), the number of absorbed nonroots is \(q+(s-2q)=s-q\ge s/2\), since \(2q\le s\).
+Every absorbed nonroot reaches its new representative along a path of length at most \(2\).
+\end{proof}
+
+\begin{lemma}[Two-sided sampling]\label{lem:sampling}
+Let \(c_1,c_2>0\) be constants and let \(s\ge 1\) be sufficiently large in terms of \(c_1,c_2\).
+Suppose that among \(s\) rows, at least \(c_1 s\) rows each have at least \(c_2 s\) distinct partners from an index set of size \(s\), and each such pair \((i,j)\) carries a specified symbol \(\sigma(i,j)\) drawn from a common pool of size at most \(M\).
+Then at least one of the following holds:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item \emph{(Frequent-symbol pivot)} There exists a row \(i\) and a set of at most \(\sqrt{s}\) symbols such that at least \(\tfrac{1}{2}c_2 s\) partners \(j\) of row \(i\) have \(\sigma(i,j)\) in this set.
+  \item \emph{(Joint-hit sample)} There exist a subset of partners and a subset of symbols, of combined size \(O_{c_1,c_2}((s+M)/\sqrt{s})\), such that at least a positive proportion \(\Omega_{c_1,c_2}(s)\) of the rows \(i\) contain a partner \(j\) with both \(j\) and \(\sigma(i,j)\) selected.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Call a row \emph{rich} if it has at least \(c_2 s\) partners, and within a rich row \(i\) call a symbol \emph{frequent} if it occurs more than \(\sqrt{s}\) times among the partners of \(i\).
+Since a row has at most \(s\) partners, it has fewer than \(\sqrt{s}\) frequent symbols.
+If some rich row has at least \(\tfrac{1}{2}c_2 s\) partners carrying frequent symbols, then (a) holds.
+
+Otherwise, every rich row retains at least \(\tfrac{1}{2}c_2 s\) partners whose symbols each occur at most \(\sqrt{s}\) times in that row.
+Sample partners and symbols independently at rate \(s^{-1/2}\).
+For a fixed rich row \(i\), let \(Y_i\) be the number of joint hits among its retained partners.
+Then \(\E[Y_i] \ge \tfrac{1}{2}c_2 s\cdot s^{-1}=\tfrac{1}{2}c_2\).
+To bound \(\E[Y_i^2]\), observe that pairs \((j,j')\) of distinct retained partners with \(\sigma(i,j)\ne\sigma(i,j')\) are independent, whereas for a fixed \(j\) at most \(\sqrt{s}\) other partners \(j'\) share \(\sigma(i,j)\), each contributing \(s^{-3/2}\) to the joint probability.
+Hence
+\[
+  \E[Y_i^2] \le (\E[Y_i])^2 + \E[Y_i] + \sum_j \sqrt{s}\cdot s^{-3/2}
+  = (\E[Y_i])^2 + 2\E[Y_i].
+\]
+By Cauchy--Schwarz (the Paley--Zygmund inequality),
+\[
+  \Prob(Y_i \ge 1) \ge \frac{(\E[Y_i])^2}{\E[Y_i^2]} \ge \frac{\E[Y_i]}{\E[Y_i]+2} \ge \frac{c_2}{c_2+4} > 0.
+\]
+Let \(N_{\mathrm{hit}}\) be the number of rich rows with \(Y_i\ge 1\), and let \(S_{\mathrm{cost}}\) be the total number of sampled partners and symbols.
+Then \(\E[N_{\mathrm{hit}}]\ge \mu s\) for \(\mu=c_1 c_2/(c_2+4)>0\), while \(\E[S_{\mathrm{cost}}]\le (s+M)/\sqrt{s}\).
+By Markov's inequality, \(\Prob(S_{\mathrm{cost}} > \tfrac{2}{\mu}\E[S_{\mathrm{cost}}]) < \mu/2\).
+Since \(N_{\mathrm{hit}}\le s\), the event \(S_{\mathrm{cost}} > \tfrac{2}{\mu}\E[S_{\mathrm{cost}}]\) contributes less than \(\tfrac{1}{2}\mu s\) to \(\E[N_{\mathrm{hit}}]\), so there exists a realization with \(S_{\mathrm{cost}}\le \tfrac{2}{\mu}(s+M)/\sqrt{s}\) and \(N_{\mathrm{hit}}\ge \tfrac{1}{2}\mu s\).
+\end{proof}
+
+\begin{lemma}[Ordinary block contraction]\label{lem:ord-contract}
+Fix \(c_0>0\) and let \(s\) be sufficiently large in terms of \(c_0\).
+Suppose \(s\) active ordinary blocks belong to a larger pool of \(M\ge s\) ordinary blocks (the remaining \(M-s\) blocks being parked roots), and suppose at least \(c_0 s^2\) unordered pairs \(\{i,j\}\) of distinct active blocks satisfy equations \(x_i+x_j=x_u+x_v+f\) with \(u,v\) ordinary blocks, \(\{i,j\}\ne\{u,v\}\), and \(f\) a known error expression.
+Then by marking \(O_{c_0}(M/\sqrt{s})\) ordinary representatives, we can absorb a fixed proportion \(\Omega_{c_0}(s)\) of the active blocks while retaining all parked roots, with each new offset formed from an original offset and a bounded number of equation errors and new marks.
+\end{lemma}
+\begin{proof}
+Whenever an equation has a common input and output (for instance \(i=u\)), cancelling it yields a nontrivial difference edge between the remaining pair (\(j\) and \(v\), which are distinct since \(\{i,j\}\ne\{u,v\}\)).
+Let \(E_0\) be the set of all edges obtained this way.
+If \(E_0\) touches at least \(\tfrac{1}{2}c_0 s\) active blocks, apply Lemma~\ref{lem:absorb} directly (with zero new marks) to absorb at least \(\tfrac{1}{4}c_0 s\) active blocks.
+
+Otherwise, delete all active blocks touched by \(E_0\) as inputs.
+Each deleted block removes at most \(s\) input pairs, leaving at least \(\tfrac{1}{2}c_0 s^2\) pairs with no common input and output.
+Passing to ordered pairs \((i,j)\) gives at least \(c_0 s^2\) ordered pairs, so by averaging at least \(\tfrac{1}{2}c_0 s\) rows \(i\) each have at least \(\tfrac{1}{2}c_0 s\) partners \(j\).
+For each such pair \((i,j)\), record \(\sigma(i,j)=u\) (one chosen output from the pool of size \(M\)) and apply Lemma~\ref{lem:sampling}:
+\begin{itemize}[leftmargin=1.8em]
+  \item In case~(a), mark \(x_i\) and the at most \(\sqrt{s}\) frequent symbols \(x_u\).
+  Each served partner \(j\) yields the edge \(x_j - x_v = x_u - x_i + f\), which is nontrivial (\(j\ne v\)) because no common input and output remains.
+  \item In case~(b), mark the sampled partners \(x_j\) and symbols \(x_u\) (total cost \(O_{c_0}(M/\sqrt{s})\)).
+  Each served row \(i\) picks one joint hit \((j,u)\) to form the nontrivial edge \(x_i - x_v = x_u - x_j + f\) (again \(i\ne v\)).
+\end{itemize}
+In either case, the resulting edges touch \(\Omega_{c_0}(s)\) active blocks, so Lemma~\ref{lem:absorb} absorbs a fixed positive proportion of the active blocks while retaining all parked roots.
+\end{proof}
+
+\subsection*{The Completion Lemma}
+We use the deferred substitution idea of~\cite[Section 5]{davis}.
+We now prove the multiscale completion tool that closes every branch of our proof.
+
+\begin{lemma}[Completion]\label{lem:finish}
+Fix \(\delta\) with \(8\xi\le\delta\le 1/4\), and let \(D\subseteq\Fp\) be a list admitting simultaneous approximation.
+Suppose that \(A\) is partitioned into two parts:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item a set of \emph{old} points, each expressed as a signed sum of at most \(r_0\) entries of \(D\) (for some fixed \(r_0\ge 0\)) plus a fine error; and
+  \item the remaining points, partitioned into at most \(n^{1-\delta}\) \emph{ordinary} blocks with fine offsets.
+\end{enumerate}
+Then \(\log p \ll_{\delta,r_0} \sqrt{n}\) (with the implicit constant depending also on the initial fine allowance and the constants of \(D\)).
+
+The same conclusion holds for the following variant. Fix the initial
+mark lists and their base allowance. For every \(\kappa'>0\) and
+every enlarged allowance \(\mathcal A'\) containing the base
+allowance, there exist fixed \(\epsilon,\kappa>0\) such that every
+test \eqref{eq:approx} on lists extending the initial lists within
+\(\mathcal A'\) makes the lifts of all initial ordinary offsets at
+most \(n^{-\kappa'}\) in absolute value. In this variant this
+condition replaces explicit fine representations of those offsets.
+The parameters are uniform in the additional marks.
+\end{lemma}
+
+\begin{proof}
+We treat both variants uniformly.
+In the second variant, view the initial ordinary offsets as an additional pool of error terms of polynomial height at zero mark cost; any integer combination of them of height at most \(n^{H'}\) has lift at most \(n^{H'-\kappa'}\) under \eqref{eq:approx} once \(\kappa'\) is chosen larger than \(H'\).
+Throughout this proof, we call an error \emph{pure} if it is an integer combination of initial fine errors, initial ordinary offsets, and newly added marks in \(S_1\) (with no terms from \(D\)).
+
+Define a strictly decreasing sequence of phase exponents
+\[
+  u_0 = 1-\delta, \qquad u_{q+1} = \max\bigl(u_q - \tfrac{1}{2}\delta,\; \tfrac{1}{2}-\tfrac{1}{4}\delta\bigr),
+\]
+stopping at the first index \(Q\) with \(u_Q=\tfrac{1}{2}-\tfrac{1}{4}\delta\).
+Note that \(Q \le \ceil{1/\delta}\) is bounded purely in terms of \(\delta\).
+
+We process phases \(q=0,1,\dots,Q-1\) in order.
+At the start of phase \(q\), all old expressions are \emph{frozen} for the duration of the phase, and the remaining non-old points are partitioned into at most \(n^{u_q}\) \emph{active} ordinary blocks with pure offsets.
+During phase \(q\), whenever an active block receives an explicit formula (using frozen old expressions and pure errors), we \emph{park} it: its representative becomes a parked root (so it remains available as an ordinary output block until the end of the phase, and its representative may be marked directly in \(S_1\) without substituting its parked formula), and it is removed from the active list.
+Notice that the total number of ordinary blocks (active plus parked) never exceeds \(M_q \le n^{u_q}\).
+
+Within phase \(q\), while the number \(s\) of active blocks exceeds \(n^{u_{q+1}}\) (and assuming \(s\) is above a large constant; otherwise jump to termination), we take a departure equation \eqref{eq:depart} for each unordered pair of distinct active blocks, keeping old outputs as actual points of \(A\) and expressing ordinary outputs via their ordinary representatives plus pure offsets.
+(We verify below that the required multipliers exist throughout all rounds unless \(\log p\ll \sqrt{n}\).)
+At least half of the \(\binom{s}{2}\) pairs fall into one of two cases:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Case 1: Two ordinary outputs.}
+  Apply Lemma~\ref{lem:ord-contract} with \(M=M_q\le n^{u_q}\).
+  At a cost of \(O(n^{u_q}/\sqrt{s})\) new marks in \(S_1\), a fixed positive proportion of the active blocks are absorbed into active blocks or parked roots, while every ordinary offset remains pure (even when a parked root absorbs other blocks) and increases in pure height by at most a bounded multiplicative factor.
+
+  \item \emph{Case 2: At least one old output.}
+  Write each such equation as \(x_i+x_j = z + v + f\), where \(z\) is an actual old point, \(v\) is either an ordinary representative \(x_w\) or a second actual old point, and \(f\) is pure.
+  Pass to ordered pairs \((i,j)\), so at least a positive proportion of active rows \(i\) have \(\gg s\) active partners \(j\).
+  Apply Lemma~\ref{lem:sampling} with symbol \(\sigma(i,j)=w\) when \(v=x_w\) is an ordinary representative, and a single distinguished zero symbol \(\sigma(i,j)=\mathbf{0}\) when \(v\) is old (so the symbol pool has size \(M_q+1\le n^{u_q}+1\)).
+  \begin{itemize}[leftmargin=1.5em]
+    \item In case~(a) of Lemma~\ref{lem:sampling}, mark \(x_i\) and the at most \(\sqrt{s}\) frequent ordinary representatives (the symbol \(\mathbf{0}\) requires no mark).
+    For each served partner \(j\), if \(v=x_j\) then \(x_j\) is itself marked; if \(v=x_i\) then \(x_i\) cancels and \(x_j=z+f\); otherwise \(x_j=z+v-x_i+f\) expresses \(x_j\) using at most two frozen old expressions (when \(\sigma(i,j)=\mathbf{0}\)) and pure errors.
+    Park all served partners \(j\).
+    \item In case~(b), mark the sampled partners \(x_j\) and ordinary representatives \(x_w\) (again \(\mathbf{0}\) requires no mark), at total cost \(O(n^{u_q}/\sqrt{s})\).
+    For each served row \(i\) with joint hit \((j,\sigma(i,j))\), if \(v=x_i\) then \(x_i\) is itself marked; if \(v=x_j\) then \(x_j\) cancels and \(x_i=z+f\); otherwise \(x_i=z+v-x_j+f\) expresses \(x_i\) using at most two frozen old expressions and pure errors.
+    Park all served rows \(i\).
+  \end{itemize}
+\end{itemize}
+In both cases, each round reduces \(s\) by a fixed positive proportion at a cost of \(O(n^{u_q}/\sqrt{s})\) marks in \(S_1\).
+Thus phase \(q\) finishes in \(O(\log n)\) rounds, and its mark costs sum geometrically to
+\[
+  O\bigl(n^{u_q}\cdot n^{-u_{q+1}/2}\bigr)
+  = O\bigl(n^{\frac{1}{2}u_q + \frac{1}{4}\delta}\bigr)
+  = O\bigl(n^{\frac{1}{2}-\frac{1}{4}\delta}\bigr),
+\]
+since \(u_q\le 1-\delta\) and \(u_{q+1}\ge u_q-\delta/2\).
+
+At the end of phase \(q\), every parked block extends its parked representative's formula to all points in that block by adding its final pure offsets, and all parked points are declared old.
+Because at most two frozen old expressions enter any parked formula, the maximum number of \(D\)-terms in an old expression at most doubles per phase, remaining bounded by \(R_D \coloneqq 2^Q r_0 = O_{\delta,r_0}(1)\) at the end of all \(Q\) phases.
+After phase \(Q-1\), at most \(n^{1/2-\delta/4}\) ordinary blocks remain; mark all their representatives directly in \(S_1\), add their final pure offsets, and declare every point of \(A\) expressed.
+
+Let us verify the mark counts, height bounds, and multiplier existence.
+Across all \(Q=O_\delta(1)\) phases plus termination, the total number of new marks added to \(S_1\) is
+\[
+  O_\delta\bigl(n^{\frac{1}{2}-\frac{1}{4}\delta}\bigr) = O_\delta\bigl(n^{\frac{1}{2}-\xi}\bigr),
+\]
+since \(\delta\ge 8\xi\).
+Each of the \(O_\delta(\log n)\) rounds multiplies all pure height bounds (including \(1\)) by an absolute constant, so the final pure height multiplier is \(n^{O_\delta(1)}\), which preserves a uniform fine allowance \(\mathcal{A}'\) (for \(S_0,S_1\)) and a polynomial height bound \(n^{H'}\) on initial ordinary offsets across every prefix of the construction.
+
+Finally, fix \(\epsilon_0 \le \frac{1}{8(R_D+1)}\) and \(\kappa_0\) large enough that under any multiplier \(\lambda\) satisfying \eqref{eq:approx} with parameters \((\epsilon,\kappa,\mathcal{A}')\) (taking \(\epsilon\le\epsilon_0\) and \(\kappa\ge\kappa_0\) sufficiently strong to ensure \(|\theta_\lambda(\text{initial offset})|\le n^{-H'-2}\) in the second variant), every pure offset appearing in any round and every final pure error has absolute lift at most \(1/8\).
+By Definition~\ref{def:simapprox} applied to \(D\) and \(\mathcal{A}'\), either \(\log p \ll_{\delta,r_0}\sqrt{n}\) (in which case we are done), or at every round a valid nonzero multiplier produces the required departures \eqref{eq:depart}, and at termination a nonzero multiplier \(\lambda\) satisfies
+\[
+  |\theta_\lambda(z)| \le R_D\cdot \epsilon_0 + \frac{1}{8} < \frac{1}{4} \qquad \text{for all } z\in A.
+\]
+As in Section~\ref{sec:intro}, the distinct lifts \(\theta_\lambda(z)\in(-1/4,1/4)\) preserve pair sums as real equalities, so the doubled maximum of \(\theta_\lambda\) on \(A\) admits no repair, a contradiction.
+\end{proof}
+
+\section{Two summands from a small alphabet}\label{sec:alphabet}
+
+In this section we resolve the case where every element of \(A\) is represented as a sum of two elements from a set of size slightly above \(\sqrt{n}\), plus a fine error.
+No additive structure is assumed on the alphabet.
+
+\begin{proposition}\label{prop:alphabet}
+Suppose each \(z\in A\) has a chosen expression
+\begin{equation}\label{eq:two-sum}
+  z = u_z + v_z + f_z, \qquad u_z,v_z\in C, \qquad |C|\le n^{0.5001},
+\end{equation}
+where \(f_z\) is a fine error (for an absolute fine allowance).
+Then \(\log p \ll \sqrt{n}\).
+\end{proposition}
+
+We use four steps. We split relations, identify labels and form a
+separated-pair graph, bound a vertex cover of this graph, and finally
+prove uniform compression of the relevant high-degree vertices.
+
+\subsection*{Step 1: Splitting short relations}
+Substituting \eqref{eq:two-sum} into every equality of pair sums \(z_1+z_2=z_3+z_4\) in \(A\) produces an eight-occurrence signed relation
+\[
+  u_{z_1}+v_{z_1}+u_{z_2}+v_{z_2}-u_{z_3}-v_{z_3}-u_{z_4}-v_{z_4} = f_{z_3}+f_{z_4}-f_{z_1}-f_{z_2},
+\]
+whose right-hand side is a fine error.
+We view each relation as a multiset of eight signed occurrences from \(C\), and partition every relation into \emph{pieces} (sub-multisets of signed occurrences) whose signed sums remain fine errors.
+
+\begin{lemma}[Relation splitting]\label{lem:split}
+By adding \(O(n^{0.4998})\) marks to \(S_1\) (and increasing the fine height bounds by at most a constant factor), we can partition every eight-occurrence relation coming from pair-sum equalities in \(A\) into pieces, each having signed sum a fine error, such that:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item every piece either is a cancelling pair \(\{+c,-c\}\) of two opposite occurrences of the same label \(c\in C\), or contains each label in its support with a single sign; and
+  \item the simple graph on \(C\) joining two distinct labels whenever they appear together in a common piece has maximum degree at most \(n^{0.023}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First, in every eight-occurrence relation, extract all cancelling pairs \(\{+c,-c\}\) of opposite equal terms as separate two-occurrence pieces (each has sum \(0\), a fine error).
+In every remaining piece, all occurrences of any given label share the same sign.
+The \emph{support} of such a piece is the set of distinct labels occurring in it, each recorded with its signed multiplicity (in \(\{\pm 1,\dots,\pm 4\}\)); its \emph{support size} is the number of distinct labels.
+
+We process these remaining pieces in decreasing order of support size \(\ell=8,7,\dots,2\).
+Freeze the family \(\mathcal{P}_\ell\) of all pieces of support size \(\ell\) present at the start of level \(\ell\).
+Call a nonempty proper sub-support \(R\) (a proper nonempty subset of the labels of some piece in \(\mathcal{P}_\ell\), retaining their full signed multiplicities) \emph{eligible} if the pieces in \(\mathcal{P}_\ell\) extending \(R\) exhibit at least \(\ceil{n^{0.003}}\) pairwise disjoint complementary supports (ignoring multiplicities for disjointness).
+
+At level \(\ell\), draw a fresh random subset \(W_\ell\subseteq C\) by including each label independently with probability \(n^{-0.0003}\).
+Each complementary support of an eligible \(R\) has size at most \(\ell-1\le 7\), so the probability that \(W_\ell\) fails to contain at least one full complement among the \(\ceil{n^{0.003}}\) disjoint ones is at most
+\[
+  \bigl(1 - n^{-7\cdot 0.0003}\bigr)^{\ceil{n^{0.003}}} \le \exp\bigl(-n^{0.003 - 0.0021}\bigr) = \exp\bigl(-n^{0.0009}\bigr).
+\]
+The total number of distinct sub-supports \(R\) of size at most \(7\) is \(O(|C|^7) = n^{O(1)}\).
+Since \(\E[|W_\ell|] = |C|n^{-0.0003} \le n^{0.4998}\), a union bound together with Markov's inequality yields a deterministic set \(W_\ell\subseteq C\) of size \(O(n^{0.4998})\) that captures a full complement for every eligible \(R\) at level \(\ell\).
+
+Add \(W_\ell\) to \(S_1\).
+For each eligible \(R\), subtracting the captured complement (a signed sum of at most \(7\) marks from \(W_\ell\)) from the corresponding piece expresses the signed sum on \(R\) as a fine error.
+Now split every piece in \(\mathcal{P}_\ell\) that contains an eligible proper sub-support \(R\) into two pieces, \(R\) and its complement; both have strictly smaller support size (\(< \ell\)) and fine signed sums, and they enter the families for smaller levels.
+Because there are only seven levels (\(\ell=8,\dots,2\)), the total number of added marks is \(O(n^{0.4998})\) and the fine height bounds increase by at most an absolute constant factor.
+
+To bound the maximum degree in the final co-occurrence graph on \(C\), consider all unsplit pieces of support size \(\ell\in\{2,\dots,8\}\) containing a fixed label \(c\in C\).
+Fix the signed multiplicity of \(c\) (at most \(8\) choices).
+We construct the support of any unsplit piece of size \(\ell\) containing \(c\) one label at a time.
+Suppose we have chosen a proper sub-support \(R\) of size \(j<\ell\).
+Because the piece was not split at level \(\ell\), a maximal family of pairwise disjoint complements extending \(R\) in unsplit pieces of size \(\ell\) has size less than \(\ceil{n^{0.003}}\).
+Its union contains fewer than \(7\ceil{n^{0.003}}\) labels and intersects every complement of \(R\).
+Hence there are \(O(n^{0.003})\) choices for a next label together with its signed multiplicity such that every valid extension contains at least one of them.
+Iterating at most \(\ell-1\le 7\) times yields \(O((n^{0.003})^7)=O(n^{0.021})\) possible unsplit supports through \(c\) at level \(\ell\).
+Summing over \(\ell\in\{2,\dots,8\}\) and multiplying by \(\ell-1\le 7\) shows that \(c\) has at most \(O(n^{0.021})\le n^{0.023}\) neighbours for sufficiently large \(n\).
+(Cancelling pairs \(\{+c,-c\}\) and size-\(1\) pieces contribute no edges to the simple graph.)
+\end{proof}
+
+\subsection*{Step 2: Identification, live classes, and the graph \texorpdfstring{\(G\)}{G}}
+Fix the partition into pieces given by Lemma~\ref{lem:split}.
+Construct an \emph{identification graph} on \(C\) whose edges join \(c_1,c_2\in C\) whenever \(\{+c_1,-c_2\}\) occurs as a two-occurrence piece of opposite signs.
+Set \(q=\ceil{n^{0.001}}\).
+Declare a connected component of the identification graph \emph{set aside} if either:
+\begin{itemize}[leftmargin=1.8em]
+  \item it contains a label occurring as a one-occurrence piece \(\{\pm c\}\), or
+  \item its cardinality exceeds \(q\).
+\end{itemize}
+(Note that a piece of support size \(1\) with multiple occurrences of the same sign, such as \(\{+c,+c\}\), does \emph{not} trigger the first rule, since \(2c\) being small does not force \(c\) to be small modulo \(p\).)
+
+For the set-aside components of size greater than \(q\), take a maximal collection of pairwise disjoint balls of radius \(q\) in the identification graph and mark their centres in \(S_1\).
+Each such ball has size at least \(q\) (since the component is connected and has size \(>q\)), so at most \(|C|/q \le n^{0.4991}\) marks are added to \(S_1\); by maximality, the concentric balls of radius \(2q\) cover all large components.
+Following paths of length at most \(2q\) to a marked centre (in large components) or of length at most \(q\) to a one-occurrence piece (in small set-aside components) expresses every set-aside label as a fine error, multiplying the fine height bounds by at most \(O(q)=O(n^{0.001})\) (which is a permitted polynomial factor).
+
+Call the remaining connected components \emph{live classes}.
+In each live class choose one representative, denoting both the class and its representative value in \(\Fp\) by the same symbol.
+Every label in a live class differs from its class representative by a fine error (via a path of length at most \(q\)).
+Let \(\Gamma\) be the simple graph on the live classes induced by piece co-occurrence after collapsing each live class to a single vertex (omitting loops and discarding set-aside labels).
+Since each live class contains at most \(q\) labels and each label has degree at most \(n^{0.023}\) in the piece graph, \(\Gamma\) has maximum degree
+\[
+  \Delta(\Gamma) \le q\cdot n^{0.023} \le n^{0.025}
+\]
+for large \(n\).
+All distances \(\dist(\cdot,\cdot)\) in this section are graph distances in \(\Gamma\) (with \(\infty\) allowed).
+We record two immediate properties of pieces relative to \(\Gamma\):
+\begin{enumerate}[label=(P\arabic*),leftmargin=2.4em]
+  \item The live classes meeting any one piece form a clique in \(\Gamma\), possibly empty. In particular two live occurrences in the same piece have distance at most \(1\).
+  \item If a live input occurrence (sign \(+\)) is the \emph{only} input occurrence in its piece, then that piece must contain at least one output occurrence (sign \(-\)), because a live label cannot occur in a one-occurrence piece.
+  If the piece contains \emph{exactly one} output occurrence, then that output is paired with the input in a two-occurrence opposite-sign piece and therefore belongs to the exact same live class.
+\end{enumerate}
+
+Let \(\mathcal{F}\) be a common fine error ball (under an enlarged absolute fine allowance \(\mathcal{A}_{\mathcal{F}}\)) containing \(0\), all initial errors \(f_z\), all piece signed sums, all set-aside labels, and all differences between labels and their live class representatives.
+
+Now define a simple graph \(G\) on the live classes whose edges are the unordered pairs \(\{x,y\}\) of live classes with \(\dist(x,y)>2\) that occur as the chosen pair of classes of at least one point \(z\in A\) in \eqref{eq:two-sum}.
+Write \(e=|E(G)|\).
+Since each \(z\in A\) has a single chosen pair of summands in \eqref{eq:two-sum}, distinct edges of \(G\) correspond to disjoint nonempty blocks of \(A\); in particular,
+\begin{equation}\label{eq:e-le-n}
+  e \le |A| = n.
+\end{equation}
+Each edge \(xy\in E(G)\) forms one block of \(A\), and every point \(z\) in this block satisfies \(z = x + y + \delta_z\) where \(\delta_z\) is a sum of at most three terms of \(\mathcal{F}\) (namely \(f_z\) and the two label-to-representative discrepancies).
+Every remaining point \(z\in A\) (not belonging to an edge block of \(G\)) has either at least one set-aside summand or two live classes at distance at most \(2\) in \(\Gamma\).
+Grouping these non-edge points by their multiset of live classes (discarding set-aside summands) yields at most
+\[
+  1 + |C| + |C|\cdot (1 + \Delta(\Gamma) + \Delta(\Gamma)^2) = O\bigl(|C| n^{0.05}\bigr) = O(n^{0.5501})
+\]
+blocks with fine offsets (where each block uses an actual point of \(A\) as its representative).
+
+If \(e\le n^{0.85}\), then the total number of blocks (edge blocks plus non-edge blocks) is at most \(n^{0.85}+O(n^{0.5501})\le n^{0.86}\) for large \(n\), so Lemma~\ref{lem:finish} with \(D=\emptyset\) and \(\delta=0.14\) immediately yields \(\log p \ll \sqrt{n}\).
+Henceforth assume \(e > n^{0.85}\).
+
+\subsection*{Step 3: Crossing edges and high-degree vertices}
+Call a vertex of \(G\) \emph{high} if its degree in \(G\) is at least \(\sqrt{e}/2\), and \emph{low} otherwise.
+Let \(H\) denote the list of representatives of all high vertices.
+By double counting edges and \eqref{eq:e-le-n},
+\[
+  |H| \le \frac{2e}{\sqrt{e}/2} = 4\sqrt{e} \le 4\sqrt{n},
+\]
+so \(H\) admits simultaneous approximation by Lemma~\ref{lem:small-simapprox}.
+
+\begin{lemma}[Crossing property and vertex cover by \(H\)]\label{lem:crossing}
+Assume \(e>n^{0.85}\).
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item Suppose \(\lambda\in\Fp\setminus\{0\}\) satisfies \(|\theta_\lambda(f)|\le\tau\) for all \(f\in\mathcal{F}\), where \(0<\tau<1/24\).
+  Then for any two edges \(x_1 y_1, x_2 y_2 \in E(G)\) whose four endpoints are pairwise at \(\Gamma\)-distance greater than \(1\), there exists a pairing across the two edges—either \(\{x_1,x_2\}\) and \(\{y_1,y_2\}\), or \(\{x_1,y_2\}\) and \(\{y_1,x_2\}\)—such that both cross-pairs appear as class pairs of points in \(A\) (and in particular belong to \(E(G)\) whenever their \(\Gamma\)-distance exceeds \(2\)).
+  \item Either \(\log p \ll \sqrt{n}\), or every edge of \(G\) has at least one high endpoint (in \(H\)).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) For \(r\in\{1,2\}\), let \(a_r\in A\) be the point in the edge block \(x_r y_r\) maximizing \(\theta_\lambda(a_r - x_r - y_r)\in[-3\tau,3\tau]\).
+Consider a repair \(a_1+a_2 = z_1+z_2\) in \(A\) and its partition into pieces from Lemma~\ref{lem:split}.
+By property~(P1) and the hypothesis that the four input classes \(x_1,y_1,x_2,y_2\) are pairwise at distance greater than \(1\), these four input occurrences lie in four distinct pieces.
+By property~(P2), each of the four pieces requires at least one output occurrence; since there are only four output occurrences in total, each piece receives exactly one output occurrence, which must belong to the same live class as its input.
+Hence the four output occurrences belong to the live classes \(x_1,y_1,x_2,y_2\) (one each).
+They cannot be paired into \(\{x_1,y_1\}\) and \(\{x_2,y_2\}\): otherwise \(z_1,z_2\) would belong to the same two edge blocks as \(a_1,a_2\), giving
+\[
+  (z_1-x_1-y_1)+(z_2-x_2-y_2) = (a_1-x_1-y_1)+(a_2-x_2-y_2) \quad\text{in }\Fp.
+\]
+Since every term has absolute lift at most \(3\tau < 1/8\), this lifts to a real equality; maximality and injectivity of \(\theta_\lambda\) on each block then force \(\{z_1,z_2\}=\{a_1,a_2\}\), a contradiction.
+Therefore the four output classes are paired across the two original edges, proving~(1).
+
+(2) Applying Lemma~\ref{lem:small-simapprox} with \(D=\emptyset\) and \(\kappa=1\), either \(\log p\ll\sqrt{n}\) or there exists a nonzero multiplier \(\lambda\) with \(|\theta_\lambda(f)|\le n^{-1}<1/24\) on \(\mathcal{F}\).
+In the latter case, fix any edge \(xy\in E(G)\).
+The ball of radius \(2\) around \(\{x,y\}\) in \(\Gamma\) contains \(O(n^{0.05})\) vertices, each incident to at most \(|C|\) edges of \(G\).
+Thus all but \(O(|C|n^{0.05})=O(n^{0.5501})=o(e)\) edges \(ab\in E(G)\) have both endpoints at distance greater than \(2\) from both \(x\) and \(y\).
+By~(1), each such edge \(ab\) crosses \(xy\) to produce a pair of edges in \(G\), giving an ordered pair \((w_1,w_2)\in N_G(x)\times N_G(y)\) with \(\{w_1,w_2\}=\{a,b\}\).
+Because \((w_1,w_2)\) uniquely determines the edge \(ab\), we obtain
+\[
+  \deg_G(x)\deg_G(y) \ge e - o(e) > \frac{e}{4}
+\]
+for large \(n\), so \(\max(\deg_G(x),\deg_G(y))\ge \sqrt{e}/2\).
+Thus at least one of \(x,y\) belongs to \(H\).
+\end{proof}
+
+Note that conclusion~(2) of Lemma~\ref{lem:crossing} is a purely graph-theoretic property of \(G\), independent of any multiplier.
+Henceforth assume that every edge of \(G\) has at least one endpoint in \(H\) (so \(G\) has no edges between two low vertices).
+
+\subsection*{Step 4: Uniform compression of high endpoints}
+Call a low class \(x\) \emph{paid} if its representative can be expressed as a sum of at most two signed entries of \(H\) and at most ten signed terms of \(\mathcal{F}\).
+Let \(X\) be the set of all unpaid low classes of degree at least \(n^{0.25}\) in \(G\), and let \(H_*\subseteq H\) be the set of high vertices that are adjacent in \(G\) to at least one low vertex.
+
+\begin{lemma}[Universal bound on \(H_*\)]\label{lem:smallH}
+Assume \(e>n^{0.85}\), every edge of \(G\) meets \(H\), and \(|X|>n^{0.25}\).
+Then for sufficiently large \(n\) and for \emph{every} nonzero multiplier \(\lambda\in\Fp\setminus\{0\}\) and every \(\tau\in(0,10^{-5})\) satisfying
+\[
+  |\theta_\lambda(f)|\le \tau \quad (f\in\mathcal{F})
+  \qquad\text{and}\qquad
+  |\theta_\lambda(h)|\le \frac{1}{100} \quad (h\in H),
+\]
+we have
+\begin{equation}\label{eq:smallH}
+  \max_{h\in H_*} |\theta_\lambda(h)| \le 100\tau.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(\theta=\theta_\lambda\) for brevity and suppose for contradiction that \(M \coloneqq \max_{h\in H_*} |\theta(h)| > 100\tau\).
+Note that \(M\le 1/100\) since \(H_*\subseteq H\).
+Replacing \(\lambda\) by \(-\lambda\) if necessary, assume \(M=\theta(h_0)\) for some \(h_0\in H_*\).
+Fix an edge \(x_0 h_0\in E(G)\) with \(x_0\) low.
+
+Every ball of radius \(6\) in \(\Gamma\) has size at most \(O(\Delta(\Gamma)^6)=O(n^{0.15})\).
+Let \(X'\subseteq X\) consist of those \(x\in X\) at distance greater than \(6\) from both \(x_0\) and \(h_0\); then \(|X'|=|X|-O(n^{0.15})\ge \tfrac{1}{2}n^{0.25}\) for large \(n\).
+Each \(x\in X'\) has \(\deg_G(x)\ge n^{0.25} \gg n^{0.15}\), so \(x\) has a neighbour \(h'\in N_G(x)\) at distance greater than \(6\) from both \(x_0\) and \(h_0\).
+Since \(x\) is low, \(h'\) is high.
+Applying Lemma~\ref{lem:crossing}(1) to the edges \(x_0 h_0\) and \(x h'\) (whose four endpoints lie at pairwise distances exceeding \(2\)), the crossing cannot pair the two low vertices \(x_0,x\) (as \(G\) has no low--low edges), so it must produce the edge \(x h_0\in E(G)\).
+
+Consequently, every \(x\in X'\) is adjacent to \(h_0\) in \(G\).
+For each \(x\in X'\), let \(a_x\in A\) maximize \(\theta(a_x - x)\) over all edge blocks of \(G\) incident to \(x\), and let \(h_x\in H_*\) be the other endpoint of the edge containing \(a_x\).
+Comparing \(a_x\) with a point in the edge block \(x h_0\) (whose difference from \(x+h_0\) is a sum of at most three terms of \(\mathcal{F}\)), and using \(|\theta(h_x)|\le M\) together with \(|\theta(a_x-x-h_x)|\le 3\tau\), we have
+\begin{equation}\label{eq:ax-bounds}
+  M - 3\tau \le \theta(a_x - x) \le M + 3\tau,
+  \qquad
+  M - 6\tau \le \theta(h_x) \le M.
+\end{equation}
+
+We next select an ordered pair \((x,y)\in X'\times X'\) satisfying
+\[
+  \dist(x,y) > 6, \qquad \dist(x,h_y) > 6, \qquad \dist(y,h_x) > 6.
+\]
+Such a pair exists by counting ordered pairs in \(X'\times X'\): the first inequality fails for at most \(|X'|\cdot O(n^{0.15})\) pairs (fixing \(x\)); the second fails for at most \(|X'|\cdot O(n^{0.15})\) pairs (fixing \(y\), which determines \(h_y\), and bounding the ball of radius \(6\) around \(h_y\)); and the third fails for at most \(|X'|\cdot O(n^{0.15})\) pairs (fixing \(x\), which determines \(h_x\)).
+Since \(|X'|\ge \tfrac{1}{2}n^{0.25}\gg n^{0.15}\), an admissible pair \((x,y)\) exists.
+Recall also that \(\dist(x,h_x)>2\) and \(\dist(y,h_y)>2\).
+
+Now consider a repair \(a_x+a_y = z_1+z_2\) in \(A\) and its partition into pieces from Lemma~\ref{lem:split}.
+By property~(P1) and our distance conditions, the input occurrence at \(x\) lies alone as the unique input in its piece, and the input occurrence at \(y\) lies alone as the unique input in a distinct piece.
+We consider two cases depending on whether the two high input occurrences (at \(h_x\) and \(h_y\)) lie in separate pieces or in the same piece.
+
+\smallskip
+\noindent\emph{Case A: The high inputs lie in separate pieces.}
+Then all four inputs lie in four distinct pieces.
+By~(P2), each piece receives exactly one output occurrence, matching its input class.
+Since \(x\) and \(y\) cannot pair together (\(\dist(x,y)>6>2\) and \(G\) has no low--low edges), the outputs \(z_1,z_2\) must lie in edge blocks incident to \(x\) and \(y\), respectively.
+Since \(|\theta(z_1-x)|, |\theta(z_2-y)| \le M+3\tau < 1/50\), the congruence \((z_1-x)+(z_2-y)=(a_x-x)+(a_y-y)\) lifts to a real equality, contradicting the strict maximality (via injectivity of \(\theta\)) of \(a_x\) and \(a_y\).
+
+\smallskip
+\noindent\emph{Case B: The high inputs share a single piece.}
+Let \(c_x,c_y\in C\) be the actual input labels in live classes \(h_x,h_y\).
+By \eqref{eq:ax-bounds} and \(|\theta(c_x-h_x)|,|\theta(c_y-h_y)|\le\tau\), the lifted sum of the two high inputs satisfies
+\[
+  \theta(c_x+c_y) \in [2M-14\tau,\; 2M+2\tau] \subset (180\tau,\; 1/40).
+\]
+By~(P2), the pieces of \(x\) and \(y\) each take at least one output occurrence, leaving at most two output occurrences for the high piece.
+Since every set-aside label and the piece error each have lift at most \(\tau\), if all outputs in the high piece were set aside then \(|\theta(c_x+c_y)|\le 3\tau\), a contradiction.
+Hence the high piece contains at least one live output occurrence.
+By~(P1), every live output class in the high piece lies at distance at most \(1\) from both \(h_x\) and \(h_y\), and therefore (by the triangle inequality) at distance greater than \(5\) from both \(x\) and \(y\).
+
+There are now two subcases for the distribution of the four outputs among the three input pieces (and any remaining output-only pieces):
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Subcase B1: The pieces of \(x\) and \(y\) each take exactly one output.}
+  By~(P2), these two outputs match classes \(x\) and \(y\) respectively.
+  They cannot belong to the same point \(z_r\) since \(\dist(x,y)>2\) and \(G\) has no low--low edges.
+  Thus one belongs to \(z_1\) and the other to \(z_2\).
+  Any other live output occurrence must belong to the high piece (a single output on its own forms a one-occurrence piece and is set aside).
+  Let \(d_1,d_2\) be the partner output labels in \(z_1,z_2\) paired with \(x,y\) respectively.
+  If \(d_r\) is live, its class lies in the high piece and hence at distance \(>5>2\) from \(x\) and \(y\), so \(z_r\) lies in an edge block incident to \(x\) (or \(y\)), whence \(\theta(z_r-x)\le\theta(a_x-x)\le M+3\tau\) (and similarly for \(y\)).
+  If \(d_r\) is set aside, then \(z_r-x\) (or \(z_r-y\)) is a sum of three terms of \(\mathcal{F}\), giving lift at most \(3\tau\).
+  At least one of \(d_1,d_2\) is live (the high piece has a live output).
+  If one is set aside and one is live, then
+  \[
+    \theta(z_1-x)+\theta(z_2-y) \le (M+3\tau)+3\tau = M+6\tau < 2M-6\tau \le \theta(a_x-x)+\theta(a_y-y),
+  \]
+  contradicting the real equality of offset sums (all terms lie in \((-1/50,1/50)\)).
+  If both are live, then the real equality \(\theta(z_1-x)+\theta(z_2-y)=\theta(a_x-x)+\theta(a_y-y)\) together with maximality and injectivity again forces \(\{z_1,z_2\}=\{a_x,a_y\}\), a contradiction.
+
+  \item \emph{Subcase B2: One of the pieces of \(x\) or \(y\) takes two outputs.}
+  By symmetry assume the piece of \(x\) takes two outputs \(o_1,o_2\).
+  Then the piece of \(y\) takes exactly one output (matching class \(y\)), and the high piece takes exactly one output, which must belong to a live class \(w\) with \(\dist(w,x)>5\) and \(\dist(w,y)>5\).
+  From the high piece equality \(c_x+c_y-c_w\in\mathcal{F}\) and \(|\theta(c_w-w)|\le\tau\), we have
+  \[
+    \theta(w) \in [2M-16\tau,\; 2M+4\tau] \subset (M,\; 1/40)
+  \]
+  (no wraparound modulo \(1\), as \(M\le 1/100\)), so \(|\theta(w)|>M\).
+
+  On the other hand, at least one of \(o_1,o_2\) must belong to a live low class \(u\): otherwise each \(o_j\) is either set aside (in \(\mathcal{F}\)) or in a live high class (within \(\mathcal{F}\) of an element of \(H\)), so the piece equality for \(x\) would express \(x\) using at most two entries of \(H\) and at most four terms of \(\mathcal{F}\), making \(x\) paid and contradicting \(x\in X\).
+  By~(P1), \(\dist(u,x)\le 1\), whence \(\dist(u,y)>5>2\) and \(\dist(u,w)>4>2\).
+  Because \(G\) has no low--low edges, the output of class \(u\) cannot pair in \(z_1,z_2\) with the output of class \(y\).
+  If it pairs with the other output of \(x\)'s piece, then \(w\) pairs with \(y\); otherwise \(w\) pairs with \(u\).
+  In either case, \(w\) pairs with a low vertex at distance greater than \(2\) from \(w\), so \(w\) is adjacent in \(G\) to a low vertex, forcing \(w\in H_*\) and hence \(|\theta(w)|\le M\), contradicting \(|\theta(w)|>M\).
+\end{itemize}
+This contradiction establishes \eqref{eq:smallH}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:alphabet}]
+If \(e\le n^{0.85}\), we already concluded by Lemma~\ref{lem:finish} with \(D=\emptyset\) and \(\delta=0.14\).
+Assume \(e>n^{0.85}\).
+By Lemma~\ref{lem:crossing}(2), either \(\log p\ll\sqrt{n}\) or every edge of \(G\) meets \(H\).
+
+If \(|X|\le n^{0.25}\), then the number of edges of \(G\) incident to unpaid low vertices is at most
+\[
+  |X|\cdot |C| + |C|\cdot n^{0.25} \le 2 n^{0.25}|C| \le 2 n^{0.7501}.
+\]
+Keep these edges together with the \(O(n^{0.5501})\) non-edge blocks as ordinary blocks (at most \(n^{0.86}\) in total for large \(n\)).
+Every remaining point of \(A\) lies either on a high--high edge (using two entries of \(H\) plus a fine error) or on a paid-low to high edge (using at most three entries of \(H\) plus a fine error).
+Applying Lemma~\ref{lem:finish} with \(D=H\), \(r_0=3\), and \(\delta=0.14\) gives \(\log p\ll\sqrt{n}\).
+
+If instead \(|X|>n^{0.25}\), keep the \(O(n^{0.5501})\) non-edge blocks and merge all points on low--high edges of \(G\) into at most \(|C|\le n^{0.5001}\) ordinary blocks grouped by their low class (using an actual point of each block as representative).
+The total number of ordinary blocks is \(O(n^{0.5501})\le n^{0.86}\) for large \(n\).
+All remaining points lie on high--high edges, so they are expressed using two entries of \(H\) plus fine errors.
+For any \(\kappa'>0\) and any fine allowance \(\mathcal{A}'\) extending \(\mathcal{A}_{\mathcal{F}}\), taking \(\epsilon\le 1/100\) and \(\kappa\ge \kappa'+1\) ensures that any multiplier \(\lambda\) satisfying \eqref{eq:approx} makes \(|\theta_\lambda(f)|\le \tau \coloneqq n^{-\kappa}\) on \(\mathcal{F}\) and \(|\theta_\lambda(h)|\le 1/100\) on \(H\).
+By Lemma~\ref{lem:smallH}, every \(h\in H_*\) satisfies \(|\theta_\lambda(h)|\le 100\tau\), so every point on a low--high edge differs from its low representative by lift at most \(103\tau\), and hence every ordinary offset in the merged low--high blocks has lift at most \(206\tau \le n^{-\kappa'}\) for large \(n\).
+Thus the second variant of Lemma~\ref{lem:finish} applies with \(D=H\), \(r_0=2\), and \(\delta=0.14\), yielding \(\log p\ll\sqrt{n}\).
+\end{proof}
+
+\section{Extending partial two-summand representations}\label{sec:extend}
+
+The next lemma bridges the output of the vertex-concentration branch of Section~\ref{sec:reduce} to Proposition~\ref{prop:alphabet}.
+
+\begin{lemma}[Extension to a full alphabet representation]\label{lem:extension}
+Suppose all points of \(A\) except those in at most \(n^{1-\beta}\) disjoint ordinary blocks (with fine offsets) are expressed as sums of two elements from a set \(C_0\subseteq\Fp\) of size at most \(n^{0.50002}\), plus fine errors.
+Then \(\log p\ll\sqrt{n}\).
+\end{lemma}
+\begin{proof}
+Adjoin \(0\) to \(C_0\) (so \(|C_0|\le n^{0.50002}+1\)).
+We iteratively extend two-summand representations over \(C_0\) to the ordinary blocks as long as the number \(s\) of remaining ordinary blocks exceeds \(n^{0.50009}\).
+At the start of each round, freeze all existing two-summand expressions and take departure equations \eqref{eq:depart} for all unordered pairs of distinct ordinary blocks, keeping already-expressed outputs as actual points of \(A\).
+(As in Lemma~\ref{lem:finish}, applying Lemma~\ref{lem:small-simapprox} with \(D=\emptyset\) at each round guarantees the required multipliers unless \(\log p\ll\sqrt{n}\).)
+At least one of the following three cases accounts for \(\gg s^2\) pairs:
+
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Case 1: Both outputs are ordinary.}
+  Apply Lemma~\ref{lem:ord-contract} with \(M=s\) (no parked roots).
+  At cost \(O(\sqrt{s})\) marks in \(S_1\), a fixed proportion of the \(s\) ordinary blocks are absorbed.
+
+  \item \emph{Case 2: Exactly one output is expressed and one is ordinary.}
+  Write \(x_i+x_j = z + x_w + f\), where \(z\) is an actual expressed point (having two summands in \(C_0\) plus a fine error) and \(x_w\) is an ordinary representative.
+  Apply Lemma~\ref{lem:sampling} with symbol \(\sigma(i,j)=w\) (pool size \(M=s\)).
+  In case~(a), mark \(x_i\) and the at most \(\sqrt{s}\) frequent symbols \(x_w\): for each served partner \(j\), if \(w=j\) then \(x_j\) is marked directly (zero summands, padded by \(0\in C_0\)); if \(w=i\) then \(x_i\) cancels and \(x_j=z+f\); otherwise \(x_j=z+x_w-x_i+f\), retaining the two \(C_0\)-summands of \(z\).
+  In case~(b), mark the sampled partners \(x_j\) and ordinary symbols \(x_w\) at cost \(O(\sqrt{s})\): symmetrically, each served row \(i\) is expressed using at most two \(C_0\)-summands plus a fine error.
+  Extend each newly expressed representative across its block using its ordinary offsets, removing a fixed proportion of the \(s\) ordinary blocks.
+
+  \item \emph{Case 3: Both outputs are expressed.}
+  Passing to ordered pairs, there are \(\gg s\) rich rows \(i\), each having \(\gg s\) distinct ordinary partners \(j\) with an equation
+  \[
+    x_i + x_j = u_1+u_2+u_3+u_4 + f_{ij}, \qquad u_1,u_2,u_3,u_4\in C_0.
+  \]
+  Fix a rich row \(i\) and set the load limit \(\Lambda \coloneqq \ceil{s/n^{0.1}}\).
+  Process the partners \(j\) of row \(i\) sequentially, greedily assigning two of the four occurrences \((u_1,u_2,u_3,u_4)\) to each partner whenever doing so does not cause any label in \(C_0\) to exceed total load \(\Lambda\).
+  \begin{itemize}[leftmargin=1.5em]
+    \item If for some rich row \(i\) fewer than half of its partners can be assigned, let \(C_{\mathrm{heavy}}\subseteq C_0\) be the set of labels with final load at least \(\Lambda-1\).
+    Since the total assigned load is at most \(2s\), we have \(|C_{\mathrm{heavy}}| \le 2s/(\Lambda-1) = O(n^{0.1})\).
+    Every unassigned partner \(j\) must have at least three of its four occurrences in \(C_{\mathrm{heavy}}\) (for any two occurrences outside \(C_{\mathrm{heavy}}\), even if equal, would each have load at most \(\Lambda-2\) and could be assigned together without exceeding \(\Lambda\)).
+    Mark \(x_i\) and every element of \(C_{\mathrm{heavy}}\) in \(S_1\) (cost \(O(n^{0.1})=O(\sqrt{s})\)).
+    Every unassigned partner \(j\) is then expressed by at most one remaining summand in \(C_0\) (padded by \(0\)) plus a fine error, removing \(\gg s\) ordinary blocks.
+
+    \item Otherwise, every rich row \(i\) has \(d_i\gg s\) partners \(j\), each assigned an ordered pair \((a_{ij},b_{ij})\in C_0\times C_0\) such that every label appears at most \(\Lambda\) times in total across row \(i\).
+    Set \(r = n^{-0.00003}\) and sample two independent subsets \(R_1,R_2\subseteq C_0\) by including each element independently with probability \(r\).
+    For a fixed rich row \(i\), let \(Y_i\) count the assigned partners \(j\) with \(a_{ij}\in R_1\) and \(b_{ij}\in R_2\).
+    Then \(\E[Y_i]=d_i r^2 \gg s r^2\).
+    Two distinct partners \(j,j'\) have independent indicators unless \(a_{ij}=a_{ij'}\) or \(b_{ij}=b_{ij'}\); for fixed \(j\), at most \(2\Lambda\) partners \(j'\) share either coordinate in the same slot (each with joint probability at most \(r^2\)), so
+    \[
+      \Var(Y_i) \le 2\Lambda\cdot \E[Y_i].
+    \]
+    Since \(\Lambda/\E[Y_i] \ll (s/n^{0.1})/(s r^2) = n^{-0.1+0.00006}=o(1)\), Chebyshev's inequality yields \(Y_i \ge \tfrac{1}{2}\E[Y_i] \gg s r^2\) with probability \(1-o(1)\) for each rich row \(i\).
+
+    Next, sample a set \(W\subseteq\{1,\dots,s\}\) of partners independently at rate \(1/(s r^2)\) (note \(s r^2 > n^{0.50003} \gg 1\)).
+    Whenever \(Y_i\gg sr^2\), the probability that \(W\) intersects the hit partners of row \(i\) is bounded below by a positive absolute constant.
+    Thus the expected number of served rich rows is \(\gg s\), while the expected total mark cost \(|R_1|+|R_2|+|W|\) is
+    \[
+      O\bigl(|C_0|r + r^{-2}\bigr) = O\bigl(n^{0.50002-0.00003} + n^{0.00006}\bigr) = O(n^{0.49999}).
+    \]
+    By the same Markov truncation argument as in the proof of Lemma~\ref{lem:sampling}, there exists a deterministic choice of \((R_1,R_2,W)\) of combined size \(O(n^{0.49999})\) serving \(\gg s\) rich rows \(i\).
+    Add \(R_1\cup R_2\) and the representatives \(\{x_j : j\in W\}\) to \(S_1\).
+    For each served row \(i\), subtracting the hit partner \(x_j\) and replacing the two hit occurrences \(a_{ij},b_{ij}\) by marks leaves an expression for \(x_i\) with exactly two remaining summands from \(C_0\) (irrespective of coincidences among the four summands) plus a fine error.
+    Extending over each served block removes \(\gg s\) ordinary blocks.
+  \end{itemize}
+\end{itemize}
+
+Each round decreases \(s\) by a fixed positive proportion, so there are \(O(\log n)\) rounds in total, and each round multiplies the height bounds (including \(1\)) by an absolute constant.
+Summing the costs of Cases~1--3 across the \(O(\log n)\) rounds adds at most
+\[
+  O\bigl(n^{(1-\beta)/2} + n^{0.49999}\log n\bigr) = O(n^{1/2-\xi})
+\]
+marks to \(S_1\), which fits a uniform fine allowance \eqref{eq:fine}.
+
+When the loop terminates, at most \(n^{0.50009}\) ordinary blocks remain.
+Adjoin their representatives to \(C_0\) to form a new alphabet \(C\) of size at most
+\[
+  n^{0.50002} + 1 + n^{0.50009} \le n^{0.5001}
+\]
+for large \(n\), expressing every point in a remaining ordinary block as its representative plus \(0\in C\) plus its fine ordinary offset.
+Every \(z\in A\) now satisfies \eqref{eq:two-sum}, so Proposition~\ref{prop:alphabet} gives \(\log p\ll\sqrt{n}\).
+\end{proof}
+
+\section{Reducing the table of equalities}\label{sec:reduce}
+
+We now begin the general proof of the lower bound in Theorem~\ref{thm:main}.
+Start with the partition of \(A\) into \(n\) singleton blocks (zero offsets) and an empty mark list \(S_0=\emptyset\); throughout this section, all newly created marks are placed in \(S_0\) alone.
+Set
+\[
+  U \coloneqq n^{1-\beta}.
+\]
+At the start of a stage with \(m\) blocks, set \(k \coloneqq \sqrt{m}\).
+The goal of this section is the following structural reduction.
+
+\begin{proposition}[Table reduction]\label{prop:reduce}
+For sufficiently large \(n\), either \(\log p \ll \sqrt{n}\), or there exist a list \(S_0\) obeying an absolute fine allowance (with \(S_1=\emptyset\)), a partition of \(A\) into \(m > n^{1-\beta/2}\) blocks with fine offsets (represented by \(x_1,\dots,x_m\in A\)), and a surviving table of unordered equations \(x_i+x_j = x_u+x_v+f_{ij}\) (each \(f_{ij}\) a fine error) indexed by a subset of unordered pairs \(\{i,j\}\subseteq\{1,\dots,m\}\), together with a fixed designation of input--output incidences as \emph{heavy} or \emph{light}, satisfying all of the following properties:
+\begin{enumerate}[label=(T\arabic*),leftmargin=2.4em]
+  \item \emph{(Distinct entries and few missing rows)} Every surviving equation has four pairwise distinct indices \(i,j,u,v\), and among all \(m^2\) ordered pairs \((i,j)\in\{1,\dots,m\}^2\) at most
+  \begin{equation}\label{eq:missing}
+    O\bigl(mU + m^{2-t}\bigr) = O\bigl(m^{2-\beta/2}\bigr)
+  \end{equation}
+  ordered pairs fail to appear as the ordered input pair of a surviving equation.
+  \item \emph{(Output pair multiplicity)} Every unordered pair \(\{u,v\}\) occurs as the output pair of at most two unordered surviving equations.
+  \item \emph{(Cross-incidence cap)} For every \(i,u\in\{1,\dots,m\}\), at most \(km^\alpha\) surviving unordered equations have \(i\) as an input and \(u\) as an output.
+  \item \emph{(Heavy matching and light threshold)} Every light incidence \((i,u)\) (meaning \(i\) as an input and \(u\) as an output) occurs in at most \(km^{-a}\) surviving unordered equations, and in every surviving equation the heavy incidences form a matching between \(\{i,j\}\) and \(\{u,v\}\).
+  \item \emph{(No dense rectangles)} Counting each surviving unordered equation \(\{i,j\}\longmapsto\{u,v\}\) as four ordered records \((i,j,u,v)\), \((i,j,v,u)\), \((j,i,u,v)\), \((j,i,v,u)\), every pair of subsets \(Y,W\subseteq\{1,\dots,m\}\) with \(|Y|,|W|\le m^{1/2+c}\) satisfies
+  \begin{equation}\label{eq:rect}
+    \#\bigl\{(i,j,u,v) : i\in Y,\; u\in W\bigr\} < m^{3/2-b}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We proceed in stages, restarting whenever at least \(U\) blocks become covered by difference edges and contracting them via Lemma~\ref{lem:absorb}.
+At the start of a stage with \(m\) blocks, if \(m \le n^{1-\beta/2}\), apply Lemma~\ref{lem:finish} with \(D=\emptyset\) and \(\delta=\beta/2\) (no old points) to conclude \(\log p \ll \sqrt{n}\).
+Assume therefore that \(m > n^{1-\beta/2}\); in particular, \(U = n^{1-\beta} < m\) and \(mU < m^{2-\beta/2}\) (since \((n^{1-\beta/2})^{1-\beta/2} = n^{1-\beta+\beta^2/4} > U\)).
+As verified in the accounting step at the end of the proof, across all stages and every prefix the list \(S_0\) and all block offsets obey a single absolute fine allowance.
+Hence, by Lemma~\ref{lem:small-simapprox} with \(D=\emptyset\), either \(\log p\ll\sqrt{n}\) or a valid nonzero multiplier produces a departure equation \eqref{eq:depart} for every unordered pair of distinct blocks \(\{i,j\}\).
+Fix this table of \(\binom{m}{2}\) equations for the stage.
+
+\medskip
+\noindent\textbf{Step 1: Reassigning repeated outputs and the cross-incidence cap.}
+This step adapts~\cite[Section 2]{davis}.
+Whenever an unordered output pair \(\{u,v\}\) occurs in \(r\ge 2\) equations of the table, order those \(r\) input pairs cyclically as \(e_1,\dots,e_r\) and replace the equation for \(e_s\) by the difference of the equations for \(e_s\) and \(e_{s+1}\) (indices modulo \(r\)).
+The new equation for \(e_s\) has output pair \(e_{s+1}\ne e_s\), and its error is a signed sum of at most eight offsets from the start of the stage.
+In the resulting \emph{full table}, every unordered output pair occurs at most twice: at most once as an unchanged output pair (from the original multiplicity-\(1\) outputs) and at most once as a reassigned output pair (since each input pair \(e_{s+1}\) appears once in the table).
+
+Next, whenever an equation in the full table has a common input and output (say \(i=u\)), cancel the common term to obtain a difference edge between the remaining pair (\(j\) and \(v\)), which has distinct ends because \(\{i,j\}\ne\{u,v\}\).
+Call a block index \emph{covered} if it is an endpoint of at least one difference edge obtained so far in this stage.
+While fewer than \(U\) indices are covered, search for an uncovered input \(i\) and any index \(u\) occurring as an output for at least \(km^\alpha\) distinct uncovered partners \(j\).
+If such a pair \((i,u)\) exists, mark \(x_i,x_u\) in \(S_0\) and, for each such uncovered partner \(j\) with equation \(x_i+x_j=x_u+x_v+f\), record the edge \(x_j-x_v = x_u-x_i+f\).
+Observe that \(j\ne v\) in every such equation: if any input coincided with an output, the initial cancellation step would have produced an edge incident to the \emph{other} input (either \(i\) or \(j\)), contradicting that both \(i\) and \(j\) are uncovered.
+Hence each operation covers at least \(km^\alpha\) newly covered indices (all the distinct uncovered partners \(j\)).
+Since we stop as soon as at least \(U\) indices are covered and \(U < m = k^2\), at most \(\floor{U/(km^\alpha)}+1\) operations occur, using at most \(2(U/(km^\alpha)+1) \le 2km^{-\alpha}\) marks in \(S_0\) for large \(n\).
+
+Whenever at least \(U\) indices become covered, apply Lemma~\ref{lem:absorb} (with no roots) to absorb at least \(U/2\) blocks along paths of length at most \(2\), and restart the stage on the strictly smaller partition.
+
+Otherwise the loop terminates with fewer than \(U\) covered indices.
+Let \(I\subseteq\{1,\dots,m\}\) be the set of uncovered indices (so \(m-|I|<U\)).
+In the full table we now have
+\begin{equation}\label{eq:cap}
+  \#\bigl\{j\in I : u\text{ is an output for } \{i,j\}\bigr\} < km^\alpha
+  \qquad \text{for all } i\in I \text{ and all } u\in\{1,\dots,m\}.
+\end{equation}
+Form the initial \emph{pool} of surviving unordered equations by keeping only those equations of the full table all four of whose entries lie in \(I\) and whose output pair is nondiagonal (\(u\ne v\)).
+Every equation in the pool has four pairwise distinct entries (since any common input and output already covered an input outside \(I\)).
+Because each index appears in at most \(m\) unordered output pairs (and hence in at most \(2m\) unordered equations as an output), and at most \(2m\) unordered equations have diagonal outputs, the number of missing ordered input pairs \((i,j)\) relative to the pool is \(O(mU + m) = O(mU)\).
+
+\medskip
+\noindent\textbf{Step 2: Two heavy incidences at one vertex.}
+For the current pool, call an ordered input--output incidence \((i,u)\) \emph{heavy} if the number of unordered pool equations in which \(i\) is an input and \(u\) is an output exceeds \(km^{-a}\), and \emph{light} otherwise.
+Fix these heavy/light designations for the remainder of the stage.
+Each index \(i\) appears in fewer than \(m\) unordered pool equations as an input (total output incidences \(<2m\)), so \(i\) has at most \(2km^a\) heavy output neighbours.
+Similarly, each index \(u\) appears in at most \(2m\) unordered pool equations as an output (total input incidences \(\le 4m\)), so \(u\) has at most \(4km^a\) heavy input neighbours.
+
+In each pool equation \(\{i,j\}\longmapsto\{u,v\}\), draw the heavy incidences as edges of a bipartite subgraph between \(\{i,j\}\) and \(\{u,v\}\).
+Suppose first that some index \(z\in I\), in a fixed role (either as an input or as an output), is incident to two heavy edges in at least \(m^{1-t}\) unordered pool equations.
+Let \(J\subseteq I\) be the set of indices paired with \(z\) on the same side in these equations.
+If \(z\) is an input, each such unordered equation has a distinct partner \(j\in J\), so \(|J|\ge m^{1-t}\); if \(z\) is an output, each unordered output pair \(\{z,j\}\) appears at most twice, so \(|J|\ge \tfrac{1}{2}m^{1-t}\).
+In either role, every \(j\in J\) satisfies an equation
+\[
+  x_j = x_{u_j} + x_{v_j} - x_z + f_j,
+\]
+where \(u_j\ne v_j\) both belong to the set \(N_z\) of heavy neighbours of \(z\) (of size \(|N_z|\le 4km^a\)), and \(f_j\) is a fine error.
+
+Mark \(x_z\) in \(S_0\), and draw a uniform subset of \(N_z\) of size \(\min(|N_z|,\ceil{km^{-t}})\) without replacement, marking its representatives in \(S_0\) (at cost \(O(km^{-t})=O(km^{-\alpha})\) marks).
+Each distinct pair \(\{u_j,v_j\}\subseteq N_z\) is contained in the sample with probability \(\gg (km^{-t}/(km^a))^2 = m^{-2(t+a)}\), so there exists a deterministic sample making at least \(\gg m^{1-t-2(t+a)} = m^{1-3t-2a}\) representatives \(x_j\) (\(j\in J\)) fine errors.
+Since \(t>2a\), we may choose a subset \(J'\subseteq J\) of size \(\ceil{m^{1-4t}}\) whose representatives are fine errors.
+
+Now return to the \emph{full table} (before restricting outputs to \(I\) or omitting diagonals) and consider, for each \(i\in I\), the equations for all partners \(j\in J'\setminus\{i\}\).
+Sample a subset \(C_0\subseteq\{1,\dots,m\}\) by including each index independently with probability \(r = m^{-1/2+10t}\).
+We claim that for each fixed \(i\in I\), with probability at least \(1/2\) (for large \(m\)), at least one partner \(j\in J'\setminus\{i\}\) has both of its outputs in \(C_0\).
+Indeed:
+\begin{itemize}[leftmargin=1.8em]
+  \item If at least half of the partners \(j\in J'\setminus\{i\}\) yield diagonal output pairs \(\{u,u\}\), then because each output pair occurs at most twice in the full table, there are \(\gg m^{1-4t}\) distinct diagonal output labels \(u\).
+  The probability that \(C_0\) misses all of them is at most \((1-r)^{\Omega(m^{1-4t})}\le \exp(-\Omega(m^{1/2+6t}))=o(1)\).
+  \item Otherwise, at least \(e_i\gg m^{1-4t}\) partners \(j\in J'\setminus\{i\}\) have nondiagonal output pairs \(\{u,v\}\).
+  Let \(X_i\) be the number of such partners whose output pair is wholly contained in \(C_0\).
+  Then \(\E[X_i]=e_i r^2 \gg m^{16t}\).
+  For a fixed partner \(j\) with output pair \(\{u,v\}\), at most two partners share the exact pair \(\{u,v\}\), and by \eqref{eq:cap} at most \(2km^\alpha\) partners in \(I\) share a single vertex with \(\{u,v\}\) (contributing \(r^3\) each to the second moment).
+  Hence
+  \[
+    \frac{\Var(X_i)}{(\E[X_i])^2}
+    \le \frac{2}{e_i r^2} + \frac{2km^\alpha}{e_i r}
+    \ll m^{-16t} + m^{\alpha - 6t} = o(1),
+  \]
+  so \(\Prob(X_i\ge 1)=1-o(1)\) by Chebyshev's inequality.
+\end{itemize}
+Taking the union of \(O(\log m)\) independent copies of \(C_0\) and applying the union bound over \(i\in I\) together with Markov's inequality yields a deterministic set \(C_0\) of size
+\[
+  O\bigl(m r \log m\bigr) = O\bigl(km^{10t}\log m\bigr) \le n^{0.50002}
+\]
+(using \(10t<0.00002\) from \eqref{eq:par-ineq}) such that every \(i\in I\) has some \(j\in J'\setminus\{i\}\) with both outputs \(u,v\in C_0\).
+Since \(i,j\in I\), neither \(u\) nor \(v\) coincides with \(i\) (no common input and output), and since \(x_j\) is a fine error, \(x_i = x_u + x_v - x_j + f\) expresses every point in every block \(i\in I\) as a sum of two representatives from \(\{x_u : u\in C_0\}\) plus a fine error.
+The omitted blocks (outside \(I\)) number fewer than \(U = n^{1-\beta}\), so Lemma~\ref{lem:extension} immediately yields \(\log p\ll\sqrt{n}\).
+
+If this vertex-concentration case does not arise, delete from the pool every unordered equation in which some vertex (in either role) has two heavy incidences.
+Each of the \(m\) indices in each of the two roles causes fewer than \(m^{1-t}\) deletions, removing fewer than \(2m^{2-t}\) unordered equations (\(4m^{2-t}\) ordered rows).
+In every surviving equation, the heavy incidences now form a matching between the two inputs and two outputs.
+
+\medskip
+\noindent\textbf{Step 3: Excising dense rectangles.}
+Represent each surviving unordered equation \(\{i,j\}\longmapsto\{u,v\}\) by its four ordered records \((i,j,u,v)\), \((i,j,v,u)\), \((j,i,u,v)\), \((j,i,v,u)\).
+Suppose there exist sets \(Y,W\subseteq\{1,\dots,m\}\) with \(|Y|,|W|\le m^{1/2+c}\) containing at least \(m^{3/2-b}\) surviving records with \(i\in Y\) and \(u\in W\).
+
+Because each light incidence \((i,u)\) contributes at most \(km^{-a}\) unordered equations (and hence at most \(km^{-a}\) records with \(i\) first and \(u\) first, as all four entries are distinct), the number of records in \(Y\times W\) with \((i,u)\) light is at most
+\[
+  |Y|\cdot |W|\cdot km^{-a} \le m^{1+2c} km^{-a} = m^{3/2+2c-a} = o\bigl(m^{3/2-b}\bigr),
+\]
+by \(a-2c>b\) in \eqref{eq:par-ineq}.
+Thus at least \(\tfrac{1}{2}m^{3/2-b}\) records in \(Y\times W\) have \((i,u)\) heavy.
+In every such record, because heavy incidences form a matching, the incidence \((j,u)\) must be \emph{light}.
+Moreover, for each fixed partner \(j\), every \(i\in Y\) determines at most one unordered output pair \(\{u,v\}\) and hence at most \(2|Y|\le 2m^{1/2+c}\) records \((i,j,u,v)\).
+Let \(S\) be the set of partners \(j\) participating in at least \(\tfrac{1}{4}m^{1/2-b}\) heavy-\((i,u)\) records in \(Y\times W\).
+The partners outside \(S\) account for at most \(\tfrac{1}{4}m^{3/2-b}\) such records, so
+\[
+  |S| \ge \frac{\frac{1}{4}m^{3/2-b}}{2m^{1/2+c}} = \frac{1}{8}m^{1-b-c}.
+\]
+
+For each \(j\in S\), consider the bipartite graph \(H_j\) between \(Y\) and \(W\) formed by pairs \((i,u)\) appearing in its heavy-\((i,u)\) records.
+Each \(i\in Y\) has degree at most \(2\) in \(H_j\) (uniqueness of the output pair for \(\{i,j\}\)), while each \(u\in W\) has degree at most \(km^{-a}\) in \(H_j\) (because \((j,u)\) is light).
+Since \(|E(H_j)|\ge \tfrac{1}{4}m^{1/2-b}\), greedily picking edges and removing incident edges extracts a matching in \(H_j\) of size at least
+\[
+  \frac{\frac{1}{4}m^{1/2-b}}{2+km^{-a}} \gg m^{a-b}.
+\]
+
+Sample \(Y\) and \(W\) independently at rate \(m^{-3b}\) (treating them as disjoint copies even if they overlap).
+For each \(j\in S\), each edge of its matching is hit independently with probability \(m^{-6b}\), so the probability of missing the entire matching is at most
+\[
+  \bigl(1-m^{-6b}\bigr)^{\Omega(m^{a-b})} \le \exp\bigl(-\Omega(m^{a-7b})\bigr),
+\]
+where \(a-7b>0\) by \eqref{eq:par-ineq}.
+Since \(|S|\le m\), a union bound and Markov's inequality give a deterministic sample of size \(O((|Y|+|W|)m^{-3b}) = O(km^{c-3b})\) hitting at least one edge \((i,u)\in E(H_j)\) for \emph{every} \(j\in S\).
+
+Mark the chosen representatives in \(S_0\), and for each \(j\in S\) use a hit record \((i,j,u,v)\) to record the nontrivial edge \(x_j - x_v = x_u - x_i + f\) (with \(j\ne v\)).
+Since all surviving equations lie outside previously covered vertices, every \(j\in S\) is newly covered, adding at least \(|S|\gg m^{1-b-c}\) new covered vertices.
+Delete all surviving equations touching any newly covered vertex, and restart the stage via Lemma~\ref{lem:absorb} as soon as the total covered count in the stage reaches \(U\).
+Otherwise repeat the dense-rectangle test.
+
+Before a restart or termination, the number of successful rectangle excisions is at most \(O(U/m^{1-b-c}) = O(m^{b+c})\).
+Hence the total number of marks added to \(S_0\) across all rectangle excisions in one stage is
+\[
+  O\bigl(m^{b+c}\cdot km^{c-3b}\bigr) = O\bigl(km^{2c-2b}\bigr) = O\bigl(km^{-\alpha}\bigr),
+\]
+using \(2b-2c>\alpha\) from \eqref{eq:par-ineq}.
+
+\medskip
+\noindent\textbf{Step 4: Accounting and verification of (T1)--(T5).}
+Every edge generated in a stage uses only offsets from the start of that stage and marks newly added to \(S_0\) in that stage.
+Each restart removes at least \(U/2 = \tfrac{1}{2}n^{1-\beta}\) blocks and (by Lemma~\ref{lem:absorb}) multiplies the \(S_0\)-height bound (including \(1\)) by an absolute constant.
+Thus there are at most \(2n^\beta\) restarts, so including a possible final stage the total number of stages is \(O(n^\beta)\).
+Each stage adds \(O(km^{-\alpha}) = O(n^{1/2-\alpha})\) marks to \(S_0\) (even if Step~2 samples a heavy neighbourhood), giving at most \(O(n^{1/2-\alpha+\beta})\) marks in \(S_0\) in total and height bound \(\exp(O(n^\beta))\) uniformly across every prefix.
+This justifies all multiplier invocations throughout the reduction.
+
+If no stage terminates via \(m\le n^{1-\beta/2}\) or via Lemma~\ref{lem:extension}, then the procedure must terminate in a stage with \(m>n^{1-\beta/2}\) blocks, fewer than \(U\) covered vertices (which remain among the \(m\) indices with all their incident equations removed), and no dense rectangles.
+Deleting equations touching the \(<U\) covered vertices removes at most \(O(mU)\) ordered rows, and Step~2 removed \(O(m^{2-t})\) ordered rows, yielding \eqref{eq:missing} and (T1).
+Properties (T2)--(T5) hold directly from Steps~1--3.
+\end{proof}
+
+\section{Weighted repair systems and random trees}\label{sec:walk}
+
+We isolate a result about sparse equations on the circle. The vertices
+are abstract indices. No group structure on them, assumption about
+unique sums, or choice of a prime is needed. The rows may have unequal
+probabilities and some probability mass may be missing.
+
+\subsection*{The data}
+Write \(\mathbb T=\{z\in\mathbb C:|z|=1\}\), with chordal distance, and
+\(\mathrm e(t)=\exp(2\pi\mathrm i t)\).
+Let \(V\) have \(m\) elements. Consider a finite family of rows, allowing
+multiplicities. A row \(e\) consists of four distinct
+indices
+\[
+             (x_e,y_e,u_e,v_e)\in V^4
+\]
+and three signs \(s_e,t_e,h_e\in\{-1,1\}\).
+The start is \(x_e\), the continuation is \(y_e\), and \(u_e,v_e\)
+are the two leaves. Give this row weight \(p_e>0\) with
+\(\sum_{e:x_e=x}p_e\le1\) for every \(x\). Put
+\[
+ \begin{split}
+ b_x&=1-\sum_{e:x_e=x}p_e,\qquad
+ P_{xz}=\sum_{e:x_e=x}p_e\1_{\{y_e=z\}},\\
+ M_{xz}&=\sum_{e:x_e=x}p_e\1_{\{z\in\{y_e,u_e,v_e\}\}} .
+ \end{split}
+\]
+Starting at \(x\), use row \(e\) with probability \(p_e\), or stop
+with failure with probability \(b_x\). In particular \(P\le M\)
+entrywise and the row sums of \(M\) are at most three.
+
+Define \(2m\) weighted graphs on \(V\). In \(G_x^+\) add weight
+\(p_e\) to the unordered edge \(\{u_e,v_e\}\) for each row starting
+at \(x\). In \(G_y^-\) do the same for each row continuing to \(y\).
+Write \(G(a,b)=G(b,a)\) for an edge weight, \(G(a,a)=0\), and
+\[
+ G[S]=\sum_{\{a,b\}\in\binom S2}G(a,b),\qquad
+ d_G(a)=\sum_bG(a,b),\qquad H(a,b)=\sum_{x\in V}G_x^+(a,b).
+\]
+Thus \(H=\sum_yG_y^-\) as well. Graph weights are probabilities,
+without an extra factor of \(m\).
+
+\begin{definition}[Spreading and local bounds]\label{def:rt}
+Fix \(B\ge3\), an integer \(r\ge1\) and
+\(0\le\tau<\sigma\le1/2\). We impose the following three conditions,
+where \(\|\cdot\|_{\max}\) is the maximum absolute entry.
+\begin{align}
+ \max_z\sum_x M_{xz}&\le B,\qquad
+ \max\{\|M\|_{\max},\|H\|_{\max}\}\le Bm^{-1/2+\tau},
+       \label{rt:global}\\
+ \max_a d_G(a)&\le Bm^{-1/2-\sigma},\qquad
+ \|G\|_{\max}\le B/m\qquad(G=G_x^+,G_y^-),
+       \label{rt:local}\\
+ \|M^r\|_{\max}&\le Bm^{-1/2-\sigma}.
+       \label{rt:spread}
+\end{align}
+In particular \(G[V]\le B\) for each tested graph. We use
+\(\Delta=\sigma-\tau>0\). All constants in this section and the next
+are uniform for fixed \(B,r,\sigma,\tau\) and the fixed number
+\(\lambda\) below.
+\end{definition}
+
+For arbitrary, fixed \(\omega_e\in\mathbb T\) write
+\[
+ \psi_e(z)=\omega_e z_{y_e}^{s_e}z_{u_e}^{t_e}z_{v_e}^{h_e},
+ \qquad
+ \mathcal X_\omega(\delta)=
+ \left\{z\in\mathbb T^V:
+ \max_x\sum_{e:x_e=x}p_e|z_x-\psi_e(z)|\le\delta\right\}.
+\]
+Different solutions may have different sets of inaccurate equations.
+The coefficients \(\omega_e\) and the sampling rule are common to
+the whole family.
+
+\begin{theorem}[Random repair trees]\label{thm:rt}
+Under Definition~\ref{def:rt}, fix \(0<\lambda\) with
+\(\lambda\log(B+1)\le\Delta/8\), and put
+\(L=\ceil{\lambda\log m}\), \(J_0=(3^r-1)/2+3^r L\).
+There are constants \(C,E_0,\eta>0\)
+and a set \(D\subseteq V\), determined by the weighted rows alone,
+with the following properties for all sufficiently large \(m\).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item The number of exceptional indices satisfies
+\begin{equation}\label{rt:loss}
+ |V\setminus D|\le4(r+L)B^{r+L}\sum_x b_x .
+\end{equation}
+In particular \(D=V\) when \(b_x=0\) at every start.
+\item At each \(i\in D\) the tree defined below is good with
+probability at least \(1/2\). Let \(T'\) be its leaf set conditional
+on goodness. If a fixed \(T\subseteq V\) satisfies
+\[
+ |T|\le 3^r(2L+1),\qquad mG[T]\le E_0\quad\text{for all tested }G,
+\]
+then
+\begin{equation}\label{rt:overlap}
+ \E\!\left[(1+\eta\sqrt m)^{|T\cap T'|}-1\right]\le C m^{-\Delta/2}.
+\end{equation}
+\item For any \(m^{-\Delta/8}\le\varepsilon\le 1\) and every choice
+of the coefficients, any family
+\(\mathcal Z\subseteq\mathcal X_\omega(\varepsilon/(16J_0))\)
+whose distinct members satisfy
+\begin{equation}\label{rt:separate}
+      \max_{i\in D}|z_i-z'_i|\ge\varepsilon
+\end{equation}
+has cardinality at most \(\exp(C\sqrt m)\).
+The maximum over the empty set is taken to be zero.
+\end{enumerate}
+\end{theorem}
+
+Unless indicated otherwise, in applications we choose
+\(\lambda=\Delta/(8\log(B+1))\).
+The distinction between \eqref{rt:overlap} and an estimate for the
+probability of a nonempty intersection matters. Each shared leaf can
+cost a factor of order \(\sqrt m\) in a second moment. Also, the
+separation in \eqref{rt:separate} can tend to zero without an
+extra logarithmic cost. At fixed separation one can tolerate
+mean row error of order \(1/\log m\) at every start. At the smallest
+separation, the tolerance is still at least \(m^{-\Delta/4}\) for all
+sufficiently large \(m\), since \(16J_0\le m^{\Delta/8}\) eventually.
+
+\subsection*{Construction and a tail estimate}
+Starting at \(i\), expand all three children at every node for
+\(r\) levels. From the \(d=3^r\) resulting states run independent
+paths of length \(L\) that expand only the continuation. Use fresh
+independent choices at every occurrence of a state. Each step of a
+path contributes a pair of leaves, and each terminal state contributes
+one leaf. Any failure kills the entire tree. A surviving tree has
+\(d(2L+1)\) leaf occurrences and
+\[
+                  J_0=(d-1)/2+dL
+\]
+substitutions. A tree is \emph{good} if it survives, the leaf labels
+are distinct, and its leaf set \(T'\) satisfies \(mG[T']\le E_0\)
+for all \(2m\) graphs.
+
+We will apply the following elementary observation to weighted edges.
+If \(0\le X_j\le A\) is adapted to a filtration, \(A>0\) is fixed,
+and \(\E[X_j\mid\mathcal F_{j-1}]\le C_1m^{-b}\) for some fixed
+\(b>0\), then for \(q=O(\log m)\) and any fixed \(F>0\)
+\begin{equation}\label{rt:tail}
+             \Prob\!\left(\sum_{j=1}^qX_j>C_2\right)\le m^{-F}
+\end{equation}
+for a sufficiently large constant \(C_2=C_2(A,b,F)\) and large \(m\).
+Indeed set \(s=b\log m/(2A)\). Convexity on \([0,A]\) gives
+\(e^{sx}\le1+(x/A)(e^{sA}-1)\), so successive conditioning bounds
+the exponential moment by \((1+O(m^{-b/2}))^q\le2\).
+Markov's inequality proves \eqref{rt:tail}. The same reasoning
+applies to selected times if each conditional estimate is taken
+after the preceding selected variable is known. We assign zero to
+variables after failure.
+
+\begin{lemma}[Good roots]\label{lem:good}
+The conclusions of Theorem~\ref{thm:rt}(i) and the goodness
+probability in (ii) hold for a common \(E_0\).
+\end{lemma}
+\begin{proof}
+Let \(D\) consist of roots of survival probability at least \(3/4\).
+By a union bound over nodes, retaining only the survival requirements
+on the ancestors of a tested node, the vector of failure probabilities
+is bounded entrywise by
+\[
+    \sum_{j=0}^{r-1} M^j b+ M^r\sum_{j=0}^{L-1}P^j b .
+\]
+In fact \(M\) counts all possible children, whereas \(P\) counts
+only the continuation. Taking column sums proves \eqref{rt:loss}.
+
+Fix any root. In the following estimates we bound the probability
+of survival together with a violation. Reveal the full levels first,
+then reveal the paths one at a time. At any step, a given label
+occurs among the three children with probability at most
+\(Bm^{-1/2+\tau}\), conditional on the past. Test the two leaves,
+and at the last step also the terminal, against all earlier leaves.
+Children within a step are distinct. The collision probability on
+survival is \(O((L+1)^2m^{-1/2+\tau})=o(1)\).
+
+Fix a tested graph \(G\), put \(W=mG\), and temporarily omit the
+terminal leaves. Write \(U_j\) for the two leaves of a path step
+in revelation order, and \(S_j\) for the set of leaves from preceding
+steps. Put \(U_j=\varnothing\) if the step fails or is not reached.
+At current state \(x\) the probability of \(a\in U_j\) is at most
+\(d_{G_x^+}(a)\). For fixed \(v\),
+\[
+ X_j(v)=\sum_{a\in U_j}W(v,a)\le2B,\qquad
+ \E[X_j(v)\mid\text{past}]
+ \le Bm^{-1/2-\sigma}\,m d_G(v)\le B^2m^{-2\sigma}.
+\]
+By \eqref{rt:tail} with \(F=5\), except with probability \(o(1)\)
+simultaneously for all \(G,v\), the sums of these variables are at
+most a fixed \(A_0>0\). In particular the total \(W\)-weight from
+any vertex into any prefix of the exposed leaves is at most \(A_0\).
+
+For edges between different steps, use the adapted variables
+\[
+ Y_j=\min\left(2A_0,\ \sum_{a\in U_j}\sum_{v\in S_j} W(v,a)\right).
+\]
+Their conditional means are at most
+\(|S_j|B^2m^{-2\sigma}=O(Lm^{-2\sigma})=O(m^{-\sigma})\).
+Thus \(\sum_jY_j\) is bounded by a constant for all \(G\) except
+with probability \(o(1)\), by \eqref{rt:tail} again. The truncation
+has no effect on the preceding high-probability event. This use of
+truncation avoids conditioning on a future degree bound.
+
+For edges within a step, put \(Z_j=W[U_j]\le B\). Omit the first
+\(r\) steps of each path for this estimate. Condition just before
+the \(r\) transitions preceding a tested step. The surviving mass
+at any state just before the step is at most
+\(\|P^r\|_{\max}\le Bm^{-1/2-\sigma}\). Hence
+\[
+ \E[Z_j\mid\text{that history}]
+ \le \|P^r\|_{\max}\sum_{\{a,b\}} W(a,b) H(a,b)
+ \le B^3m^{-\Delta}.
+\]
+Here the sum is over unordered distinct pairs and \(W[V]\le Bm\).
+On each path split the tested positions into \(r+1\) residue classes.
+The preceding tested step in the same class is already known at the
+conditioning time. Applying \eqref{rt:tail} in each class and taking
+a union bound over the \(d(r+1)\) classes and the graphs gives a
+constant bound on the sum of the \(Z_j\)'s with probability \(1-o(1)\).
+The omitted initial steps cost at most \(rdB\).
+
+Finally the \(d\) terminals cost at most \(d A_0+\binom d2 B\) in
+additional weight. We have obtained \(mG[T']\le E_0\) simultaneously
+for a fixed \(E_0\), except on a set of surviving outcomes of probability
+\(o(1)\), uniformly in the root. Combining this with the survival
+bound on \(D\) proves the claim.
+\end{proof}
+
+\section{The overlap moment and recovery of phases}\label{sec:moment}
+
+\subsection*{A perturbation grouped in fixed-length blocks}
+We keep the survival probability in the calculation. This lets us
+condition once, after all branches have been combined.
+
+\begin{lemma}[Weighted overlap]\label{lem:second}
+For \(E_0\) as in Lemma~\ref{lem:good} there exists \(\eta>0\)
+such that \eqref{rt:overlap} holds.
+\end{lemma}
+\begin{proof}
+Fix \(T\) as in Theorem~\ref{thm:rt}(ii) and put
+\[
+  \gamma=\eta\sqrt m,\qquad g=\gamma\1_T,\qquad a_z=1+g_z .
+\]
+Multiply each transition weight \(p_e\) in \(P\) by \(a_{u_e}a_{v_e}\).
+Write the new matrix as \(K=P+R\), and set \(w=R\1\).
+Both \(R\) and \(w\) are nonnegative. For each of the start and
+continuation graphs the contribution to the corresponding row or
+column sum of \(R\) is
+\[
+  \gamma\sum_{z\in T}d_G(z)+\gamma^2G[T]
+  \le B\eta |T|m^{-\sigma}+\eta^2 E_0 .
+\]
+Thus for any fixed \(\rho\in(0,1)\) we can choose a fixed \(\eta>0\)
+so that both maximum sums are at most \(\rho\) for large \(m\).
+The column bound on \(M\) gives \(d_H(z)\le B\). Using
+\eqref{rt:global} for pairs gives
+\begin{equation}\label{rt:pert}
+ \|w\|_1+\|g\|_1
+ \le (B+1)\gamma |T|+B\gamma^2\binom{|T|}{2}m^{-1/2+\tau}
+ \ll (L+1)^2m^{1/2+\tau}.
+\end{equation}
+
+For a path of length \(s\) put \(q_0=g\) and \(q_{s+1}=Kq_s+w\).
+The expected product of leaf weights on survival, assigning zero on
+failure, is \(K^s(\1+g)\). The probability vector of survival is
+\(P^s\1\). Since \(P^s\1\le\1\), induction gives
+\begin{equation}\label{rt:q}
+ 0\le K^s(\1+g)-P^s\1\le q_s
+       =K^s g+\sum_{j=0}^{s-1}K^j w .
+\end{equation}
+The column sums of \(K\) are at most \(B+1\). For \(0\le s\le L\),
+\eqref{rt:spread} and \eqref{rt:pert} imply
+\begin{align}
+ \|M^r q_s\|_\infty
+ &\le Bm^{-1/2-\sigma}(L+1)(B+1)^L(\|g\|_1+\|w\|_1) \notag\\
+ &\ll (L+1)^3m^{-\Delta+\lambda\log(B+1)}
+       \ll m^{-\Delta/2}.\label{rt:smooth}
+\end{align}
+
+We also need to bound \(\|q_L\|_\infty\) before smoothing.
+For matrices write \(\|\cdot\|_{\infty\to\infty}\) for the maximum
+absolute row sum. Expanding the \(r\) factors of \(P+R\) in order gives
+\[
+ \|K^r-P^r\|_{\infty\to\infty}
+ \le (1+\rho)^r-1=:\theta .
+\]
+Choose \(\rho>0\) so small that \(\theta\le e^{-r/\lambda}\).
+For \(s+r\le L\), the identity
+\(q_{s+r}=K^r q_s+\sum_{j<r}K^j w\), together with
+\(P^r\le M^r\) and \eqref{rt:smooth}, gives
+\[
+ \|q_{s+r}\|_\infty
+ \le O(m^{-\Delta/2})+\theta\|q_s\|_\infty+(1+\rho)^r-1 .
+\]
+For \(s<r\) the norm is \(O_r(1+\sqrt m)\). Iterating along the
+residue class of \(L\) gives \(\|q_L\|_\infty=O(1)\), since
+\(\theta^{\floor{L/r}}\sqrt m=O(m^{-1/2})\).
+
+Given survival and the states \(x_1,\ldots,x_d\) after the full levels,
+the \(d\) subsequent paths are independent before any further filtering.
+Their weighted expectations \(A_j\) and survival probabilities \(p_j\)
+satisfy \(0\le A_j-p_j\le q_L(x_j)\), \(A_j=O(1)\). Telescoping
+bounds \(\prod_j A_j-\prod_j p_j\) by \(O(\sum_j q_L(x_j))\).
+Averaging the initial levels with zero on failure and dropping survival
+requirements on sibling branches in this last upper bound gives
+\[
+ \E_i\!\left[\1_{\{\mathrm{survival}\}}
+       \left(\prod_{\ell\ \mathrm{leaf\ occurrence}}a_\ell-1\right)\right]
+       \ll (M^rq_L)_i\ll m^{-\Delta/2}.
+\]
+The integrand is nonnegative. Restricting to good trees only decreases
+this expectation. Their labels are distinct, so their product is
+\((1+\gamma)^{|T\cap T'|}\). Division by the good probability proves
+\eqref{rt:overlap}.
+\end{proof}
+
+\subsection*{A finite observation law}
+For \(z\in\mathbb T\) and \(\gamma\ge8\), give the random variable \(Y\)
+the following law. The two signs in each column are paired.
+\[
+\begin{array}{c|c|c|c}
+ y & 0 & \pm\gamma/4 & \pm\mathrm i\gamma/4\\ \hline
+ \Prob_z(Y=y) & 1-8/\gamma &
+  2(1\pm\operatorname{Re}z)/\gamma &
+  2(1\pm\operatorname{Im}z)/\gamma
+\end{array}
+\]
+Direct summation gives
+\begin{equation}\label{rt:channel}
+ \E_zY=z,\qquad \E_z|Y|^2=\gamma/2,\qquad
+ \Prob_z(Y=y)\le \nu(y),
+ \quad \nu(0)=1,\quad \nu(y)=4/\gamma\ (y\ne0).
+\end{equation}
+The dominating measure \(\nu\) has mass \(1+16/\gamma\).
+It does not depend on \(z\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:rt}(iii)]
+Take \(z\in\mathcal X_\omega(\varepsilon/(16J_0))\), and independently
+observe \(Y_j\) with the law \eqref{rt:channel} at \(z_j\).
+Take \(m\) sufficiently large for \(\gamma=\eta\sqrt m\ge8\).
+For \(\epsilon=\pm1\) let \(w^{[\epsilon]}\) mean \(w\) or
+\(\overline w\) respectively, even when \(w=0\).
+A tree \(\mathcal T\) at \(i\) gives a unit coefficient
+\(\omega_{\mathcal T}\) and leaf signs \(\epsilon_j\) by
+substitution, conjugating a whole formula at a negative occurrence.
+For a good tree put
+\[
+ W_{\mathcal T}(Y)=\omega_{\mathcal T}
+       \prod_{j\in T(\mathcal T)}Y_j^{[\epsilon_j]},
+ \qquad F_i(Y)=\E_{\mathcal T\mid\mathrm{good},i} W_{\mathcal T}(Y).
+\]
+For fixed rows and coefficients this is the same function of \(Y\)
+for every candidate \(z\). In particular the law of the good tree
+does not use \(z\).
+
+For the noiseless product, successive substitutions of unit complex
+numbers show that
+\[
+ |W_{\mathcal T}(z)-z_i|
+ \le\sum_{e\ \mathrm{used\ with\ multiplicity}}
+          |z_{x_e}-\psi_e(z)|.
+\]
+This follows by telescoping products and using that conjugation
+preserves distances. Before conditioning, the expected sum of
+residuals incurred before a possible failure is at most
+\(\varepsilon/16\). Indeed each test, given the past, incurs
+expected residual at most \(\varepsilon/(16J_0)\), counting zero for a
+missing row. By distinctness of good leaves and \eqref{rt:channel},
+\(\E_Y W_{\mathcal T}(Y)=W_{\mathcal T}(z)\). Consequently
+\[
+          |\E_Y F_i(Y)-z_i|\le\varepsilon/8.
+\]
+
+For two fixed good trees at \(i\), let \(s\) be the number of shared
+labels. If \(s=0\), their products are independent. If \(s\ge1\),
+unshared factors in the mixed moment have means of modulus one,
+and each shared factor contributes at most \(\gamma/2\) in modulus
+by \eqref{rt:channel}. Thus the absolute complex covariance is at most
+\[
+             (\gamma/2)^s+1\le (1+\gamma)^s-1\quad(s\ge1).
+\]
+Averaging the covariance over two independent good trees and applying
+Lemma~\ref{lem:second} proves the centred bound
+\begin{equation}\label{rt:mse}
+    \E_Y|F_i(Y)-\E_Y F_i(Y)|^2\ll m^{-\Delta/2}.
+\end{equation}
+An error exceeding \(\varepsilon/4\) forces a deviation from the
+mean exceeding \(\varepsilon/8\). By \eqref{rt:mse} this happens
+at any one \(i\in D\) with probability
+\(O(m^{-\Delta/2}\varepsilon^{-2})=O(m^{-\Delta/4})\le m^{-\Delta/5}\)
+for large \(m\).
+Use a fixed odd number \(J>20/\Delta\) of independent copies of the
+whole observation. Declare a record successful for \(z\) when at every
+\(i\in D\) a strict majority of copies have error at most
+\(\varepsilon/4\). The probability of failure is at most
+\(m2^J m^{-J\Delta/10}=o(1)\). In particular success has probability
+at least \(1/2\).
+
+If the same record is successful for \(z,z'\), then for each \(i\)
+there is a copy successful at \(i\) for both candidates. The copy
+may depend on \(i\). The triangle inequality gives
+\(|z_i-z'_i|\le\varepsilon/2\). Thus for a family satisfying
+\eqref{rt:separate} the success sets are disjoint. Each has mass at
+least \(1/2\) under the same product measure \(\nu^{\otimes mJ}\).
+It follows that
+\[
+ \tfrac12|\mathcal Z|\le(1+16/\gamma)^{mJ}
+      \le\exp\!\left((16J/\eta)\sqrt m\right),
+\]
+as claimed. Lemmas~\ref{lem:good} and~\ref{lem:second} proved the
+other assertions.
+\end{proof}
+
+\begin{remark}
+The two costs balance at \(\gamma\) of order \(\sqrt m\).
+The quadratic contribution to a row or column perturbation is
+at most \(\gamma^2 E_0/m\), while the logarithmic cost of the common
+observation measure is at most \(16Jm/\gamma\).
+\end{remark}
+
+\section{Application to the surviving table}\label{sec:end}
+
+\subsection*{A checkable criterion for three-step spreading}
+The following criterion starts with a table of unordered rows.
+Write a row as \(\{i,j\}\longmapsto\{u,v\}\). It gives one
+oriented choice of weight \(1/m\) for each of its two inputs. Each row yields four records by ordering
+each side independently. A cross incidence is a pair consisting
+of one input and one output. Frequencies count unordered rows.
+
+\begin{lemma}[A rectangle criterion]\label{lem:graphs}
+Suppose every row uses four distinct indices and every unordered
+input pair appears at most once. The multiplicity of each unordered
+output pair is at most a fixed \(C_1\). Suppose also that
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item Each cross incidence has frequency \(O(m^{1/2+\alpha})\).
+Incidences are designated heavy or light so that the heavy ones in
+each row form a matching and the light ones have frequency
+\(O(m^{1/2-a})\).
+\item For \(|Y|,|W|\le m^{1/2+c}\), at most \(O(m^{3/2-b})\)
+records have their first input in \(Y\) and first output in \(W\).
+\end{enumerate}
+Here \(0<c<1/8\), \(0\le\alpha<c/2\), \(a\ge c/2\), and
+\(b-2\alpha>c/2\). Then the rows can be oriented so that
+Definition~\ref{def:rt} holds with
+\[
+               r=3,\qquad \tau=\alpha,\qquad \sigma=c/2.
+\]
+In particular \(\|M^3\|_{\max}\le m^{-1/2-c/2}\) for large \(m\).
+\end{lemma}
+
+\begin{proof}
+For each start \(i\) choose the other input \(j\) with weight \(1/m\)
+when the row exists. Otherwise that choice fails, including \(j=i\).
+If there are no heavy incidences continue to \(j\) and keep \(u,v\)
+as leaves. Otherwise extend the heavy matching to a perfect matching,
+continue to the matched output \(u\) of \(i\), and keep \(j,v\).
+Thus every incidence between a state (start or continuation) and a
+leaf is either on the same side of the row or is light.
+
+The row sums of \(M\) are at most three and its column sums at most
+\(1+2C_1\), by counting the partner and the ordered uses of an output.
+The entry bound in \eqref{rt:global} follows from (a) and the single
+possible partner choice for a given label. A fixed pair of leaves
+specifies a same-side or cross incidence in a bounded number of
+role assignments. This gives the bound on \(H\). Fixing a state
+and a leaf uses the stronger light or same-side count, proving the
+degree bound. Fixing a state and both leaves specifies three distinct
+labels, two of them necessarily on the same side, so there are
+\(O(1)\) choices. This proves \eqref{rt:local}.
+
+Fix \(i,z\) and put \(t_0=(4+2C_1)m^{-1/2-c}\). In the expansion
+\[
+       (M^3)_{iz}=\sum_{x,y} M_{ix} M_{xy} M_{yz}
+\]
+the terms with \(M_{ix}\le t_0\) or \(M_{yz}\le t_0\) contribute
+at most \(t_0((1+2C_1)^2+9)\), by the column and row bounds.
+For the other terms, \(x\) and \(y\) range over sets \(Y,W\) of
+size at most \(m^{1/2+c}\). Counting the partner separately,
+\[
+        \sum_{x\in Y,\,y\in W}M_{xy}
+           \le |Y||W|/m+O(m^{1/2-b})
+           \le m^{2c}+O(m^{1/2-b}).
+\]
+The remaining contribution is therefore
+\(O(m^{-1+2\alpha}(m^{2c}+m^{1/2-b}))\).
+For the first term \(2c+2\alpha+c/2<7c/2<1/2\).
+The second term is \(o(m^{-1/2-c/2})\) by \(b-2\alpha>c/2\).
+\end{proof}
+
+\subsection*{Simultaneous approximation for good roots}
+
+Assume that Proposition~\ref{prop:reduce} has produced a table
+satisfying (T1)--(T5). Apply Lemma~\ref{lem:graphs} with \(C_1=2\)
+and the exponents in \eqref{eq:par}. Take \(B\) to be a sufficiently
+large fixed constant for this application. Use any fixed \(\lambda_0>0\)
+such that
+\[
+ \lambda_0\log(B+1)\le
+     \min\{(c/2-\alpha)/8,\ \beta/8\}
+\]
+as the path-length parameter \(\lambda\) in Theorem~\ref{thm:rt}.
+By (T1), \(\sum_x b_x=O(m^{1-\beta/2})\). Hence \eqref{rt:loss}
+leaves at most \(O(m^{1-\beta/4})\) exceptional indices.
+Write \(D_{\rm rep}=\{x_i:i\in D\}\) for the good representatives.
+
+\begin{proposition}\label{prop:simapprox}
+The list \(D_{\rm rep}\) admits simultaneous approximation in the
+sense of Definition~\ref{def:simapprox}.
+\end{proposition}
+\begin{proof}
+Fix \(\epsilon,\kappa>0\) and any additional fine marks. Concatenate
+the reduction marks with these marks, enlarging the allowance to
+include all row errors \(f_{ij}\). Take
+\(\kappa'=\max(\kappa,2)\) and use the fine-mark boxes of
+Lemma~\ref{lem:small-simapprox} with no other coordinates and
+precision \(n^{-\kappa'}\). There are \(\exp(O(\sqrt n))\)
+boxes. The difference of two multipliers in one box makes every
+required error have absolute lift at most \(n^{-\kappa'}\).
+
+In a nonempty box choose one multiplier \(\ell_0\). For every
+multiplier \(\ell\) in the box use the vector
+\(z_i(\ell)=\mathrm e(\ell x_i/p)\). Each oriented row comes from
+\(x_i=x_u+x_v-x_j+f_{ij}\). Use the signs \(+,+,-\) on \(u,v,j\)
+in the order dictated by the orientation, and set
+\(\omega_e=\mathrm e(\ell_0 f_{ij}/p)\).
+The residual of any such row is at most \(2\pi n^{-\kappa'}\), hence at
+most \(m^{-\Delta/4}\) for large \(n\), where \(\Delta=c/2-\alpha\).
+For \(\varepsilon=m^{-\Delta/8}\), we have
+\(m^{-\Delta/4}\le\varepsilon/(16J_0)\) for large \(m\).
+This places all vectors in the same approximate solution family.
+
+If two different multipliers in the box have distance less than
+\(m^{-\Delta/8}\) on \(D\), their nonzero difference gives
+\eqref{eq:approx} since \(|\mathrm e(t)-1|\ge4|t|\) for
+\(|t|\le1/2\) and \(m^{-\Delta/8}/4\le\epsilon\) eventually.
+Otherwise Theorem~\ref{thm:rt}(iii) bounds the box size by
+\(\exp(O(\sqrt m))\). If this holds in every box, summing gives
+\(\log p=O(\sqrt n)\). Bounded sizes are covered by \(p\le4^n\).
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+Take \(n\) sufficiently large and invoke Proposition~\ref{prop:reduce}.
+In the remaining table case, declare points represented by
+\(D_{\rm rep}\) old. Each uses one such representative and an initial
+fine offset. At most \(O(m^{1-\beta/4})\le n^{1-\beta/8}\) ordinary
+blocks remain. Proposition~\ref{prop:simapprox} and
+Lemma~\ref{lem:finish} with \(r_0=1\), \(\delta=\beta/8\) yield
+\(\log p\le C\sqrt n\). By \(p\le4^n\) enlarge the same absolute
+constant to cover bounded \(n\). Take \(c_0=C^{-2}\).
+\end{proof}
+
+\section{An elementary quadratic upper bound}\label{sec:upper}
+
+We recall the binary prefix construction in~\cite[Proposition B.2]{hy}.
+For the transfer to a two-fold sumset see
+\cite[Lemma 3.16]{schein}, \cite[Proposition A.2]{cy} and the
+remark after Theorem 5 of~\cite{bedert}.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+For \(p=3\), take \(A=\Fp\).
+Assume now that \(p>3\) is an odd prime.
+Put \(K = \floor{\log_2 p}\) and set \(y_i = \floor{p/2^i}\) for \(0\le i\le K\).
+Let \(C\subseteq\Fp\) consist of the residues modulo \(p\) of \(0\) and all \(\pm y_i\) (\(0\le i\le K\)), so \(|C| = O(\log p)\).
+
+We first note that every element \(x\in C\) admits a nontrivial representation \(2x = u+v\) with \(u,v\in C\) and \(\{u,v\}\ne\{x,x\}\).
+Indeed, \(y_0 = p \equiv 0\pmod p\), \(y_K = 1\), and for every \(1\le i\le K\) we have
+\[
+  2 y_i = 2\floor{p/2^i} = \floor{p/2^{i-1}} - d_i = y_{i-1} + (-d_i), \qquad d_i\in\{0,1\},
+\]
+where \(y_{i-1},-d_i\in C\) and \(y_{i-1}\not\equiv y_i\pmod p\) (since \(0 < y_i < y_{i-1} \le p\) and \(y_1=(p-1)/2\not\equiv 0\pmod p\)).
+Negating these identities covers all \(-y_i\), and \(2\cdot 0 = 1 + (-1)\) covers \(0\).
+Adding \(x\) to both sides shows that for every \(x\in C\), \(3x\) is a sum of three elements of \(C\) not all equal to \(x\).
+
+We claim that \(A \coloneqq C+C\) has no unique sums.
+Clearly \(|A| \le |C|^2 = O((\log p)^2)\).
+Take any two elements of \(A\), written as \(a+b\) and \(c+d\) with \(a,b,c,d\in C\).
+Consider the two alternative pairings \(\{a+c, b+d\}\) and \(\{a+d, b+c\}\) in \(A\).
+If both coincide with \(\{a+b, c+d\}\), then:
+\begin{itemize}[leftmargin=1.8em]
+  \item \(\{a+b,c+d\}=\{a+c,b+d\}\) implies \(b=c\) or \(a=d\); and
+  \item \(\{a+b,c+d\}=\{a+d,b+c\}\) implies \(b=d\) or \(a=c\).
+\end{itemize}
+In all four resulting combinations, at least three of \(a,b,c,d\) are equal, so the pair has the form \(\{2x, x+y\}\) for some \(x,y\in C\).
+
+Write \(3x = t_1+t_2+t_3\) with \(t_1,t_2,t_3\in C\) not all equal to \(x\).
+We claim that at least one term \(u\in\{t_1,t_2,t_3\}\) lies outside \(\{x, 2x-y\}\).
+If \(x=y\), then \(\{x,2x-y\}=\{x\}\) and the claim holds by nontriviality.
+If \(x\ne y\) and all three terms lie in \(\{x,2x-y\}\), let \(j\in\{1,2,3\}\) be the number of terms equal to \(2x-y\); then
+\[
+  3x = (3-j)x + j(2x-y) = 3x + j(x-y) \implies j(x-y) = 0 \text{ in }\Fp,
+\]
+contradicting \(x\ne y\) because \(p>3\) is prime.
+Choosing \(u\in\{t_1,t_2,t_3\}\setminus\{x,2x-y\}\), both \(u+y\) and \(3x-u\) belong to \(C+C=A\), their sum is \((u+y)+(3x-u)=2x+(x+y)\), and \(u+y\notin\{x+y,2x\}\), so \(\{u+y, 3x-u\}\ne\{2x, x+y\}\) is a valid repair.
+Thus \(A\) has no unique sums and \(m(p)\le |A| = O((\log p)^2)\).
+\end{proof}
+
+\section{From phase packing to growth and rectification}\label{sec:geometry}
+
+We now pass from a fixed resolution to arbitrarily fine resolutions.
+This step is useful even when the group is infinite or has small
+torsion.
+
+Let \(\mathbf e_x\), \(x\in V\), be the standard basis of \(\Z^V\).
+With each row associate the relation
+\[
+    a_e=\mathbf e_{x_e}-s_e\mathbf e_{y_e}
+                -t_e\mathbf e_{u_e}-h_e\mathbf e_{v_e}.
+\]
+Let \(\mathcal R\) be any collection of integer vectors of
+\(\ell^1\)-norm at most four containing these relations. Define
+\[
+ \mathcal U=\Z^V/\langle\mathcal R\rangle,\qquad
+ W=\{v\in\R^V:\langle a,v\rangle=0\quad(a\in\mathcal R)\},
+ \qquad d_0=\dim W.
+\]
+The solution group \(X\subseteq\mathbb T^V\) consists of the unit
+vectors satisfying \(\prod_x z_x^{a_x}=1\) for every \(a\in\mathcal R\).
+Equivalently \(X=\operatorname{Hom}(\mathcal U,\mathbb T)\).
+Let \(q=|V\setminus D|\), with \(D\) from Theorem~\ref{thm:rt}.
+
+\begin{theorem}[Fine covers for exact relations]\label{thm:finecover}
+Under the hypotheses of Theorem~\ref{thm:rt},
+\begin{align}
+ d_0=\operatorname{rank}\mathcal U&\le q+C m^{1/2-\sigma},
+       \label{rt:rank}\\
+ \log|\operatorname{Tor}\mathcal U|&\le C(\sqrt m+q).
+       \label{rt:torsion}
+\end{align}
+For every integer \(h\ge1\), \(X\) can be partitioned into at most
+\begin{equation}\label{rt:fine}
+      \exp\big(C(\sqrt m+q)\big)(C h)^{d_0}
+\end{equation}
+sets such that for any two solutions \(z,z'\) in the same set,
+\(z_x\overline{z'_x}=\mathrm e(v_x)\) for all \(x\), with
+\(v\in W\) and \(\|v\|_\infty\le1/(16h)\).
+\end{theorem}
+
+\begin{proof}
+The rank equality is elementary linear algebra over \(\mathbb Q\)
+and \(\R\). Let \(W_0\) be the subspace of \(W\) vanishing off \(D\).
+It has codimension at most \(q\). The first test of a tree rooted in
+\(D\) succeeds with probability at least \(3/4\). For \(x\in D\)
+take the weighted average of the real relations rooted at \(x\),
+dividing by their total weight \(1-b_x\). Set coordinates outside
+\(D\) equal to zero. This gives a real matrix \(S\) on \(D\) for which
+\[
+      S(v|_D)=v|_D\quad(v\in W_0),\qquad
+      |S_{xz}|\le(4/3)M_{xz}\quad(x,z\in D).
+\]
+In particular \(|(S^r)_{xz}|\le(4/3)^r(M^r)_{xz}\).
+The absolute row sums of \(S\) are at most three.
+Extending an orthonormal basis of \(W_0|_D\) to one of \(\R^D\)
+and summing squares gives
+\[
+   \dim W_0\le\|S^r\|_{\mathrm{HS}}^2
+       \le |D|\,3^r (4/3)^r\|M^r\|_{\max}
+       \ll m^{1/2-\sigma}.
+\]
+Here the squared Hilbert--Schmidt norm is the sum of the squares
+of the matrix entries. This proves \eqref{rt:rank}.
+
+Apply Theorem~\ref{thm:rt}(iii) with all coefficients equal to one.
+Choose a maximal \(m^{-\Delta/8}\)-separated family on \(D\) in \(X\)
+and assign each point of \(X\) to a covering centre. On the other
+\(q\) coordinates divide the circle into \(64\) arcs of equal length.
+There are at most \(\exp(O(\sqrt m+q))\) resulting cells. For large
+\(m\), two members of one cell differ by chordal distance at most
+\(1/8\) at every coordinate.
+
+Fix a member of each nonempty cell as its base point. Lift the ratios
+to this base point to centred turns \(v_x\). Since
+\(\left|\mathrm e(t)-1\right|\ge4|t|\) for \(|t|\le1/2\), we have
+\(\|v\|_\infty\le1/32\). For every \(a\in\mathcal R\),
+\(\langle a,v\rangle\) is an integer of absolute value at most \(4/32\),
+hence zero. Thus all lifted vectors in the cell lie in \(W\).
+The path obtained by multiplying these lifts by a real parameter
+from zero to one stays inside \(X\) after exponentiation and
+translation by the base point. Each cell therefore meets only one
+connected component of \(X\). By the structure theorem for finitely
+generated abelian groups, \(X\) is the product of a \(d_0\)-torus and
+a finite group of order \(|\operatorname{Tor}\mathcal U|\).
+This proves \eqref{rt:torsion}. It is important that we imposed
+\emph{all} the short relations in \(\mathcal R\) when lifting the cell.
+Passing to an arbitrary quotient could increase the torsion order.
+
+In the norm induced by \(\ell^\infty\) on \(W\), cover the lifted cell
+by balls of radius \(1/(32h)\). A maximal separated family of centres
+has cardinality at most \((1+2h)^{d_0}\), by comparing volumes of
+disjoint balls of half this radius with that of the enlarged ball.
+In dimension zero one centre suffices. Assigning points to the new
+centres gives \eqref{rt:fine}, as differences within a subcell have
+norm at most \(1/(16h)\).
+\end{proof}
+
+For a finite set \(A\) in any abelian group write
+\[
+    \Sigma_h(A)=
+       \left\{\sum_{x\in A}n_x x:\ n_x\in\Z,\ 
+                 \sum_{x\in A}|n_x|\le h\right\}.
+\]
+Write \(hA\) for the ordinary sumset of exactly \(h\) terms, with
+repetitions allowed.
+
+\begin{corollary}[Signed sumsets and high-order rectification]\label{cor:growth}
+Let \(A=\{a_x:x\in V\}\) be the images of the generators under any
+homomorphism from \(\mathcal U\) to an abelian group. For every
+integer \(h\ge1\),
+\begin{equation}\label{rt:growth}
+ \log|\Sigma_h(A)|\le C(\sqrt m+q)+d_0\log(Ch).
+\end{equation}
+If the target group is \(\mathbb F_p\), then at least
+\begin{equation}\label{rt:multi}
+    p\exp\big(-C(\sqrt m+q)\big)(Ch)^{-d_0}
+\end{equation}
+multipliers \(\ell\in\mathbb F_p\), counting zero, send every
+element of \(A\) into centred absolute residue at most \(p/(16h)\).
+When this lower bound exceeds one, a nonzero such multiplier
+gives a Freiman isomorphism of order \(h\) from \(A\) into the integers.
+\end{corollary}
+
+\begin{proof}
+Let \(H_0\) be the subgroup generated by \(A\). A character of \(H_0\)
+gives a member of \(X\) by evaluation on the generators. Put on the
+dual of \(H_0\) its translation-invariant probability measure. Concretely,
+write \(H_0\) as a product of copies of \(\Z\) and finite cyclic groups
+and take independent uniform circle coordinates and uniform roots of
+unity, respectively. Distinct group elements give orthogonal characters
+of this probability space.
+
+Let \(Q\) be the bound in \eqref{rt:fine}. The partitions there can be
+chosen Borel by breaking ties in a fixed order. A cell of measure at
+least \(1/Q\), translated by the inverse of one of its members, gives
+a set of this measure on which all the generator phases are within
+\(1/(16h)\) turns of zero. Thus on that set \(\operatorname{Re}\chi(y)
+\ge 1/2\) for every \(y\in Y=\Sigma_h(A)\). Orthogonality gives
+\[
+      |Y|=\int\left|\sum_{y\in Y}\chi(y)\right|^2\,d\chi
+                \ge \frac{|Y|^2}{4Q}.
+\]
+This proves \eqref{rt:growth} after adjusting \(C\). In particular
+it controls \(hA-hA\) by using \(\Sigma_{2h}(A)\).
+
+For the prime-field assertion partition the \(p\) multipliers by
+the cell of the vector \((\mathrm e(\ell a_x/p))_{x\in V}\).
+Subtracting one multiplier from each member of a largest cell proves
+\eqref{rt:multi}. For a nonzero multiplier the resulting integer lifts
+are injective. Two sums of \(h\) such lifts differ in absolute value
+by at most \(p/8\), so congruence is equivalent to equality. This is
+exactly preservation and reflection of all \(h\)-term sum equalities.
+\end{proof}
+
+\subsection*{Refinement when the violated rows depend on the solution}
+
+The preceding volume argument uses a common space of exact real
+solutions. To count maps with different sets of violated equations,
+we replace that space by a finite collection of approximations.
+Suppose in this subsection that \(b_x=0\) for all \(x\). Write \(S\)
+for the real signed averaging operator
+\[
+ (Sf)_x=\sum_{e:x_e=x}p_e
+       (s_e f_{y_e}+t_e f_{u_e}+h_e f_{v_e}),\qquad
+ D_*=\max\left\{1,\ m\max_x\sum_y |(S^r)_{xy}|^2\right\}.
+\]
+As \(|(S^r)_{xy}|\le (M^r)_{xy}\) and the absolute row sums of
+\(S^r\) are at most \(3^r\), we have
+\(D_*\le 3^r Bm^{1/2-\sigma}\).
+
+\begin{theorem}[Packing with sparse violations]\label{thm:robust}
+There exist \(c_*,C>0\), depending only on the fixed parameters in
+Theorem~\ref{thm:rt}, with the following property. For arbitrary
+common coefficients \(\omega_e\), consider all \(z\in\mathbb T^V\)
+such that
+\[
+   \max_x\sum_{e:x_e=x}p_e\1_{\{z_x\ne\psi_e(z)\}}
+        \le \frac{c_*}{\log m}.
+\]
+For every \(0<\xi_0\le1\), the logarithm of the size of any family
+separated by \(\xi_0\) in the maximum chordal metric is at most
+\begin{equation}\label{rt:robust}
+          C\sqrt m+C D_* \log(2m)\log(2/\xi_0).
+\end{equation}
+In particular it is \(O_b(\sqrt m)\) for \(\xi_0=m^{-b}\) and any
+fixed \(b>0\).
+\end{theorem}
+
+\begin{proof}
+We prove the estimate for large \(m\). Each violated relation costs
+at most two. Take \(\varepsilon=1/16\) in Theorem~\ref{thm:rt}(iii),
+which is permitted for large \(m\). Choose \(c_*>0\) so small that
+\(2c_*/\log m\le1/(256J_0)\), possible since \(J_0=O(\log m)\).
+Partition the family by assigning members to centres of a maximal
+\(1/16\)-separated subfamily. There are \(\exp(O(\sqrt m))\) cells.
+Any two points of the same cell differ by at most \(1/32\) in
+each coordinate in centred turns.
+
+Consider a cell of diameter at most \(t\le1/32\) in the maximum
+distance in turns. Fix a base point there, and write each ratio to
+it as \((\mathrm e(v_x))_x\) with \(\|v\|_\infty\le t\).
+The common coefficient cancels at every row satisfied by both points.
+The corresponding real residual is an integer of absolute value at
+most \(4t<1\), so it vanishes. The other rows have total weight
+at most \(2c_*/\log m\) at each start, and their real residuals
+are bounded by \(4t\). Consequently
+\[
+ \|(I-S)v\|_\infty\le \frac{8c_* t}{\log m},\qquad
+ \|(I-S^r)v\|_\infty
+       \le \frac{8c_* t}{\log m}\sum_{j=0}^{r-1}3^j\le t/8
+\]
+for large \(m\). These inequalities hold for every choice of base
+point in every smaller cell as well.
+
+Let \(s_x\) be the rows of \(S^r\), and put \(A_0=D_*/m\), so
+\(\|s_x\|_2^2\le A_0\). To approximate \(S^rv\), start at \(u=0\)
+in \(\R^V\). Whenever
+\(|\langle s_x,v/t-u\rangle|>1/8\), add
+\(\pm s_x/(8A_0)\) to \(u\), using the sign of the inner product.
+The squared norm of \(v/t-u\) drops by at least
+\[
+           \frac{2}{8A_0}\frac18-\frac{A_0}{64A_0^2}
+                    =\frac{1}{64A_0}.
+\]
+Initially it is at most \(m\), so at most \(64D_*\) steps occur.
+A sequence of signed row indices specifies \(u\). The number of
+possible sequences is at most \(\exp(O(D_*\log(2m)))\). At termination
+\(\|S^rv-tS^ru\|_\infty\le t/8\), hence
+\(\|v-tS^ru\|_\infty\le t/4\).
+Grouping by the chosen sequence reduces the diameter in turns
+to at most \(t/2\).
+
+Repeat this subdivision \(O(\log(2/\xi_0))\) times, each time
+using a new base point in each subcell. Once the diameter in turns
+is strictly less than \(\xi_0/(2\pi)\), there is at most one member
+of the separated family in each subcell. Counting the subcells gives
+\eqref{rt:robust}. The final assertion follows from the power saving
+in \(D_*\).
+\end{proof}
+
+\section{Repeated sums in arbitrary abelian groups}\label{sec:applications}
+
+The input to the next argument consists only of ordinary two-term
+sum equalities. It does not involve the order of the ambient group.
+
+\subsection*{Selecting rows without losing their outputs}
+If the sum \(s\) has \(d_s\ge2\) representations as unordered pairs
+of distinct elements, list the pairs in a cycle and take one equality
+between each pair and its successor. Retain both copies when \(d_s=2\).
+Each equality uses four distinct elements, since a common element
+would cancel. Each unordered pair occurs as a side of at most two
+equalities, with multiplicity. The number of selected equalities is
+\[
+    \sum_{s:d_s\ge2}d_s\ge\sum_{s:d_s\ge1}(d_s-1)=\mathcal D(A).
+\]
+Since \(d_s-1\ge d_s/2\) for \(d_s\ge2\), the deficit is also
+at least half the number of repeated pairs. We shall also use
+subfamilies of these equalities.
+
+\begin{lemma}[Pruning and orientation]\label{lem:prune}
+Suppose a subfamily has at least \(\delta n^2/2\) equalities.
+Repeatedly delete a vertex of current degree less than \(\delta n/4\)
+together with all equalities containing it. The remaining vertex
+set \(B_0\) has size \(m\ge\delta n/4\), and every vertex in it
+has degree at least \(\delta n/4\).
+
+Suppose in addition that whenever \(x,u\) appear on opposite sides
+of a retained equality one has \(r_A(x-u)\le R\), where
+\(1\le R\le K_0 n^{1/2-\sigma}\). The retained equalities on \(B_0\)
+give a system as in Definition~\ref{def:rt} with \(r=1\),
+\(\tau=0\), the stated \(\sigma\), and no failures. Its real solution
+space for the additive relations has dimension \(O_\delta(R)\).
+The same conclusions hold without pruning whenever the minimum
+degree bound already holds on \(A\).
+\end{lemma}
+\begin{proof}
+At most \(n\) deletions remove at most \(\delta n^2/4\) equalities,
+so a nonempty system survives. A vertex \(x\) can have at most
+\(2(m-1)\) incident equalities on \(m\) vertices. In fact the four
+incidences per surviving equality give
+\(\delta n^2\le2m(m-1)\), which implies the claimed size.
+
+Let \(d_x\) be a remaining degree and \(d_*=\min_x d_x\).
+For each equality \(x+y=u+v\) use it once from each of its four
+vertices. When starting at \(x\), continue to its partner \(y\)
+on the same side and use \(u,v\) as leaves, with signs \(-,+,+\),
+respectively for \(y,u,v\). Use weight \(1/d_x\).
+The equation for phases is \(z_x=\overline z_y z_u z_v\).
+
+Here are the counts, including both copies of a two-cycle.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item Each vertex \(z\) occurs in a noninitial position in exactly
+\(3d_z\) of the oriented rows. Hence every column sum of \(M\)
+is at most \(6m/d_*\).
+\item A prescribed leaf pair occurs in at most four oriented rows
+globally, so \(H(u,v)\le4/d_*\), and each individual graph has
+edge weights bounded by the same quantity.
+\item For fixed \(x\ne u\) in opposite roles, \(x+y=u+v\) gives
+\(v-y=x-u\). There are at most \(R\) possible ordered pairs \((v,y)\)
+when the incidence occurs. Each can give at most two selected
+equalities, since the side \(\{x,y\}\) occurs at most twice.
+For the start graph at \(x\) this bounds the weighted degree at \(u\)
+by \(2R/d_*\). For the continuation graph at \(x\) the same count
+applies, although the weights may come from different starting
+vertices. A specified partner of \(x\) occurs at most twice.
+Consequently \(M_{xu}\le(2+2R)/d_*\).
+\end{enumerate}
+Since \(d_*\ge\delta n/4\) and \(m\le n\), these estimates verify
+\eqref{rt:global}--\eqref{rt:spread} with a constant depending only on
+\(\delta,K_0\). For the dimension assertion, the real averaging
+matrix in the proof of Theorem~\ref{thm:finecover} has row norms
+in \(\ell^1\) at most three and entries bounded by \((2+2R)/d_*\).
+Thus the dimension is at most \(3m(2+2R)/d_*=O_\delta(R)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rich}]
+Use all the selected equalities with \(R=R(A)\). Lemma~\ref{lem:prune}
+and Corollary~\ref{cor:growth} give \eqref{rich:concl} with \(q=0\).
+The subset was chosen before \(h\). Since \(n^{-\sigma}\log(2n)\)
+is bounded, the stated estimate for \(h=n\) follows.
+In the minimum-partner version, each repeated pair at \(x\) appears
+on a side twice and no equation uses \(x\) twice. Thus \(d_x\ge2\delta n\)
+on the original set, so no pruning is necessary.
+\end{proof}
+
+\begin{corollary}[A difference-tail alternative]\label{cor:tail}
+If \(\mathcal D(A)\ge\delta n^2\), then for any
+\(1\le R\le K_0 n^{1/2-\sigma}\) either
+\[
+   \sum_{\substack{v\ne0\\ r_A(v)>R}}r_A(v)^2
+                    \ge \delta n^2/4
+\]
+or there is \(B_0\subseteq A\) of size at least \(\delta n/4\)
+satisfying \eqref{rich:concl} with \(R\) in place of \(R(A)\).
+\end{corollary}
+\begin{proof}
+Remove every selected equality having an opposite-side difference
+of multiplicity greater than \(R\). For fixed such \(v\), the two
+ordered pairs \((x,u),(w,y)\) with \(x-u=v=w-y\) determine
+\(x+y=u+w\), with at most two copies. Hence at most
+\(2\sum_{v\ne0:r_A(v)>R}r_A(v)^2\) equalities are removed.
+If the first alternative fails, the remainder satisfies
+Lemma~\ref{lem:prune}, which proves the second alternative.
+\end{proof}
+
+\subsection*{Freiman homomorphisms and additive dimension}
+For a finite subset \(S\) of an abelian group put
+\[
+ \mathcal U_2(S)=\Z^S/
+ \langle\mathbf e_x+\mathbf e_y-\mathbf e_u-\mathbf e_v:
+                   x+y=u+v,\quad x,y,u,v\in S\rangle .
+\]
+A Freiman homomorphism of order two into a group \(H\) is a map
+\(f:S\to H\) that preserves these equalities. Such maps are in
+bijection with \(\operatorname{Hom}(\mathcal U_2(S),H)\).
+
+\begin{corollary}\label{cor:freiman}
+For the subset \(B_0\) constructed in Theorem~\ref{thm:rich}, put
+\(d_2=\operatorname{rank}\mathcal U_2(B_0)\). Then
+\[
+ d_2\ll_\delta R(A),\qquad
+ \log|\operatorname{Tor}\mathcal U_2(B_0)|\ll\sqrt n .
+\]
+For any prime \(\ell\) the number of Freiman homomorphisms of order
+two from \(B_0\) to \(\mathbb F_\ell\) lies between
+\(\ell^{d_2}\) and \(\ell^{d_2}\exp(C\sqrt n)\).
+It equals \(\ell^{d_2}\) if \(\ell>\exp(C\sqrt n)\).
+Moreover every dissociated subset of \(B_0\) has size \(O(\sqrt n)\).
+\end{corollary}
+\begin{proof}
+Use all true two-term relations on \(B_0\) as \(\mathcal R\) in
+Theorem~\ref{thm:finecover}. They include every retained relation,
+and each has height at most four. Lemma~\ref{lem:prune} bounds
+the dimension even before the extra relations are imposed.
+The free part of \(\mathcal U_2(B_0)\) supplies exactly
+\(\ell^{d_2}\) maps. The torsion part supplies at most its order
+many maps by cyclic decomposition, and only the trivial one when
+\(\ell\) exceeds that order.
+A dissociated set of size \(s\) has \(2^s\) distinct subset sums,
+all in \(\Sigma_n(B_0)\). Apply Theorem~\ref{thm:rich}.
+\end{proof}
+
+\subsection*{Counting maps with local errors}
+In contrast to the exact homomorphisms counted above, maps in the
+next result may fail on different collections of pairs.
+
+\begin{corollary}[Approximate preservation of repeated sums]\label{cor:local}
+Suppose \(R(A)\le K_0 n^{1/2-\sigma}\) and every \(x\in A\) has
+\(k_x\ge\delta n\) repeated partners. Let \(Q\ge2\) be any integer.
+For \(f:A\to\Z/Q\Z\), call a repeated partner \(y\) of \(x\) bad
+if some other representation \(x+y=u+v\) by distinct \(u,v\in A\)
+satisfies
+\[
+                   f(x)+f(y)\ne f(u)+f(v).
+\]
+Let \(\mathcal F_Q\) consist of the maps having at most
+\(c_* k_x/\log n\) bad partners at every \(x\). For large \(n\) and fixed
+\(c_*>0\) sufficiently small in terms of \(\delta,K_0,\sigma\),
+\begin{equation}\label{rt:approxcount}
+  \log|\mathcal F_Q|\le C\sqrt n+C R(A)\log(2n)\log(2Q).
+\end{equation}
+Thus for any fixed \(b>0\), at most \(\exp(O_b(\sqrt n))\)
+such maps exist uniformly for \(2\le Q\le n^b\).
+\end{corollary}
+\begin{proof}
+Cycle the pairs once and for all as above, with both copies of each
+two-cycle. At \(x\) the degree is \(2k_x\). Each bad partner accounts
+for at most two violated incident rows, and all other partners
+contribute none. For \(z_x=\mathrm e(f(x)/Q)\), the weighted
+violation fraction at every start is therefore at most
+\(c_*/\log n\). Lemma~\ref{lem:prune} gives \(r=1\) and \(D_*\ll_\delta
+R(A)\) by its entry and row bounds. Distinct maps differ at some
+coordinate by at least \(2\sin(\pi/Q)\ge4/Q\) in chordal distance.
+Apply Theorem~\ref{thm:robust} with \(m=n\), unit coefficients
+and \(\xi_0=1/Q\). For the last assertion use
+\(n^{-\sigma}\log^2(2n)=O_\sigma(1)\).
+\end{proof}
+
+\subsection*{A torsion obstruction from a balanced subset}
+Call a nonempty set balanced if each member is the midpoint of two
+distinct members, in the sense that \(2x=y+z\), \(y\ne z\).
+
+\begin{corollary}\label{cor:balanced}
+If \(B_0\) from Theorem~\ref{thm:rich} contains an inclusion-minimal
+nonempty balanced set \(S\), then the subgroup generated by \(S-S\)
+is finite of order at most \(\exp(C\sqrt n)\). In particular, if
+\(A\) itself is balanced under the minimum-partner hypothesis and
+is contained in a finite abelian group with least prime divisor \(P\)
+of its order, then \(\log P\ll\sqrt n\).
+\end{corollary}
+\begin{proof}
+Any real Freiman homomorphism on \(B_0\) is constant on \(S\).
+Indeed its maximum layer on \(S\) is nonempty and balanced, since
+both witnesses for a maximum must also be maxima. Minimality gives
+the assertion. This is the maximum-layer argument applied to
+midpoints. Hence the differences of the universal generators
+corresponding to points of \(S\) vanish in the free quotient of
+\(\mathcal U_2(B_0)\), where a nonzero element can always be detected
+by a real homomorphism. They generate a subgroup of the torsion part.
+The actual subgroup generated by \(S-S\) is its image under evaluation.
+Apply Corollary~\ref{cor:freiman}. In the last assertion choose a
+minimal balanced subset of \(A=B_0\). It contains distinct points,
+so its difference subgroup has order at least \(P\).
+\end{proof}
+
+\subsection*{Rectification at growing order}
+\begin{corollary}\label{cor:prime}
+Suppose \(A\subseteq\mathbb F_p\) satisfies either version of
+Theorem~\ref{thm:rich}. If \(h\ge2\) is an integer and
+\begin{equation}\label{rt:prime}
+    \log p>C\big(\sqrt n+R(A)\log(2h)\big),
+\end{equation}
+then the same subset \(B_0\) admits a dilation into the centred
+interval \([-p/(16h),p/(16h)]\), giving a Freiman isomorphism
+of order \(h\) into \(\Z\). In particular one can take
+\(h=\floor{\exp(n^\sigma)}\) if \(\log p>C'\sqrt n\).
+
+In the minimum-partner version, suppose also that every point of \(A\)
+is the midpoint of two distinct elements of \(A\). Then
+\(\log p=O(\sqrt n)\), even if some off-diagonal sums have no repair.
+\end{corollary}
+\begin{proof}
+Apply \eqref{rt:multi} and the dimension bound of
+Lemma~\ref{lem:prune}. For the specified \(h\) we have
+\(R(A)\log(2h)\ll_{K_0}\sqrt n\). Under the extra midpoint
+assumption take \(h=2\) and \(B_0=A\). The largest integer lift
+cannot be the midpoint of two distinct lifts, a contradiction.
+\end{proof}
+
+\section{Examples and the difference threshold}\label{sec:threshold}
+
+\begin{proposition}[Layered parabolas]\label{prop:layers}
+Let \(Q\ge5\) be an odd prime, \(2\le d\le (Q-1)/2\), and let
+\(\mathbf e_1,\ldots,\mathbf e_d\) be the standard basis of \(\Z^d\).
+In the group \(\Z^d\oplus\mathbb F_Q^2\) put
+\[
+ A=\{(\mathbf e_i,x,ix^2):1\le i\le d,\quad x\in\mathbb F_Q\},
+       \qquad n=dQ .
+\]
+Then
+\[
+ R(A)=d,\qquad
+ \mathcal D(A)=\frac{d(d-1)Q(Q-1)}4 .
+\]
+Every point has exactly \((d-1)(Q-1)\) repeated partners, yet
+all sums of two elements of a single layer, including every diagonal
+sum, are unique as unordered sums in \(A\). In particular \(A\)
+contains no nonempty subset without unique sums.
+
+For \(0<\theta\le1\), every \(S\subseteq A\) with \(|S|\ge\theta n\)
+meets \(s\ge\theta d\) layers and satisfies, for every \(h\ge1\),
+\begin{equation}\label{rt:projection}
+      |hS|\ge\binom{h+s-1}{s-1},\qquad
+      \operatorname{rank}\mathcal U_2(S)\ge s .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first \(d\) coordinates of a sum determine the unordered pair
+of layers. Within one layer, \(x+y\) and \(x^2+y^2\) determine
+the unordered pair \(\{x,y\}\) since \(Q\) is odd.
+For \(i\ne j\), fix \(a=x+y\). The remaining sum coordinate is
+\[
+       i x^2+j(a-x)^2 .
+\]
+Since \(i+j\ne0\) in \(\mathbb F_Q\), the second root is
+\(x'=2ja/(i+j)-x\), with \(y'=a-x'\). It coincides with the
+first precisely when \(ix=jy\). For each \(x\) there is exactly
+one such \(y\) in every other layer. Every repeated sum has
+multiplicity two, so counting repeated partners and dividing by
+four gives the deficit formula.
+
+For a nonzero difference with zero first \(d\) coordinates, the
+two elements lie in a common layer and \(a=x-y\ne0\). Given
+\(b=i(x^2-y^2)\), the equation \(x+y=b/(ia)\) gives exactly one
+ordered pair in each layer. A cross-layer difference determines
+\(i,j\) in order. With \(x-y\) fixed the equation for the last
+coordinate is quadratic with nonzero leading coefficient \(i-j\),
+giving at most two pairs. This proves \(R(A)=d\).
+Finally project \(S\) onto the first \(d\) coordinates.
+The images are \(s\) distinct basis vectors. Their \(h\)-term sums
+record all weak compositions of \(h\) into \(s\) parts, and their
+generated group is free of rank \(s\). This proves both assertions.
+\end{proof}
+
+For fixed \(d\) the hypotheses of the minimum-partner version of
+Theorem~\ref{thm:rich} hold with \(\sigma=1/2\). For growing \(d\)
+one may take \(d=\floor{Q^{\,a}}\), \(0<a<1\), and
+\(\sigma=(1-a)/(2(1+a))\). The rank bound in
+Corollary~\ref{cor:freiman} then has the correct order in \(R(A)\).
+For large \(h\), \eqref{rt:projection} also explains why growth
+depending on \(R(A)\) must be allowed.
+
+\begin{corollary}[A logarithmic obstruction]\label{cor:obstruction}
+Fix \(0<b<1\). There are arbitrarily large sets \(A\) such that
+\(R(A)\asymp\sqrt n/(\log n)^b\), every vertex has
+\((1-o(1))n\) repeated partners, and for every fixed \(\theta>0\)
+and all subsets \(S\subseteq A\) of size at least \(\theta n\),
+\[
+        \log|nS|\gg_{\theta,b}\sqrt n\,(\log n)^{1-b}.
+\]
+Consequently the condition \(R(A)=o(\sqrt n)\) alone cannot replace
+the power saving in the conclusion
+\(\log|\Sigma_n(B_0)|=O(\sqrt n)\) of Theorem~\ref{thm:rich}.
+\end{corollary}
+\begin{proof}
+Take \(Q\) through the odd primes and
+\(d=\floor{Q/(\log Q)^{2b}}\) in Proposition~\ref{prop:layers}.
+Then \(n=dQ\), \(\log n\sim2\log Q\), and
+\(d\asymp\sqrt n/(\log n)^b\). For \(s\ge\theta d\), use
+\[
+ \binom{n+s-1}{s-1}
+   =\prod_{j=1}^{s-1}\frac{n+j}{j}
+   \ge (n/d)^{s-1}=Q^{s-1}
+\]
+in \eqref{rt:projection}.
+\end{proof}
+
+All these examples have finite-group versions. For the assertion at
+\(h=n\), replacing \(\Z^d\) by \((\Z/M\Z)^d\) with \(M>2n\)
+preserves the pair counts and the displayed lower bound on
+\(|nS|\).
+
+\begin{proposition}[Integer and prime-field examples]\label{prop:lift}
+For all sufficiently large \(Q\) and the same range of \(d\) as
+in Proposition~\ref{prop:layers}, there is a set \(A_*\) of
+\(n=dQ\) integers with all of the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item Every diagonal sum is unique and every point has at least
+\(n/1000\) repeated partners.
+\item \(d/16\le R(A_*)\le d\).
+\item For \(1\le h\le n\), if \(|S|\ge\theta n\) with
+\(S\subseteq A_*\), then
+\[
+   |hS|\ge\binom{h+\ceil{\theta d}-1}{\ceil{\theta d}-1}
+        \qquad(0<\theta\le1).
+\]
+\end{enumerate}
+The same assertions hold in every prime field of order
+\(p>(4nQ+1)^{d+2}\). In particular the obstruction to a
+bound on logarithmic growth of order \(\sqrt n\) at \(h=n\) persists in these groups
+under a fixed positive minimum proportion of repeated partners.
+\end{proposition}
+
+\begin{proof}
+First lift \(A\) to \(\Z^d\oplus\Z^2\). For each point and each
+of its last two coordinates choose independently between \(a\)
+and \(a+Q\), with equal probabilities, where \(0\le a<Q\) is the
+ordinary integer representative. Projection back to the original
+group is injective on the lifted set. Hence a unique diagonal sum
+remains unique and no nonzero difference gains representations.
+Conversely a difference of multiplicity \(d\) in the construction
+with zero first \(d\) coordinates has at most four possible lifts
+per remaining coordinate, since each lifted difference is strictly
+between \(-2Q\) and \(2Q\). Some lift has multiplicity at least
+\(d/16\).
+
+Fix a point \((i,x)\), suppressing the other coordinates, and a layer
+\(j\ne i\). For the \(Q-1\) partners \(y\) with \(ix\ne jy\), the
+original repair uses the three other points
+\[
+    (j,y),\quad(i,x'(y)),\quad(j,y'(y)).
+\]
+The affine maps \(y\mapsto x'(y),y\mapsto y'(y)\) have nonzero
+slopes \(2j/(i+j)\) and \((i-j)/(i+j)\), respectively.
+Each triple therefore intersects at most two other triples:
+the possible intersections come from \(y\) equalling another
+\(y'\), or the reverse. Greedy selection fixes a family of
+\(k\ge(Q-1)/3\) disjoint triples, before the lifts are chosen.
+
+Condition on both lifts of the fixed point. In either remaining
+coordinate of a repair, the difference of the two pair sums using
+ordinary representatives is \(aQ\) with \(a\in\{-1,0,1\}\).
+If the lift bit of the fixed point is \(b_0\in\{0,1\}\), the three
+other bits must satisfy
+\[
+                b_2+b_3-b_1=a+b_0 .
+\]
+Every value in \(\{-1,0,1,2\}\) occurs, so the repair survives in
+this coordinate with probability at least \(1/8\), and in both with
+probability at least \(1/64\). These events for the selected triples
+are conditionally independent. For their success count \(Y\),
+\[
+      \E[2^{-Y}\mid\text{fixed point}]\le e^{-k/128},
+  \qquad
+      \Prob(Y<k/128)\le e^{-(1-\log 2)k/128}.
+\]
+A union bound over at most \(d^2Q\) choices of point and other
+layer gives a simultaneous choice for large \(Q\). Each point then
+has at least \((d-1)(Q-1)/384\ge n/1000\) repeated partners.
+
+Finally encode the \(d+2\) nonnegative coordinates as digits in base
+\(4nQ+1\) in a fixed order. Sums of at most \(n\) elements have no
+carries, and every such encoded sum is less than \((4nQ+1)^{d+2}\).
+This preserves and reflects all these sum equalities over the integers
+and modulo any larger prime. Equalities of differences are equalities
+of two-term sums. The projection to the layer coordinates now gives
+(iii) as in \eqref{rt:projection}. Taking \(d\) as in
+Corollary~\ref{cor:obstruction} proves the last assertion.
+\end{proof}
+
+At the boundary, take \(d=\floor{Q/(\log Q)^2}\) in the same examples.
+Then \(R(A_*)\asymp\sqrt n/\log n\) and
+\(\log|nS|\gg_\theta\sqrt n\) whenever \(|S|\ge\theta n\).
+These examples leave open here whether the bound
+\(R(A)=O(\sqrt n/\log n)\) suffices for
+\(\log|\Sigma_n(B_0)|=O(\sqrt n)\) under the density hypothesis.
+
+\begin{thebibliography}{99}
+
+\bibitem{bedert}
+B.~Bedert,
+\emph{On unique sums in abelian groups},
+Combinatorica \textbf{44} (2024), no.~2, 269--298.
+\href{https://doi.org/10.1007/s00493-023-00069-w}{doi:10.1007/s00493-023-00069-w}.
+
+\bibitem{blr}
+Y.~F.~Bilu, V.~F.~Lev, and I.~Z.~Ruzsa,
+\emph{Rectification principles in additive number theory},
+Discrete Comput.\ Geom.\ \textbf{19} (1998), no.~3, 343--353.
+\href{https://doi.org/10.1007/PL00009351}{doi:10.1007/PL00009351}.
+
+\bibitem{bds}
+J.~Browkin, B.~Divi\v{s}, and A.~Schinzel,
+\emph{Addition of sequences in general fields},
+Monatsh.\ Math.\ \textbf{82} (1976), no.~4, 261--268.
+\href{https://doi.org/10.1007/BF01540597}{doi:10.1007/BF01540597}.
+
+\bibitem{cy}
+J.-L.~Cao and Y.~Yuan,
+\emph{A second-logarithm lower bound for sets with no unique sums},
+preprint, 2026. \arx{2608.06728v1}.
+
+\bibitem{davis}
+C.~Davis,
+\emph{A lower bound for sets without unique sums},
+\href{https://itsdavis.com/solved-conjectures/results/green-27-no-unique-sums/proof/}{online proof}
+in \href{https://itsdavis.com/solved-conjectures/results/green-27-no-unique-sums/}{Green 27 and sets without unique sums},
+Solved conjectures, December 2026.
+See also the \href{https://itsdavis.com/solved-conjectures/results/green-27-no-unique-sums/audit/}{source and audit notes}.
+
+\bibitem{green}
+B.~Green,
+\href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{\emph{100 open problems}},
+Problem~27, p.~16.
+
+\bibitem{gr}
+B.~Green and I.~Z.~Ruzsa,
+\emph{Sets with small sumset and rectification},
+Bull.\ London Math.\ Soc.\ \textbf{38} (2006), no.~1, 43--52.
+\href{https://doi.org/10.1112/S0024609305018102}{doi:10.1112/S0024609305018102}.
+
+\bibitem{he}
+X.~He,
+\emph{A near-quadratic lower bound for sets with no unique sums},
+\href{https://github.com/xinjiegit/ben_27_formalization/blob/f70352964007662e97a810c880abbfea1e2ea262/NUS_edited.tex}{working manuscript},
+dated 21 July 2026, commit \texttt{f7035296}.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-18-000003&version=1}{Palomar registration PALOMAR-2026-08-18-000003, version~1}.
+
+\bibitem{hy}
+J.~Hou and K.~Yang,
+\emph{A near-quadratic lower bound for sets with no unique sums},
+first version, 7 October 2026, \arx{2610.09349v1}.
+\href{https://arxiv.org/abs/2610.09349v2}{Withdrawn in version 2},
+19 December 2026.
+
+\bibitem{ls}
+K.~H.~Leung and B.~Schmidt,
+\emph{Unique sums and differences in finite Abelian groups},
+J.~Number Theory \textbf{233} (2022), 370--388.
+\href{https://doi.org/10.1016/j.jnt.2021.06.014}{doi:10.1016/j.jnt.2021.06.014}.
+
+\bibitem{lev}
+V.~F.~Lev,
+\emph{The rectifiability threshold in abelian groups},
+Combinatorica \textbf{28} (2008), no.~4, 491--497.
+\href{https://doi.org/10.1007/s00493-008-2299-8}{doi:10.1007/s00493-008-2299-8}.
+
+\bibitem{straus}
+E.~G.~Straus,
+\emph{Differences of residues (mod~\(p\))},
+J.~Number Theory \textbf{8} (1976), no.~1, 40--42.
+
+\bibitem{tv}
+T.~Tao and V.~H.~Vu,
+\emph{Additive Combinatorics},
+Cambridge Studies in Advanced Mathematics, vol.~105,
+Cambridge University Press, Cambridge, 2006.
+
+\bibitem{davisnote}
+C. Davis, \emph{Two repeated differences in Green 27}, working notes,
+14 December 2026,
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1593\#issuecomment-7717183342}{comment on issue 1593}.
+\bibitem{km}
+P. K. Kothari and P. Manohar,
+\emph{An exponential lower bound for linear 3-query locally correctable codes},
+\arx{2311.00558}.
+\bibitem{km2}
+P. K. Kothari and P. Manohar,
+\emph{Exponential lower bounds for smooth 3-LCCs and sharp bounds for designs},
+\arx{2404.06513}.
+\bibitem{li}
+Z. Li, \emph{The minimum size of sets with no unique sums},
+20 December 2026,
+\href{https://doi.org/10.5281/zenodo.25440649}{doi:10.5281/zenodo.25440649}.
+\bibitem{shk}
+I. D. Shkredov, \emph{Additive dimension and the growth of sets},
+\arx{2205.07296}.
+
+\bibitem{schein}
+D. Scheinerman, \emph{Several problems in linear algebraic and additive combinatorics}, Rutgers University, Ph.D. thesis, 2019, \href{https://doi.org/10.7282/t3-1w2k-jr68}{doi:10.7282/t3-1w2k-jr68}.
+\end{thebibliography}
+
+\end{document}

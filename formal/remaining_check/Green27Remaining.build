@@ -1,0 +1,189 @@
+Green27Remaining.lean:49:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.row_abs`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.row_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.D_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:110:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.small`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.row_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.iter_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:185:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.update`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:345:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.tiny_chord`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:384:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.approximate`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.coarse_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.depth_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:467:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.tests_le`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.tol_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.log_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.robust_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:591:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.root_norm`:
+  [NeZero Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.root_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:700:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.map_separated`:
+  [AddCommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Remaining.lean:709:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.encode_inj`:
+  [AddCommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.error_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.map_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:738:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.D_single`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.D_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.approx_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:847:31: warning: Variable name `dp` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Green27.Repair.Robust.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.poly_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.D_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.width_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:963:41: warning: Variable name `l` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Green27.Repair.Robust.width_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.obstruction_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:1105:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.RandomLift.disjoint_subfamily`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.RandomLift.disjoint_subfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:1283:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.RandomLift.nofix`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Remaining.lean:1290:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.RandomLift.conflict`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.RandomLift.nofix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.digit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.fix_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.union_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.RandomLift.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:1522:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.Coding.positional`:
+  [Fintype I]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.Coding.positional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.code_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:1625:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.Coding.Model.bound`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Remaining.lean:1652:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.Coding.Model.project`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Green27.Repair.Robust.Coding.Model.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.Model.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:1765:29: warning: This simp argument is unused:
+  neg_sq
+
+Hint: Omit it from the simp argument list.
+  simp [̵l̵a̵s̵t̵,̵h̵i̵,̵l̵o̵,̵d̵i̵g̵i̵t̵,̵n̵e̵g̵_̵s̵q̵]̵[̲l̲a̲s̲t̲,̲ ̲h̲i̲,̲ ̲l̲o̲,̲ ̲d̲i̲g̲i̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Green27.Repair.Robust.Coding.Model.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.Model.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.Model.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.Model.partners_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.Model.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.Model.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.Model.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.integer_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27Remaining.lean:2048:0: warning: automatically included section variable(s) unused in theorem `Green27.Repair.Robust.Coding.finite_words`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Green27Remaining.lean:2063:50: warning: Variable name `k` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Green27.Repair.Robust.Coding.signed_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.Coding.explicit_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.power_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.power_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Robust.large_examples' depends on axioms: [propext, Classical.choice, Quot.sound]

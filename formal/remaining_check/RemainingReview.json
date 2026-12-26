@@ -1,0 +1,68 @@
+{
+  "lean": "Lean (version 4.32.0-rc1, x86_64-w64-windows-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release)",
+  "mathlib": "1082fe00c1d9aef84df818af79102460ba04ff85",
+  "manuscripts": {
+    "RANDOM REPAIR TREES AND THE LEAST SIZE OF A SET WITH NO UNIQUE SUMS.tex": "a76a3f529a4411bb3274b1c705554e5c2ada89104caeae83c91fc2b32aa12efe"
+  },
+  "prior": [
+    "7c7c19d3d539099d60906ad403a250b952ce06cc6f906bbf4bacce78f15354b6",
+    "5df3ab92f868608e77774c527ae4ff40d47275b2ffac3046ae20ca57c8b58d88"
+  ],
+  "source": "32e19be0390f34d48dc78717c95950de3662799818c82454528f8e6be27776d2",
+  "object": "c6ad0b7a6371af9f71901252f9b9fa2350919fe28ad5afab2e597ab46c2caa0a",
+  "build": "1c5c0dd59fad018008b8e64f736907da7f6838dd820a1228247d953cf196429c",
+  "replay": "3642c90bf9809ffda6621568a02c94b33a1866213b2123273d3b2496422ca7d9",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "inputs": {
+    "RobustMatrix": "e2225b6fe331a69586691fdb39824b4d9c830a648014745def4c9fd511aaf64d",
+    "RobustError": "82cbfed095c81f465aea2001fe471bb8129677ad861acbf18c6723c90e51761a",
+    "RobustNet": "5854a008571c394ecec8f582950d721d34e180935bd7863f196de0899e7c5461",
+    "RobustCells": "694d4d00c262664b40666185a2b0ac87d063ada93672151a26a4dafaa9873beb",
+    "RobustPacking": "874cab4e81674f90d4e0fd264672b0c6acfd41d40d99418af4f2c09b40cc6918",
+    "RobustCyclic": "68f17ff02fa67688081f54a79819e11c411ef3955d36f9c370d648c06a7258fc",
+    "RobustMaps": "c23218f929f9c3c924a0bfa4d8aef3b80108b12f5171db8e148370f0dd9bc42a",
+    "LayerScale": "a089d2f4e4156c50da9388155579dc679e93b8e158f8bd748eca2c4824b9a876",
+    "LiftRandom": "c9c14f9c6d4af50a3c4427a16082ff2945ad104b09bffce7c5676e459b1894ad",
+    "LiftTriple": "a60630bc5bb3780d726160b47967ca839de6788f98217ed989e42ebbfac6df6a",
+    "LiftChoice": "88bda92a45182c4e4813ffc79f009d56553c6fd6debf79174559754786ce625e",
+    "LiftCode": "c0f85f23d55249ce2dd4d91c9053228657d1a05f961e7b6fd5ac770b205ba18e",
+    "LiftDiff": "da86e4e77fb01292b0ebd02bda824bce889acf47c894efb93596f71722d1bf42",
+    "LiftGrowth": "c353887743b85635d028a2d15790eed5d5526428d0c636d5c5e88f78481745c8",
+    "LiftObstruction": "b373d28e494ee638bf4cbe7a40eb98bba5ed39e874975d1824636d1e24f7cc0d",
+    "RobustConsequences": "9de97418bde4ec6233fbed6f443be9396ca9294a40bc91a95a1a9d71d089daec"
+  },
+  "summary": [
+    "COUNT Green27RepairAudit proof declarations 1771",
+    "COUNT Green27NewChapters proof declarations 394",
+    "COUNT Green27Remaining proof declarations 226",
+    "COUNT all 3423 proofs 2391",
+    "AXIOMS Green27.Repair.Robust.robust_packing [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.Robust.approx_maps [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.Robust.obstruction_proof [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.Robust.Coding.integer_lifts [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.Robust.large_examples [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.Robust.power_packing [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.Robust.power_maps [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.paper10_3 [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.paper11_4 [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.paper12_2 [propext, Classical.choice, Quot.sound]",
+    "AXIOMS Green27.Repair.paper12_3 [propext, Classical.choice, Quot.sound]",
+    "TARGET Green27.Repair.Additive.GrowthTarget VERIFIED Green27.Repair.Selected.repeated_growth",
+    "TARGET Green27.Repair.RepairTreeTarget VERIFIED Green27.Repair.repair_tree",
+    "TARGET Green27.Repair.Robust.Target VERIFIED Green27.Repair.Robust.robust_packing",
+    "TARGET Green27.Repair.Robust.Target VERIFIED Green27.Repair.paper10_3",
+    "TARGET Green27.Repair.Robust.MapTarget VERIFIED Green27.Repair.Robust.approx_maps",
+    "TARGET Green27.Repair.Robust.MapTarget VERIFIED Green27.Repair.paper11_4",
+    "TARGET Green27.Repair.Robust.Coding.IntegerTarget VERIFIED Green27.Repair.Robust.Coding.integer_lifts",
+    "TARGET Green27.Repair.Robust.Coding.IntegerTarget VERIFIED Green27.Repair.paper12_3",
+    "TRACE Green27.Repair.Robust.robust_packing reachable 648 includes [Green27.Repair.repair_tree,",
+    "TRACE Green27.Repair.Robust.approx_maps reachable 815 includes [Green27.Repair.Robust.robust_packing,",
+    "TRACE Green27.Repair.Robust.obstruction_proof reachable 129 includes [Green27.Repair.Layers.prime_layers,",
+    "TRACE Green27.Repair.Robust.Coding.integer_lifts reachable 180 includes [Green27.Repair.Robust.RandomLift.simultaneous,",
+    "TRACE Green27.Repair.Robust.large_examples reachable 210 includes [Green27.Repair.Robust.Coding.explicit_failure,",
+    "REMAINING TARGETS VERIFIED"
+  ]
+}

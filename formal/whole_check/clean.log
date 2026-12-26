@@ -1,0 +1,167 @@
+Lean (version 4.32.0-rc1, x86_64-w64-windows-gnu, commit b4812ae53eea93439ad5dce5a5c26591c31cb697, Release) 1082fe00c1d9aef84df818af79102460ba04ff85
+source SHA256 7c7c19d3d539099d60906ad403a250b952ce06cc6f906bbf4bacce78f15354b6
+numbered statements 30 documented lemma checks 79
+running Green27RepairAudit.build
+built Green27RepairAudit.lean 7c7c19d3d539099d60906ad403a250b952ce06cc6f906bbf4bacce78f15354b6
+running Green27RepairAudit.replay
+replaying Green27RepairAudit OK
+running Green27NewChapters.build
+built Green27NewChapters.lean 5df3ab92f868608e77774c527ae4ff40d47275b2ffac3046ae20ca57c8b58d88
+running Green27NewChapters.replay
+replaying Green27NewChapters OK
+running Green27Remaining.build
+built Green27Remaining.lean a5266e3afab324c24a0848a75efa2751c19a087ea20fbd97260c40dc8b7a99af
+running Green27Remaining.replay
+replaying Green27Remaining OK
+running Green27Rectangle.build
+built Green27Rectangle.lean 3fed203fba19c37f8a2d1c57484a89006460391320e18a21ed7adfb2d1420e08
+running Green27Rectangle.replay
+replaying Green27Rectangle OK
+running ChaptersReview.build
+built ChaptersReview.lean f7ad3e4d9e510011b6bdf5867277041a20e8cea38e744624ac656c5076a55fb4
+running ChaptersReview.replay
+replaying ChaptersReview OK
+running RemainingReview.build
+built RemainingReview.lean 32e19be0390f34d48dc78717c95950de3662799818c82454528f8e6be27776d2
+COUNT Green27RepairAudit proof declarations 1771
+COUNT Green27NewChapters proof declarations 394
+COUNT Green27Remaining proof declarations 226
+COUNT all 3423 proofs 2391
+AXIOMS Green27.Repair.Robust.robust_packing [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.approx_maps [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.obstruction_proof [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.Coding.integer_lifts [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.large_examples [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.power_packing [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.Robust.power_maps [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.paper10_3 [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.paper11_4 [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.paper12_2 [propext, Classical.choice, Quot.sound]
+AXIOMS Green27.Repair.paper12_3 [propext, Classical.choice, Quot.sound]
+TARGET Green27.Repair.Additive.GrowthTarget VERIFIED Green27.Repair.Selected.repeated_growth
+TARGET Green27.Repair.RepairTreeTarget VERIFIED Green27.Repair.repair_tree
+TARGET Green27.Repair.Robust.Target VERIFIED Green27.Repair.Robust.robust_packing
+TARGET Green27.Repair.Robust.Target VERIFIED Green27.Repair.paper10_3
+TARGET Green27.Repair.Robust.MapTarget VERIFIED Green27.Repair.Robust.approx_maps
+TARGET Green27.Repair.Robust.MapTarget VERIFIED Green27.Repair.paper11_4
+TARGET Green27.Repair.Robust.Coding.IntegerTarget VERIFIED Green27.Repair.Robust.Coding.integer_lifts
+TARGET Green27.Repair.Robust.Coding.IntegerTarget VERIFIED Green27.Repair.paper12_3
+TRACE Green27.Repair.Robust.robust_packing reachable 648 includes [Green27.Repair.repair_tree,
+TRACE Green27.Repair.Robust.approx_maps reachable 815 includes [Green27.Repair.Robust.robust_packing,
+TRACE Green27.Repair.Robust.obstruction_proof reachable 129 includes [Green27.Repair.Layers.prime_layers,
+TRACE Green27.Repair.Robust.Coding.integer_lifts reachable 180 includes [Green27.Repair.Robust.RandomLift.simultaneous,
+TRACE Green27.Repair.Robust.large_examples reachable 210 includes [Green27.Repair.Robust.Coding.explicit_failure,
+REMAINING TARGETS VERIFIED
+running RemainingReview.replay
+replaying RemainingReview OK
+running WholeReview.build
+built WholeReview.lean 12d8012631c85dbb464c8f77e785d2406872dc657a42837393c479a3fa985a7d
+COUNT Green27RepairAudit proof declarations 1771
+COUNT Green27NewChapters proof declarations 394
+COUNT Green27Rectangle proof declarations 391
+COUNT Green27Remaining proof declarations 226
+COUNT all 3980 proofs 2782
+ITEM 9 Green27.all_odd_prime_binary_construction OK
+ITEM 9 Green27.Closure.upper_closed OK
+ITEM 1.1 Green27.Repair.Rectangle.Exact.prime_field OK
+ITEM 1.1 Green27.Repair.Rectangle.Exact.lower OK
+ITEM 1.1 Green27.Closure.explicit_upper OK
+ITEM 1.1 Green27.Closure.elementary OK
+ITEM 1.2 Green27.Repair.Selected.repeated_growth OK
+ITEM 1.2 Green27.Repair.Selected.joint OK
+ITEM 2.3 Green27.Repair.Rectangle.short_lists OK
+ITEM 2.4 Green27.Repair.Rectangle.Blocks.absorption OK
+ITEM 2.5 Green27.Repair.Rectangle.Sampling.two_sided OK
+ITEM 2.6 Green27.Repair.Rectangle.Blocks.contraction OK
+ITEM 2.6 Green27.Repair.Rectangle.Blocks.row_choice OK
+ITEM 2.7 Green27.Repair.Rectangle.Completion.completion OK
+ITEM 2.7 Green27.Repair.Rectangle.Completion.at_scale OK
+ITEM 2.7 Green27.Sparse.Regime.State.finish OK
+ITEM 3.1 Green27.Sparse.proposition31 OK
+ITEM 3.1 Green27.Sparse.alphabet_large OK
+ITEM 3.2 Green27.Repair.Rectangle.Pieces.eight OK
+ITEM 3.2 Green27.Repair.Rectangle.Pieces.cut OK
+ITEM 3.3 Green27.Sparse.Chart.crossing_classes OK
+ITEM 3.3 Green27.Sparse.Graph.high_cover OK
+ITEM 3.3 Green27.Repair.Rectangle.Paper.cover OK
+ITEM 3.4 Green27.Sparse.Chart.sharp_high_phase_bound OK
+ITEM 3.4 Green27.Repair.Rectangle.Paper.incident OK
+ITEM 4.1 Green27.Sparse.extension41 OK
+ITEM 4.1 Green27.Sparse.extension_large OK
+ITEM 5.1 Green27.Repair.Rectangle.Exact.reduction OK
+ITEM 5.1 Green27.Repair.Rectangle.Exact.output_two OK
+ITEM 5.1 Green27.Repair.Rectangle.Exact.data OK
+ITEM 5.1 Green27.Sparse.Tab.Strict.residual OK
+ITEM 6.2 Green27.Repair.repair_tree OK
+ITEM 6.2 Green27.Repair.System.all_roots OK
+ITEM 6.3 Green27.Repair.root_estimate OK
+ITEM 6.3 Green27.Repair.System.good_mass OK
+ITEM 6.3 Green27.Repair.mass_proof OK
+ITEM 7.1 Green27.Repair.System.weighted_overlap OK
+ITEM 7.1 Green27.Repair.System.weighted_bound OK
+ITEM 8.1 Green27.Repair.Rectangle.criterion OK
+ITEM 8.1 Green27.Repair.Rectangle.Rows.triple OK
+ITEM 8.1 Green27.Repair.Rectangle.Rows.signs_valid OK
+ITEM 8.1 Green27.Repair.Rectangle.Rows.records_count OK
+ITEM 8.1 Green27.Repair.Rectangle.Rows.missing_count OK
+ITEM 8.2 Green27.Repair.Rectangle.at_table OK
+ITEM 8.2 Green27.Repair.Rectangle.simultaneous OK
+ITEM 8.2 Green27.Repair.Rectangle.Exact.testing OK
+ITEM 10.1 Green27.Repair.Universal.fine_theorem OK
+ITEM 10.1 Green27.Repair.Universal.rank_eq OK
+ITEM 10.1 Green27.Repair.Universal.torsion_order OK
+ITEM 10.1 Green27.Repair.Geometry.fine_cover OK
+ITEM 10.2 Green27.Repair.Duality.signed_sumsets OK
+ITEM 10.2 Green27.Repair.Duality.prime_rectification OK
+ITEM 10.3 Green27.Repair.Robust.robust_packing OK
+ITEM 10.3 Green27.Repair.Robust.power_packing OK
+ITEM 10.3 Green27.Repair.Robust.D_spread OK
+ITEM 11.1 Green27.Repair.Selected.prune OK
+ITEM 11.1 Green27.Repair.Selected.successors OK
+ITEM 11.1 Green27.Repair.Selected.Frame.spread OK
+ITEM 11.1 Green27.Repair.Selected.Frame.rank OK
+ITEM 11.1 Green27.Repair.Selected.Table.On.bounded_of_freq OK
+ITEM 11.2 Green27.Repair.Selected.difference_tail OK
+ITEM 11.3 Green27.Repair.Selected.joint OK
+ITEM 11.3 Green27.Repair.Selected.freiman_count OK
+ITEM 11.3 Green27.Repair.Selected.dissociated_bound OK
+ITEM 11.4 Green27.Repair.Robust.approx_maps OK
+ITEM 11.4 Green27.Repair.Robust.power_maps OK
+ITEM 11.5 Green27.Repair.Selected.balanced_bound OK
+ITEM 11.5 Green27.Repair.Selected.least_prime OK
+ITEM 11.6 Green27.Repair.Selected.rectify OK
+ITEM 11.6 Green27.Repair.Selected.growing_order OK
+ITEM 11.6 Green27.Repair.Selected.midpoint OK
+ITEM 12.1 Green27.Repair.Layers.prime_layers OK
+ITEM 12.1 Green27.Repair.Layers.prime_deficit OK
+ITEM 12.1 Green27.Repair.Layers.projection_bounds OK
+ITEM 12.1 Green27.Repair.Layers.within OK
+ITEM 12.2 Green27.Repair.Robust.obstruction_proof OK
+ITEM 12.2 Green27.Repair.Layers.log_obstruction OK
+ITEM 12.3 Green27.Repair.Robust.Coding.integer_lifts OK
+ITEM 12.3 Green27.Repair.Robust.large_examples OK
+TARGET Green27.Closure.Theorem11 VERIFIED Green27.Repair.Rectangle.Exact.prime_field
+TARGET Green27.Closure.Theorem11 VERIFIED Green27.Repair.Rectangle.Review.full_minimum
+TARGET Green27.Repair.Additive.GrowthTarget VERIFIED Green27.Repair.Selected.repeated_growth
+TARGET Green27.Sparse.Proposition31 VERIFIED Green27.Sparse.proposition31
+TARGET Green27.Sparse.Extension41 VERIFIED Green27.Sparse.extension41
+TARGET Green27.Repair.Rectangle.Exact.Reduction VERIFIED Green27.Repair.Rectangle.Exact.reduction
+TARGET Green27.Repair.RepairTreeTarget VERIFIED Green27.Repair.repair_tree
+TARGET Green27.Repair.Rectangle.Criterion VERIFIED Green27.Repair.Rectangle.criterion
+TARGET Green27.Repair.Rectangle.Approximation VERIFIED Green27.Repair.Rectangle.simultaneous
+TARGET Green27.Repair.Rectangle.AtTable VERIFIED Green27.Repair.Rectangle.at_table
+TARGET Green27.Repair.Robust.Target VERIFIED Green27.Repair.Robust.robust_packing
+TARGET Green27.Repair.Robust.MapTarget VERIFIED Green27.Repair.Robust.approx_maps
+TARGET Green27.Repair.Selected.JointTarget VERIFIED Green27.Repair.Selected.joint
+TARGET Green27.Repair.Robust.Coding.IntegerTarget VERIFIED Green27.Repair.Robust.Coding.integer_lifts
+TRACE Green27.Repair.Rectangle.Exact.prime_field reachable 1763 includes [Green27.Repair.Rectangle.Exact.large,
+TRACE Green27.Repair.Rectangle.Exact.reduction reachable 922 includes [Green27.Sparse.Tab.Strict.maximal_stage,
+TRACE Green27.Repair.Rectangle.criterion reachable 157 includes [Green27.Repair.Rectangle.Rows.columns,
+TRACE Green27.Repair.Rectangle.at_table reachable 852 includes [Green27.Repair.Rectangle.simultaneous,
+TRACE Green27.Repair.Selected.repeated_growth reachable 834 includes [Green27.Repair.repair_tree,
+TRACE Green27.Repair.Robust.approx_maps reachable 815 includes [Green27.Repair.Robust.robust_packing,
+TRACE Green27.Repair.Robust.large_examples reachable 210 includes [Green27.Repair.Robust.Coding.integer_lifts,
+WHOLE REVIEW PASSED
+running WholeReview.replay
+replaying WholeReview OK
+CLEAN BUILD AND REPLAY PASSED

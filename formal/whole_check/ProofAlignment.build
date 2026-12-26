@@ -1,0 +1,4 @@
+'Green27.Repair.Rectangle.Alignment.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Alignment.small_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Alignment.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Repair.Rectangle.Alignment.completion_variants' depends on axioms: [propext, Classical.choice, Quot.sound]
